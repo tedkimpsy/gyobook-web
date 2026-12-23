@@ -1,8 +1,20 @@
-# Gyobook Web / 교재공방 Web R0.4.50
+# Gyobook Web / 교재공방 Web R0.4.51
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.51** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.51). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 보존. 이전 별도 선택적 개선 서식23에 화살표 개선5를 추가하여28개.
+- 쪽 찾기: 원본 native 제목 발췌(최대 글꼴)+페이지 검색, 실제 선택 페이지 미리보기·이동. 1600/1024/390에서 제목/번호/잘못된 입력, 이동7 및 Escape 취소9→7, 원본 저장 exact. 동일10쪽 반복 PDF30p 300DPI pixel0.
+- 각주·미주: 직접 적용/다른 주 이동시 미확정 문장 조용히 손실되던 문제 수정. 유효 draft 적용, 빈 주 차단, 재조판 명시적 확인, Cancel 원본 exact, 종류/삭제/추가/history/reopen, 실제 PDF3+3+3p. Native strict6/6 18필드 및 index/body exact.
+- 도해 custom marker: V11 native 967로 추가한 label 포함22개를 명시적 경고 후 분리; 해당 label만 삭제, stroke, 재그룹95% resize, history/reopen/PDF. Native strict6, 실제17 상태 source byte exact. 보호 혼합/이미지/다른 페이지/태그 가드 유지.
+- 작성자 프로필72: 105/172/245mm 실제 작성자 스타일, 열 stop17→20%, reset/default와 invalid/Cancel/history/reopen/PDF. Native strict121 record, 수치0/indexed metadata exact, FONT/TYPO/KWORD/CELL/TEXT와 SIZED 보존; native compose max1.42e−14mm.
+- 원본과 별도 선택적 화살표 개선5(062/157/065/163/190), 실제 UI/source/preview/reopen, PDF5×4p, 독립 후보 대비20p 300DPI pixel0, native strict5. 이전 원본/개선본 변경 없음.
+- 115개 엄격 수용 기준 77 verified / 35 verified_limited / 3 partial ([matrix](functional-spec-web-115.csv)). 구현률이 아닙니다. 대형 cooperative reflow 및 선택형 Typst rich/chart 원고는 별도 검수 중, 이 버전에 미포함. 물리 macOS·모니터/IME 후보창/용지 출력은 별도.
+
+Independent Linux final gate passed on exact 975-member source: X22 540/540, actual note direct/switch/blank/Cancel/reflow, page search 3 viewports and 30 repeated PDF pages pixel0, native score metadata at 3 widths, actual V custom edit, optional arrow5 derivatives20 pages, baseline/role policy/clip regression checks passed. Windows staged smoke4/10 pages and legacy unsafe400 / repaired3 pages4,420 chars exact. The optional Typst chart/rich source prototype remains a separate next candidate; no claim these are included in R0.4.51.
+
+## 이전 버전 / Previous stable review (R0.4.50)
 
 **Web R0.4.50** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.50). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 유지. 기존 원본에서 분리한 선택적 개선 서식23을 추가합니다.
 - 시각화 원본 연결 해제: V01/05/08/13/20/28 참조형 개체를 명시적 동의 후 자유편집. 실제 경고/취소/수정/재그룹/이력/저장재열기/PDF, 원본 도형·폰트·이미지 바이너리 유지. V13-live 투명 경로 클릭 판정 교정. 실제 최종7 GYO SHA exact, native strict7; 원본 모델27 검사는 별도.

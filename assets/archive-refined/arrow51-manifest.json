@@ -1,0 +1,96 @@
+[
+  {
+    "id": "062",
+    "sourceSha": "c981e34460ca230b37e7fb28d9808201f1bceb57a9744257b0e15cead711bcfd",
+    "sha": "f7de50ecd9ff884995c139206a74f20acef64c9a349269a86d2c972abd033d1b",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "row": 12,
+        "x0": 49.587396399999996,
+        "x1": 51.13739639999999,
+        "w0": 23.965207200000002,
+        "w1": 20.8652072
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "157",
+    "sourceSha": "d8228b45586874b926aa4d1a4a60d097ca709b5e0da2c0d257405086469b09d1",
+    "sha": "0960e41a2925cdcc9aae29fad02f7bf3b992367a4f6f6e38c0f286f19187ff5b",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "row": 12,
+        "x0": 49.587396399999996,
+        "x1": 51.13739639999999,
+        "w0": 23.965207200000002,
+        "w1": 20.8652072
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "065",
+    "sourceSha": "23c13bec84129379298c12a5a32626bb34c836c7c7a843bf16f0b1b8bce3c0e4",
+    "sha": "71d1dc687323d82ca21eab3be3be97d24c7f5809729ddf4a51e8be0f64cffe1f",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "row": 21,
+        "y0": 125.74598611111112,
+        "y1": 124.14598611111113
+      },
+      {
+        "row": 20,
+        "h0": 9.045810838539182,
+        "h1": 7.445810838539183
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "163",
+    "sourceSha": "bd99519f50fcc2ce3d38bf2296d269be0ae9d846609cf06e2c94539690cb8ed4",
+    "sha": "5f9f310d9d3925977f1d2aaac6581ea302097fb191dbac637ded399c6797813d",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "row": 21,
+        "y0": 125.74598611111114,
+        "y1": 124.14598611111114
+      },
+      {
+        "row": 20,
+        "h0": 9.045810838539182,
+        "h1": 7.445810838539183
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "190",
+    "sourceSha": "35c0825abbcf3e933e3217ef270481cc9b2f849eb1a57042be2457c44e7068a5",
+    "sha": "adb2b2d7f4fa5708e1e3639fbc4bf4ac68ac649c66e46fd01fd989fa0c39abfb",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "row": 21,
+        "y0": 125.74598611111114,
+        "y1": 124.14598611111114
+      },
+      {
+        "row": 20,
+        "h0": 9.045810838539182,
+        "h1": 7.445810838539183
+      }
+    ],
+    "expectedTextUnchanged": true
+  }
+]

@@ -11,11 +11,15 @@ function teacherPage(d,page){return rows(d).some(r=>r.k==='GYO_TEACHER_PAGE'&&ne
 // preserved binary illustration. Native FreeParts flattens them after explicit
 // consent. Do not reinterpret any semantic model or migrate unknown metadata.
 function referenceGroup(d,i){
- const e=d.items[i],k=Math.abs(itemBlock(d,i));if(!e?.group||k<636||k>664||[652,657].includes(k))return false;
+ const e=d.items[i],k=Math.abs(itemBlock(d,i)),custom=e?.data==='visual:custom:1';if(!e?.group||k<636||k>(custom?690:664)||k===680||(!custom&&[652,657].includes(k)))return false;
  if([...d.meta.keyMap.keys()].some(x=>!['GYO_FOLIO','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_SIZED','GYO_GAP'].includes(x)))return false;
  const ids=d.items.map((q,j)=>q.group===e.group?j:-1).filter(j=>j>=0);
- if(ids.length<2||!ids.some(j=>d.items[j].data==='visual:reference:1'||d.items[j].data==='visual:reference:2'))return false;
- return ids.every(j=>{const q=d.items[j];return q.page===e.page&&Math.abs(itemBlock(d,j))===k&&!q.type&&q.kind<=8&&![...itemRows(d,j).keys()].some(x=>!['GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_SIZED','GYO_GAP'].includes(x))&&(q.kind===5?/^\d+$/.test(q.data)&&!!d.images[Number(q.data)-1]:['visual:reference:1','visual:reference:2'].includes(q.data))&&(!q.kind?!/[\uE001-\uF8FF]/.test(q.text):true)});
+ if(ids.length<2||(!custom&&!ids.some(j=>d.items[j].data==='visual:reference:1'||d.items[j].data==='visual:reference:2')))return false;
+ // Native DiagramLabel explicitly changed every sibling to a negative
+ // visual:custom:1 block. This is no longer an editable semantic data model.
+ // Require homogeneous group, no image/unknown metadata, before flattening.
+ if(custom&&ids.some(j=>d.items[j].data!=='visual:custom:1'||d.items[j].kind===5||itemBlock(d,j)!==-k))return false;
+ return ids.every(j=>{const q=d.items[j];return q.page===e.page&&Math.abs(itemBlock(d,j))===k&&!q.type&&q.kind<=8&&![...itemRows(d,j).keys()].some(x=>!['GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_SIZED','GYO_GAP'].includes(x))&&(q.kind===5?/^\d+$/.test(q.data)&&!!d.images[Number(q.data)-1]:(custom?q.data==='visual:custom:1':['visual:reference:1','visual:reference:2'].includes(q.data)))&&(!q.kind?!/[\uE001-\uF8FF]/.test(q.text):true)});
 }
 function editability(d,i,{detachVisual=false}={}){
  const e=d.items[i];if(!e)return '선택 개체 없음';
