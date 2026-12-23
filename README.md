@@ -8,7 +8,7 @@ Public repository for independent QA of the Gyobook Web editor. This is the stab
 
 - 임상 프로파일 65 기준선 라벨과 일부 MMPI-3 머리칸 간격 개선: 18개 신규/추가 교정본 실제 UI/PDF 및 Windows native save/reopen/PDF 검증, 65 기준선 좌표 보존, 일부 기준 라벨 6.5pt 조정. .30의 기존6종 중 2종 추가 교정, 4종 유지하여 총22종. 전체 임상 자료에 일괄적인 완전 무오차를 주장하지 않습니다.
 - Approved536 실시간 편집 가능 22종 추가: 129개 native 비교, primitive 3,121개, 1개 overwide 거절. 8pt 이상 가독성 guard 및 최소 폭 117~150mm(개별 도해별 제한), 기존 old/172mm 소스 보존.
-- V05/V08/V10/V15의 사용자가 승인한 선택형 교정 변형: 기존 두 가지 선택 항목 유지, 별도의 '흐름·위치 교정본' 추가. 실제 5폭×4개 native PDF 비교, chooser16 및 native18 테스트. 각각 최소 폭150/144/125/125mm, 390/768/1024px chooser 화면. 기존 원본 128개 네이티브 삽입 자료 불변.
+- V05/V08/V10/V15의 사용자가 승인한 선택형 교정 변형: 기존 두 가지 선택 항목 유지, 별도의 '흐름·정렬 수정형' 추가. 실제 5폭×4개 native PDF 비교, chooser16 및 native18 테스트. 각각 최소 폭150/144/125/125mm, 390/768/1024px chooser 화면. 기존 원본 128개 네이티브 삽입 자료 불변.
 - 이전 R0.4.30 역할 보호 및 PDF 정확 좌표 검증은 유지합니다. 선택된 인쇄 고급 옵션과 미리보기 동기화 개선은 후속 작업이며 이번 배포본에는 포함되지 않았습니다. Mac/물리 IME/물리 DPI/실물 인쇄/115개 기능 완전 동등성은 검증 완료로 간주하지 않습니다.
 
 Run the local installation and synthetic review scripts below. The previous stable code remains immutable at web-r0.4.30; the README-only correction of its axis proof is in main history.
