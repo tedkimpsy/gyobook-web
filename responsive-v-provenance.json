@@ -1,0 +1,17 @@
+{
+  "source": "User-owned R54.5 native Approved536::layout authored geometry and DiagramPortable native V30/V54 port; no new third-party dependency",
+  "runtime_scope": "V23/V30/V54 80–287mm; V42 >=172mm only, narrow original visual collision guard; 53 other pairs remain exact native172 snapshots",
+  "native_reference_widths": [
+    82,
+    172,
+    174,
+    259
+  ],
+  "native_reference_comparisons": 32,
+  "assets": {
+    "public/approved-native-parts.json": "771ea745f8a1b59ac571fae8830e26575220ec31aefc338d2d693cecba2ed90a",
+    "public/responsive-v.mjs": "d223a52510277011b0064ba4bc5c92185b769b8f408a61258757d05d31d14f22",
+    "public/diagram-portable.mjs": "5e816fd335d2dcf6f90af42201fb9e1682536f9bfefe1033007e984c9f5eaf5b",
+    "public/native-slash.json": "6df3aa411fd4911ab72e736bcc0520177309177c09840cca7412c89bf2248dbb"
+  }
+}

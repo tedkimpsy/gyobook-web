@@ -75,7 +75,11 @@ function sameNotes(before,after){assert(JSON.stringify(before)===JSON.stringify(
 // Reserve enough for short notes, or a bounded room for footnotes and continuation label for long notes.
 export function noteFloor(doc,m,page,layout,wrap){let refs=indexNotes(doc,m).order.filter(r=>r.page===page&&!r.end);if(!refs.length)return Infinity;assert(typeof wrap==='function','각주 실측 줄배치 필요');let W=dims(layout).w,H=dims(layout).h,w=W-layout.left-layout.right,bottom=Math.min(H-layout.bottom,m.folio?H-16.5:Infinity)-2;let measure=(text,pt=9)=>{let e=makeItem({page,x:layout.left,y:0,w,pt,step:1.42,text}),rows=wrap(e,-1,doc);assert(Array.isArray(rows)&&rows.join('')===text.replace(/[\r\n]/g,''),'각주 줄배치 원문 불일치');return (1.1+Math.max(0,rows.length-1)*e.step)*pt*25.4/72+.3};let total=refs.reduce((a,r)=>a+measure(r.number+'.  '+r.body),0)+1.8*Math.max(0,refs.length-1),cap=Math.max(22,(bottom-layout.top)*.28),hint=measure('각주가 문서 끝에서 이어집니다.',8)+1.8;let reserve=Math.min(total,cap);if(total>cap)reserve=Math.max(hint+4.1,reserve);return bottom-4.1-reserve-8;}
 function validatePinnedNotes(doc,wrap){if(!doc.meta.keyMap.has('GYO_NOTE'))return;let p=projectNotes(doc,{wrap});assert(p.clash<0,'각주 영역과 고정 개체가 겹칩니다. 원본 위치를 유지하므로 구획을 조정하세요.');assert(!p.limit,'각주 출력 페이지 한도');}
-export function applyGrid(source,page,layout,{wrap,isFlow}={}){
+export function applyGrid(source,page,layout,{wrap,isFlow,measurePair}={}){
+ const mix=mixedSideInfo(source,page);if(mix&&mix.mode==='pair'&&typeof measurePair==='function')return layoutMixed(source,page,mix,clone(layout),mix.bodyFirst,frames(layout).length===1,measurePair,false);
+ const tr=threeRows(source,page);if(tr&&!tr.single&&typeof measurePair==='function'&&frames(layout).length===3&&tr.rows.every((r,j)=>frames(layout).filter(x=>x.r===j).length===r.length))return layoutThree(source,page,tr.rows,clone(layout),measurePair,false);
+ const pair=source.items.map((e,i)=>({e,i})).filter(x=>x.e.page===page).sort((a,b)=>a.e.x-b.e.x);
+ if(pair.length===2&&sidePairMode(source,page,pair[0].i)==='pair'){assert(typeof wrap==='function','실측 줄배치 함수 필요');return layoutSidePair(source,page,pair.map(x=>x.i),clone(layout),typeof measurePair==='function'?measurePair:e=>{let rows=wrap(e,-1,source);return (1.1+Math.max(0,rows.length-1)*e.step)*e.pt*25.4/72+.8});}
  const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d);assert(Number.isInteger(page)&&page>=0&&page<d.pages,'Invalid page');finish(layout);
  assert(!(m.exam||Object.keys(m.teacher).length),'시험지는 정해진 시험지 레이아웃을 사용합니다.');
  assert(!d.items.some(e=>e.page===page&&(/^(cover:|toc:)/.test(e.data))),'고정 표지·목차는 임의 재배치하지 않습니다.');
@@ -172,6 +176,62 @@ export function insertLowerText(source,page,text,{wrap,pt=11.5}={}){
 // R54.5 stores already-materialized coordinates: export uses pages and
 // objects, never reflow again. Output-only projection removes grid plan
 // metadata after validation, retaining actual coordinates and orientations.
+// Bounded direct side-by-side: exactly two independent ordinary writing blocks.
+// One ordinary independent story and a single safe visual unit; translate visual
+// geometry only. A group is eligible only if all members are plain vector/image
+// primitives on this page and no indexed semantic model is attached.
+export function mixedSideInfo(d,page){
+ try{const m=readDocumentMeta(d),p=m.sheets[page]??m.layout,all=d.items.map((e,i)=>({e,i})).filter(x=>x.e.page===page);if(d.meta.rows.some(r=>!['GYO_FOLIO','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_BLOCK','GYO_SIZED'].includes(r.k)))return null;
+ const bs=all.filter(({e,i})=>e.kind===0&&!e.type&&!e.group&&e.text.trim()&&/^webflow:v1:/.test(e.data)&&d.items.filter(x=>x.data===e.data).length===1&&!d.meta.objectMap.get(i)?.size);if(bs.length!==1)return null;const bi=bs[0].i,body=bs[0].e,visual=all.filter(x=>x.i!==bi);if(!visual.length||visual.length>20)return null;const g=visual[0].e.group;
+ if(visual.length>1&&(!g||visual.some(({e})=>e.group!==g))||g&&d.items.some(e=>e.group===g&&e.page!==page))return null;
+ if(!visual.every(({e,i})=>[1,2,3,4,5,6,7,8].includes(e.kind)&&!e.type&&e.w>=0&&e.h>=0&&(!e.data||e.kind===5&&/^\d+$/.test(e.data)&&d.images[Number(e.data)-1]||e.data.startsWith('basic-shape:'))&&itemBlock(d,i)>=-1&&itemBlock(d,i)<=0||e.kind===5&&!e.type&&/^\d+$/.test(e.data)&&d.images[Number(e.data)-1]&&itemBlock(d,i)===-31))return null;
+ for(let {e,i} of visual)for(let k of (d.meta.objectMap.get(i)?.keys()??[]))if(!['GYO_BLOCK','GYO_SIZED'].includes(k))return null;
+ let l=Math.min(...visual.map(({e})=>e.x)),r=Math.max(...visual.map(({e})=>e.x+e.w)),top=Math.min(...visual.map(({e})=>e.y)),bottom=Math.max(...visual.map(({e})=>e.y+e.h)),box={x:l,y:top,w:r-l,h:bottom-top};if(box.w<1||box.h<1)return null;
+ const f=frames(p);if(f.length===1&&!p.regions.length&&p.columns===1){if(Math.min(r,body.x+body.w)>Math.max(l,body.x)+.1&&Math.min(bottom,body.y+body.h)>Math.max(top,body.y)+.1)return null;return {p,bi,visual:visual.map(x=>x.i),box,mode:'single'}}
+ if(f.length!==2||f.some(q=>q.r!==0))return null;let bc=f.findIndex(q=>Math.abs(body.x-q.x)<.5&&Math.abs(body.w-q.w)<.5&&body.y>=q.y-.5&&body.y+body.h<=q.b+.5);if(bc<0)return null;let vf=f[1-bc];if(l<vf.x-.5||r>vf.x+vf.w+.5||top<vf.y-.5||bottom>vf.b+.5)return null;return {p,bi,visual:visual.map(x=>x.i),box,mode:'pair',bodyFirst:bc===0};}catch{return null}
+}
+export function mixedSideTarget(d,page,a,b){const m=mixedSideInfo(d,page);return !!m&&((a===m.bi&&m.visual.includes(b))||(b===m.bi&&m.visual.includes(a)))}
+function layoutMixed(source,page,info,p,bodyFirst,stack,measure,build){
+ const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d),width=dims(p).w-p.left-p.right,height=dims(p).h-p.top-p.bottom,b=info.box;
+ if(build){p.columns=1;if(stack)p.regions=[];else{let usable=width-p.gutter,vw=Math.max(usable/2,b.w+2),bw=usable-vw;assert(bw>=28&&vw>=28,'그림 또는 도형의 너비가 너무 큽니다. 자유 배치에서 크기를 조정하세요.');p.regions=[{end:1,gutter:p.gutter,weights:bodyFirst?[bw,vw]:[vw,bw]}]}}
+ finish(p);let f=frames(p);assert(stack?f.length===1:f.length===2&&f.every(x=>x.r===0),'일반 본문과 그림·도형의 배치는 1단 또는 2단만 지원합니다.');let bf=stack?f[0]:f[bodyFirst?0:1],vf=stack?f[0]:f[bodyFirst?1:0];assert(b.w<=vf.w-.5&&b.h<=vf.b-vf.y-.5,'그림 또는 도형이 구역에 들어가지 않습니다.');
+ let q={...d.items[info.bi],x:bf.x,y:bf.y,w:bf.w};q.h=measure(q);assert(Number.isFinite(q.h)&&q.h>0,'본문 높이를 확인하세요.');let vy=vf.y,vx=stack?vf.x:vf.x+(vf.w-b.w)/2;if(stack){if(bodyFirst)vy=q.y+q.h+p.gap;else q.y=vy+b.h+p.gap}assert(q.y+q.h<=bf.b-.3&&vy+b.h<=vf.b-.3,'본문 또는 그림이 용지 높이를 넘어갑니다.');d.items[info.bi]=q;for(let i of info.visual){let e=d.items[i];d.items[i]={...e,x:e.x+vx-b.x,y:e.y+vy-b.y}}m.sheets[page]=p;d.tail=serializeDocumentMeta(d,m);return openGyo(serializeGyo(d));
+}
+
+function threeRows(d,page){
+ try{const m=readDocumentMeta(d),p=m.sheets[page]??m.layout,all=d.items.map((e,i)=>({e,i})).filter(x=>x.e.page===page);if(all.length!==3||['GYO_NOTE','GYO_BOOKREF','GYO_EXAM','GYO_TEACHER_PAGE','GYO_MASTER','GYO_FOOTER'].some(k=>d.meta.keyMap.has(k))||!all.every(({e,i})=>e.kind===0&&!e.type&&!e.group&&e.text.trim()&&/^webflow:v1:/.test(e.data)&&d.items.filter(q=>q.data===e.data).length===1&&!d.meta.objectMap.get(i)?.size))return null;
+ if(!p.regions.length&&p.columns===1)return {p,rows:all.sort((a,b)=>a.e.y-b.e.y).map(x=>[x.i]),single:true};
+ const f=frames(p),rows=[];for(const frame of f){const hits=all.filter(({e})=>Math.abs(e.x-frame.x)<.5&&Math.abs(e.w-frame.w)<.5&&e.y>=frame.y-.5&&e.y+e.h<=frame.b+.5);if(hits.length!==1)return null;(rows[frame.r]??=[]).push(hits[0].i)}if(rows.flat().length!==3||new Set(rows.flat()).size!==3)return null;return {p,rows,single:false};}catch{return null}
+}
+function layoutThree(source,page,rows,p,measure,build){
+ const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d),extent= (p.landscape?210:297)-p.top-p.bottom;let ordered=rows.flat(),indices=[...ordered].sort((a,b)=>a-b),targets=[];
+ if(build){p.columns=1;if(rows.every(r=>r.length===1)){p.regions=[];let f=frames(p)[0],y=f.y;for(let idx of ordered){let q={...d.items[idx],x:f.x,y,w:f.w};q.h=measure(q);assert(Number.isFinite(q.h)&&q.h>0&&y+q.h<=f.b-.3,'본문이 용지 높이를 넘어갑니다.');targets.push(q);y+=q.h+p.gap}}else{let used=0;const widths=dims(p).w-p.left-p.right;let needed=rows.map(r=>Math.max(22,...r.map(i=>{let e=d.items[i],w=(widths-(r.length-1)*p.gutter)/r.length;assert(w>=28,'단 너비가 부족합니다.');return measure({...e,w})+p.gap+1})));assert(needed.every(Number.isFinite)&&needed.reduce((a,b)=>a+b,0)<=extent,'본문이 단의 높이를 넘어갑니다.');p.regions=rows.map((r,j)=>({end:j===rows.length-1?1:(used+=needed[j])/extent,gutter:p.gutter,weights:r.map(()=>1)}))}}
+ if(!targets.length){finish(p);let f=frames(p);assert(f.length===3&&rows.every((r,j)=>f.filter(x=>x.r===j).length===r.length),'나란히 배치된 본문의 단 구성을 유지하세요.');for(let j=0;j<rows.length;j++)for(let c=0;c<rows[j].length;c++){let frame=f.find(x=>x.r===j&&x.c===c),e=d.items[rows[j][c]],q={...e,x:frame.x,y:frame.y,w:frame.w};q.h=measure(q);assert(Number.isFinite(q.h)&&q.h>0&&q.y+q.h<=frame.b-.3,'본문이 단의 높이를 넘어갑니다.');targets.push(q)}}
+ for(let j=0;j<3;j++)d.items[indices[j]]=targets[j];m.sheets[page]=p;d.tail=serializeDocumentMeta(d,m);return openGyo(serializeGyo(d));
+}
+function moveThree(source,page,a,b,side,measure,info){let rows=info.rows.map(r=>r.filter(i=>i!==a)).filter(r=>r.length),ri=rows.findIndex(r=>r.includes(b));assert(ri>=0,'본문 위치를 확인하세요.');let r=rows[ri];if(side==='left'||side==='right'){let bi=r.indexOf(b);r.splice(bi+(side==='right'?1:0),0,a)}else rows.splice(ri+(side==='below'?1:0),0,[a]);return layoutThree(source,page,rows,clone(info.p),measure,true)}
+
+export function sidePairMode(d,page,i){
+ try{let m=readDocumentMeta(d),p=m.sheets[page]??m.layout,items=d.items.map((e,j)=>({e,j})).filter(x=>x.e.page===page);if(['GYO_NOTE','GYO_BOOKREF','GYO_EXAM','GYO_TEACHER_PAGE','GYO_MASTER','GYO_FOOTER'].some(k=>d.meta.keyMap.has(k))||items.length!==2||!items.some(x=>x.j===i)||!items.every(({e,j})=>e.kind===0&&!e.type&&!e.group&&e.text.trim()&&/^webflow:v1:/.test(e.data)&&d.items.filter(x=>x.data===e.data).length===1&&!d.meta.objectMap.get(j)?.size))return null;
+ const f=frames(p);if(f.length===1&&!p.regions.length&&p.columns===1)return 'single';
+ if(f.length===2&&f.every(q=>q.r===0)&&items.every(({e})=>f.some(q=>Math.abs(e.x-q.x)<.5&&Math.abs(e.w-q.w)<.5))&&Math.abs(items[0].e.x-items[1].e.x)>1)return 'pair';return null}catch{return null}
+}
+export const sideBySideEligible=(d,page,i)=>((m)=>m&&(i===m.bi||m.visual.includes(i)))(mixedSideInfo(d,page))||!!sidePairMode(d,page,i)||!!threeRows(d,page)?.rows.flat().includes(i);
+function layoutSidePair(source,page,order,p,measure){
+ const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d);finish(p);const f=frames(p);assert(f.length===1||f.length===2&&f.every(q=>q.r===0),'두 본문의 직접 배치는 1단 또는 2단만 지원합니다.');
+ const targets=[],indices=[...order].sort((a,b)=>a-b);let y=f[0].y;
+ for(let j=0;j<2;j++){let e=d.items[order[j]],slot=f.length===1?f[0]:f[j],q={...e,x:slot.x,y:f.length===1?y:slot.y,w:slot.w};let h=measure(q);assert(Number.isFinite(h)&&h>0&&q.y+h<=slot.b-.3,'본문이 단의 높이를 넘어갑니다. 내용을 줄이거나 단·구역 설정을 이용하세요.');targets.push({...q,h});y=q.y+h+p.gap}
+ for(let j=0;j<2;j++)d.items[indices[j]]=targets[j];
+ m.sheets[page]=p;d.tail=serializeDocumentMeta(d,m);return openGyo(serializeGyo(d));
+}
+export function sideBySidePair(source,page,a,b,side,measure){
+ const mixed=mixedSideInfo(source,page);if(mixed){assert(mixedSideTarget(source,page,a,b)&&['left','right','above','below'].includes(side)&&typeof measure==='function','본문과 독립 그림·도형만 함께 배치할 수 있습니다.');let stack=['above','below'].includes(side),first=['left','above'].includes(side),bodyFirst=(a===mixed.bi)===first;return layoutMixed(source,page,mixed,clone(mixed.p),bodyFirst,stack,measure,true)}
+ const three=threeRows(source,page);if(three){assert(a!==b&&three.rows.flat().includes(a)&&three.rows.flat().includes(b)&&['left','right','above','below'].includes(side)&&typeof measure==='function','일반 본문의 배치 위치를 확인하세요.');return moveThree(source,page,a,b,side,measure,three)}
+ const mode=sidePairMode(source,page,a);assert(a!==b&&['left','right','above','below'].includes(side)&&mode&&sidePairMode(source,page,b)===mode&&typeof measure==='function','두 개의 독립 일반 본문만 같은 쪽에서 나란히 배치할 수 있습니다.');
+ const m=readDocumentMeta(source),p=clone(m.sheets[page]??m.layout),stack=side==='above'||side==='below';
+ if(stack){assert(mode==='pair','나란히 배치된 두 본문만 1단으로 되돌릴 수 있습니다.');p.regions=[];p.columns=1}else if(mode==='single')p.regions=[{end:1,gutter:p.gutter,weights:[1,1]}];
+ return layoutSidePair(source,page,side==='left'||side==='above'?[a,b]:[b,a],p,measure);
+}
 export function projectGrid(source){
  const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d);
  for(let p of [m.layout,...Object.values(m.sheets)])finish(p);

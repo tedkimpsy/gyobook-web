@@ -1,5 +1,5 @@
 {
-  "source": "Web R0.4.28 Portable; canonical bank unchanged from R0.4.22; 128 native slash sources separately in native-slash-source-manifest.json",
+  "source": "Web R0.4.29 Portable; canonical bank unchanged from R0.4.22; 128 slash sources and 27 authored part data separately manifested",
   "templates": {
     "templates/001.gyo": "5a205dec9d4564cd5bb028034f901b2a00674cf06e2cd0ed3f883a5ec1690e9d",
     "templates/002.gyo": "b0bd7f1cfadb4190a0f8cc960767ab17f3886221d2e524cc3f352a6fba43d0aa",

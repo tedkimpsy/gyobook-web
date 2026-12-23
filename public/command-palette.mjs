@@ -2,6 +2,7 @@ export const normalize=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('ko'
 const initials=s=>Array.from(String(s??'')).map(c=>{let n=c.charCodeAt(0)-0xac00;return n>=0&&n<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)]:c;}).join('');
 export function searchCommands(commands,query){
  const q=normalize(query);if(!q)return commands;
+ if(/^(?:b|tb|t)\d{2}$/.test(q)){const exact=commands.flatMap(c=>{let ts=c.templateIds.filter(t=>normalize(t.code)===q);return ts.length?[{...c,templateIds:ts,label:ts[0].name,hint:ts[0].code,exactTemplateCode:ts[0].code}]:[]});if(exact.length)return exact;}
  if(/^\d+$/.test(q)){const exact=commands.find(c=>String(c.id)===q);if(exact)return [exact,...commands.filter(c=>c!==exact&&String(c.id).includes(q))];}
  return commands.map((c,index)=>{const labels=c.labels.map(normalize),keys=[...labels,normalize(c.hint),normalize(c.aliases),...c.occurrences.map(o=>normalize(o.section+' '+o.searchKeys)),...c.templateIds.map(t=>normalize(t.code+' '+t.name))];
  const score=labels.includes(q)?0:labels.some(x=>x.startsWith(q))?1:labels.some(x=>x.includes(q))?2:keys.some(x=>x.startsWith(q))?3:keys.some(x=>x.includes(q))?4:c.labels.some(x=>normalize(initials(x)).includes(q))?5:99;

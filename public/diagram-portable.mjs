@@ -54,7 +54,7 @@ function revalueNative(doc,index,text){let m=readRich(doc,index),old=m.text;if(o
  for(let r of m.runs){let a=Math.max(r.from,old.length-suf),b=Math.min(r.to,old.length);if(a<b)push(text.length-old.length+a,text.length-old.length+b,r)}
  return writeRich(doc,index,text,out)
 }
-export function portableDiagram(bytes,group,patch,measure=browserDiagramNeed){
+export function portableDiagram(bytes,group,patch,measure=browserDiagramNeed,options={}){
  let d=openGyo(bytes);assert(d.pages===1&&!d.images.length&&d.items.length&&d.items.every(e=>e.group===group&&e.page===0),'독립 단일 도해만 편집할 수 있습니다.');
  let id=Math.abs(itemBlock(d,0));assert([665,690].includes(id)&&d.items.every((e,i)=>Math.abs(itemBlock(d,i))===id&&e.data==='textbook:block:1'),'지원하지 않는 도해 구성');
  const original=decodeGroup(id,d.items),rows=parseDiagramPatch(id,patch),off=id===665?44:5,stride=id===665?3:2,n=original.length;
@@ -65,9 +65,15 @@ export function portableDiagram(bytes,group,patch,measure=browserDiagramNeed){
  for(let i=off+n*stride;i<d.items.length;i++)indices.push(i);
  let out=blank();out.tail='\n'+d.meta.rows.filter(r=>r.id===undefined).map(r=>r.line.trim()).join('\n')+'\n';out.items=indices.map((i,j)=>{for(let row of d.meta.rows)if(row.id===i)out.tail+='\n'+remapIndexedRecord(row.line,j)+'\n';return clone(d.items[i])});out=openGyo(serializeGyo(out));
  for(let c of changes){out.items[c.marker].idx=id===665?181000+c.row.x:451000+c.row.x*1001+c.row.y;out=revalueNative(out,c.label,c.row.label);out=openGyo(serializeGyo(out))}
- let base=d.items[0],dim=dimensions(d,0);for(let [i,e] of out.items.entries())e.rich=hasRich(out,i);
- const p=plan(out,base.w,measure);if(id===665)continuum(p,rows);else curve(p,rows);
- for(let e of out.items){e.x+=base.x;e.y+=base.y;assert(e.x>=-.001&&e.y>=-.001&&e.x+e.w<=dim.w+.001&&e.y+e.h<=dim.h+.001,'도해가 쪽 범위를 벗어납니다.');delete e.rich}
+ let base=d.items[0],dim=dimensions(d,0),targetW=options.targetWidth??base.w,targetX=options.targetX??base.x,targetY=options.targetY??base.y;
+ if(options.freshResize){
+  assert(Number.isFinite(targetW)&&targetW>=38&&targetW<=297&&Number.isFinite(targetX+targetY),'도해 새 단 너비 오류');
+  if(id===665){let scale=clamp(targetW/172,.64,1.22),tail=(out.items.length-44-3)%3===2?5:3;out.items[3].pt=Math.max(9,10.6*scale);out.items[4].pt=out.items[5].pt=Math.max(10,16.6*scale);for(let j=0;j<rows.length;j++)out.items[46+3*j].pt=Math.max(8.5,12.1*scale);out.items.at(-3).pt=out.items.at(-2).pt=Math.max(9,13*scale);out.items.at(-1).pt=Math.max(7.8,(tail===5?9.55:8.8)*scale)}
+  else {let compact=targetW<109,revised=out.items.length%2===0;out.items[1].pt=10.5;for(let j=0;j<rows.length;j++)out.items[6+2*j].pt=compact?8.6:10.5;out.items.at(revised?-3:-2).pt=compact?8.8:10.3;out.items.at(revised?-2:-1).pt=8.35;if(revised)out.items.at(-1).pt=compact?8.4:9.4}
+ }
+ for(let [i,e] of out.items.entries())e.rich=hasRich(out,i);
+ const p=plan(out,targetW,measure);if(id===665)continuum(p,rows);else curve(p,rows);
+ for(let e of out.items){e.x+=targetX;e.y+=targetY;assert(e.x>=-.001&&e.y>=-.001&&e.x+e.w<=dim.w+.001&&e.y+e.h<=dim.h+.001,'도해가 쪽 범위를 벗어납니다.');delete e.rich}
  let result=openGyo(serializeGyo(out));decodeGroup(id,result.items);return result
 }
 function diagramRows(e,i=-1,d=null){

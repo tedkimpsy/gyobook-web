@@ -1,3 +1,4 @@
+import {readDocumentMeta as nativeSlotMeta,frames as nativeSlotFrames} from './document-meta.mjs';
 import {parseSparkRecord,validateSparkDocument} from './spark-model.mjs';
 export const fieldNames=['page','kind','x','y','w','h','pt','step','stroke','bold','align','fg','bg','group','type','idx'];
 const ints=new Set(['page','kind','bold','align','fg','bg','group','type','idx']);
@@ -112,12 +113,22 @@ function validatePlacementDestExtras(dest){
   sc.skip();if(sc.p!==row.line.length)invalid();
  }
 }
-export function insertTemplatePage(dest,src,blockPage=null,{forceNew=false}={}){
+export function nativeInsertionFrames(doc,page){if(!Number.isInteger(page)||page<0||page>=doc.pages)throw Error("잘못된 페이지");let m=nativeSlotMeta(doc),p=m.sheets[page]??m.layout;return nativeSlotFrames(p).map(f=>({...f,gap:p.gap}))}
+export function insertTemplatePage(dest,src,blockPage=null,{forceNew=false,nativeSlot=null}={}){
  if(dest.meta.keyMap.has('GYO_GRID')&&(src.meta.keyMap.has('GYO_TEXT')||src.meta.keyMap.has('GYO_TEXT2')))throw Error('다단 그리드의 부분 글자 서식은 안전하게 출력할 수 없습니다.');
  if((blockPage!==null&&src.pages!==1)||src.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H'].includes(r.k)))throw Error('페이지 삽입을 지원하지 않는 원본입니다.');
  if(dest.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_SIZED','GYO_GENOGRAM'].includes(r.k)))throw Error('현재 문서의 고급 조판 속성을 보존하기 위해 새 문서에서 서식을 여세요.');
  validatePlacementDestExtras(dest);
- const d=openGyo(serializeGyo(dest));const off=d.items.length,g0=Math.max(0,...d.items.map(e=>e.group)),pg=blockPage===null?(d.items.length||forceNew?d.pages:0):blockPage,io=d.images.length;let dx=0,dy=0;if(blockPage!==null){if(pg<0||pg>=d.pages)throw Error("잘못된 페이지");let l=layout(d,pg),dim=dimensions(d,pg),visible=src.items.filter(e=>e.w>0||e.h>0);let left=Math.min(...visible.map(e=>e.x)),top=Math.min(...visible.map(e=>e.y)),right=Math.max(...visible.map(e=>e.x+e.w)),bottom=Math.max(...visible.map(e=>e.y+e.h)),y=Math.max(l.top,...d.items.filter(e=>e.page===pg&&(e.w>0||e.h>0)).map(e=>e.y+e.h+l.gap));if(right-left>dim.w-l.left-l.right+.01||y+bottom-top>dim.h-l.bottom+.01)throw Error("현재 쪽의 여백이 부족합니다. 페이지 삽입을 선택하세요.");dx=l.left-left;dy=y-top;}if(blockPage===null)d.pages=Math.max(d.pages,pg+src.pages);
+ const d=openGyo(serializeGyo(dest));const off=d.items.length,g0=Math.max(0,...d.items.map(e=>e.group)),pg=blockPage===null?(d.items.length||forceNew?d.pages:0):blockPage,io=d.images.length;let dx=0,dy=0;if(blockPage!==null){if(pg<0||pg>=d.pages)throw Error("잘못된 페이지");let l=layout(d,pg),dim=dimensions(d,pg),visible=src.items.filter(e=>e.w>0||e.h>0);let left=Math.min(...visible.map(e=>e.x)),top=Math.min(...visible.map(e=>e.y)),right=Math.max(...visible.map(e=>e.x+e.w)),bottom=Math.max(...visible.map(e=>e.y+e.h)),y=Math.max(l.top,...d.items.filter(e=>e.page===pg&&(e.w>0||e.h>0)).map(e=>e.y+e.h+l.gap));if(nativeSlot!==null){
+  if(!Number.isInteger(nativeSlot.r)||!Number.isInteger(nativeSlot.c))throw Error('삽입할 단을 선택하세요.');
+  let f=nativeInsertionFrames(d,pg).find(q=>q.r===nativeSlot.r&&q.c===nativeSlot.c);
+  const sl=layout(src,0),sd=dimensions(src,0),sw=sd.w-sl.left-sl.right;
+  if(!f||Math.abs(sw-f.w)>.055)throw Error('선택한 단의 너비에 맞는 원본 도해가 없습니다.');
+  if(left<sl.left-.06||right>sl.left+sw+.06||top<sl.top-.06)throw Error('원본 도해가 단 경계를 넘습니다.');
+  const yy=Math.max(f.y,...d.items.filter(e=>e.page===pg&&(e.w>0||e.h>0)&&e.x+e.w>f.x+.01&&e.x<f.x+f.w-.01&&e.y+e.h>f.y+.01&&e.y<f.b-.01).map(e=>e.y+e.h+f.gap));
+  if(yy+bottom-sl.top>f.b+.01)throw Error('선택한 단에 공간이 부족합니다. 다른 단 또는 빈 쪽을 선택하세요.');
+  dx=f.x-sl.left;dy=yy-sl.top;
+ }else{if(right-left>dim.w-l.left-l.right+.01||y+bottom-top>dim.h-l.bottom+.01)throw Error("현재 쪽의 여백이 부족합니다. 페이지 삽입을 선택하세요.");dx=l.left-left;dy=y-top;}}if(blockPage===null)d.pages=Math.max(d.pages,pg+src.pages);
  for(let im of src.images)d.images.push(im);
  for(let e of src.items)d.items.push({...e,page:pg+e.page,x:e.x+dx,y:e.y+dy,group:e.group?e.group+g0:0,data:e.kind===5?String(Number(e.data)+io):e.data,raw:undefined,original:undefined});
  for(let row of src.meta.rows){if(!['GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2'].includes(row.k))continue;if(row.id===undefined||row.id<0||row.id>=src.items.length)throw Error('서식 메타데이터 인덱스 오류');d.tail+='\n'+remapIndexedRecord(row.line.trim(),row.id+off)+'\n'}

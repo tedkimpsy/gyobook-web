@@ -3,4 +3,15 @@ const bases=['내담자','상담자','피상담자','학교상담','학교상담
 const common=['','의','도','만','에','에서','에게','한테','께','부터','까지','처럼','마다','보다','에서는','에는','에게는','에도','에서도','에게도','와의','과의','으로부터','로부터'];
 export const clinicalWords=new Set(['초진단적','범진단적']);
 for(const base of bases){for(const stem of [base,base+'들']){let j=(stem.charCodeAt(stem.length-1)-0xac00)%28;let suffixes=[...common,j?'은':'는',j?'이':'가',j?'을':'를',j?'과':'와',j&&j!==8?'으로':'로'];for(let s of suffixes){if((s==='와의'&&j)||(s==='과의'&&!j)||(s==='로부터'&&j&&j!==8)||(s==='으로부터'&&(!j||j===8)))continue;clinicalWords.add(stem+s)}}}
-export function clinicalFindingFilter(findings){return findings.filter(x=>!clinicalWords.has(x.token))}
+// Exact editing terms, not generic morphology. NIKL Online 가나다 324447:
+// "줄 바꿈" is spaced. Keep the finding and supply meaning-preserving choices;
+// do not suppress the issue or autocorrect the manuscript.
+const editingSpacingCandidates=new Map([
+ ['줄바꿈',['줄 바꿈']],
+ ['줄바꿈되는지',['줄 바꿈이 되는지','줄이 바뀌는지']],
+ ['줄바꿈이되는지',['줄 바꿈이 되는지']],
+ ['줄바꿈되다',['줄 바꿈이 되다','줄이 바뀌다']],
+ ['줄바꿈됩니다',['줄 바꿈이 됩니다','줄이 바뀝니다']],
+ ['줄바꿈했는지',['줄 바꿈을 했는지','줄을 바꿨는지']]
+]);
+export function clinicalFindingFilter(findings){return findings.filter(x=>!clinicalWords.has(x.token)).map(x=>Array.isArray(x.suggestions)&&editingSpacingCandidates.has(x.token)?{...x,suggestions:[...editingSpacingCandidates.get(x.token)]}:x)}

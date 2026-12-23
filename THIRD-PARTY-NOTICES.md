@@ -7,3 +7,5 @@
 - Original project diagrams and form assets publicly available for QA with the owner's rights representation. No actual test-question banks, scoring keys or real clinical records included.
 - PyMuPDF (AGPL/commercial), Playwright, Typst, Python, Node, and Chrome are installed separately from their official upstream sources; this repo does not redistribute their runtime binaries. Review third-party rights before any commercial distribution or packaging.
 - User-installed system fonts are not included.
+
+- R0.4.29 responsive diagram source: `public/approved-native-parts.json` derives from the original owner-authorized R54.5 Approved536 authored geometry; V30/V54 reuse the existing native diagram port. `responsive-v-provenance.json` records provenance, exact asset hashes and supported widths. These are project-native source assets under the owner’s public QA rights representation, not a new third-party library or blanket external redistribution license. Existing original attributions remain in place.

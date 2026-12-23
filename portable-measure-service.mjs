@@ -2,6 +2,12 @@ import {measureInfo} from './public/measure-wizard.mjs';
 import {buildMeasure,encodeMeasure,validateMeasure} from './portable-measure.mjs';
 import {measureLegacyAnnotation} from './annotation-legacy-measure.mjs';
 const ensure=(v,s)=>{if(!v)throw Error(s)};
+export function measurePalette(api,bytes,group){
+ const d=api.openGyo(bytes);ensure(Number.isInteger(group)&&group>0&&d.pages===1&&!d.images.length&&d.items.length>=2&&d.items.every(e=>e.group===group&&e.page===0),'독립 측정 도해 데이터만 읽습니다.');
+ let old=measureInfo(d,0);ensure(old,'측정 도해 원본 설정이 없습니다.');const a=buildMeasure(old.spec,old.width);ensure(a.v.length===d.items.length,'색상 역할을 안전하게 확인할 수 없습니다.');const observed=new Map(),result={},ambiguous=[];
+ for(let [i,e] of a.v.entries())for(let k of ['fg','bg'])if(e[k]>=0&&d.items[i][k]>=0){if(!observed.has(e[k]))observed.set(e[k],new Set());observed.get(e[k]).add(d.items[i][k])}
+ for(let [k,v] of observed)if(v.size===1)result[k]=[...v][0];else ambiguous.push(k);return {colors:result,ambiguous}
+}
 export function portableMeasureEdit(api,bytes,group,j){
  ensure(Number.isInteger(group)&&group>0&&j&&typeof j.title==='string'&&j.title.length<=72&&typeof j.meta==='string'&&j.meta.length<=512&&typeof j.subject==='string'&&j.subject.length<=64&&Number.isFinite(j.width)&&j.width>=38&&j.width<=297.001&&![j.title,j.meta,j.subject].some(s=>/[\x00-\x1f]/.test(s)),'측정 도해 설정 오류');
  const d=api.openGyo(bytes);ensure(d.pages===1&&!d.images.length&&d.items.length>=2&&d.items.every(e=>e.group===group&&e.page===0),'독립 도해 데이터만 편집할 수 있습니다.');

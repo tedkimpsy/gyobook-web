@@ -1,0 +1,10 @@
+id,외부보고 항목,current_status,실제근거,evidence
+EXT27-01,쓰기 제목 글자 크기 Enter/Tab 되돌아감,reproduced_29_fixed,"실제 물리 포인터22pt→입력초점 BODY→저장22pt 재현; 수정 후 Enter/Tab30pt, 재열기 exact, PDF 30.000pt; 42pt 긴 제목 h46.9mm, 다음 본문 y75.9mm, 원래 Windows strict3/3.",heading-result.json; heading-native-result.json
+EXT27-02,선택한 쓰기 본문 복사/붙여넣기/복제 없음,fixed_integrated,"실제 390/768/1366 쓰기 일반 독립 본문 2→3→4, same-page opaque token, 네이티브 선택 텍스트 동작 동일, 4단계 UndoRedo exact. 수정한 원본/stale 다른 문서/grid/exam/참조 보호 exact, native4 items/PDF.",writing-copy integrated actual/native
+EXT27-03,두 번째 글머리/번호 항목 Tab 들여쓰기,current_pass_no_patch,"실제 .29 두 번째 bullet/number Tab 들여쓰기 PASS (원문 유지), 오래된 .27 보고를 현재 결함으로 주장하지 않음.",actual active list Tab second row
+EXT27-04,차트 값 문자 오류 행/열 표시 없음,fixed_integrated,"실제 문자 한글 입력과 확인 요청 delta0, 1행·값 구체 오류/red invalid/기존 preview stale 유지/focus. Pie -1 422, bar -1 200.",client-ui-result.json (actual Korean input)
+EXT27-05,점수 척도 max4→9 범위 변경,current_pass_no_patch,"max4에서 9 입력 시 실제 자료의 출처 확인 · 1~4 범위의 정수를 입력하세요. red aria-invalid, Apply disabled. 수정3 정상 적용, GYO reopen exact/PDF1p.",independent clinical QA
+EXT27-06,줄바꿈되는지→탈바꿈하는지 잘못된 맞춤법 제안,reproduced_fixed_integrated,"실제 무관한 탈바꿈하는지 추천 재현. 정확한 6개 편집 표기에 의미상 관련 후보만, 원고 자동수정 없음; 실제 줄바꿈되는지 후보 2개, 명시 적용 1곳만 변경, 나머지 탈바꿈하는지/맞춤뻡/전문어/geometry/tail 유지, GYO reopen/PDF1p JS0. 210-token benchmark non-target offset/top exact.",integrated spell actual UI/PDF
+EXT27-07,임상 프로파일 전체 쪽의 데이터 편집 진입 찾기 어려움,fixed_integrated,"T45 일반 제목·문항 선택시 별도 점수 바로가기, TB45 직접; 30/30 full/TB actual UI+native30 exact, 183 independent page objects exact; 동일 유형 TB45 2개 actual 1번째/2번째 레이블 및 서로 다른 65/77 값; dual2/2.",clinical-entry29 & dual-integrated29
+EXT27-08,마인드맵 PDF 텍스트 추출 root3 읽기 순서,semantic_expected_no_patch,"실제 기본 4개 라벨: wizard Tab/preview DOM/editor DOM/Web PDF texttrace/원래 Windows native PDF content stream 모두 root-first. x/y 공간 정렬만 세부 노드 먼저 나오는 것은 실제 배치상 자연스러움. 의미 읽기 순서를 바꾸려고 좌표 왜곡하지 않음, tagged PDF는 미검증.",actual mindmap reading-order proof
+EXT27-09,B01 vs TB01 검색 결과 혼입,fixed_integrated,실제 4 화면 gallery337/856; rail337/856; all-command630/1001; slash630/1001 모두 정확. 원본 일반 검색 결과 순서 유지.,alias-integrated29.json
