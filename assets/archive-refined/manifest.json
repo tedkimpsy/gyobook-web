@@ -1,0 +1,90 @@
+[
+  {
+    "id": "034",
+    "sourceSha": "740f09e2d105057944c61437d3671a8deafe4cec05123ffb41a840171350f6f5",
+    "sha": "15430a239af934f84cdd6cc5c99c75188186d8204118d3a55e95ac546b824628",
+    "old": "색의 농도는 치료 효과나 점수를 뜻하지 않는다.",
+    "new": "여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "036",
+    "sourceSha": "cd60ba6cb0ab9331959f36ae6bb4d59c28e162a7465f6f763d8742e03eea3b10",
+    "sha": "5919103a2b17f4572adbbdd11d1712b64bd6763ada408a78050609d5eda17e2a",
+    "old": "밝은 부분이 더 나은 선택을 뜻하지는 않는다.",
+    "new": "여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "038",
+    "sourceSha": "21da4f3e5dacdfbfcc76d6b968cd1d0c1554787a9e92ffa83c2e2093621cf6d7",
+    "sha": "c701d9e7c9603b2954ff0d1583cad6efd0dacaf05745e8a00b76dfb50b1feb3f",
+    "old": "색은 개입의 우열이나 위험도를 뜻하지 않는다.",
+    "new": "여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "039",
+    "sourceSha": "cf069b4bd65a961501a29ff47c2164f55f35fda49a439bf93b0e064d7e1b6e99",
+    "sha": "12b9f1d9ce96ceb718b87846d6eaf0f54e7b7c82516228065eaae0a721034b7f",
+    "old": "색의 농도는 개입의 강도를 뜻하지 않는다.",
+    "new": "여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "057",
+    "sourceSha": "5305ebbc324b97b81c46f6698f87b1240cda71281262328493a4738f117f6b78",
+    "sha": "5c1b08804a39ff375ad688640dad87f3d0a766c12d4bd75f97f6963ad2b1d1b8",
+    "old": "협력 정도가 변하는 과정을 보여 주는 예시이며, 실제 측정값은 아닙니다.",
+    "new": "협력 정도가 변하는 과정을 보여 주는 예시입니다. 여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "069",
+    "sourceSha": "8bf47d69aa82e74904b4f971a1c73743962c0248e844989c27f664dbe964cde0",
+    "sha": "55a170253499452206a603d47697bbaff069bb8fb1448747fe29fe04a65bb13c",
+    "old": "실제 측정 점수를 나타낸 그래프가 아닙니다.",
+    "new": "여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "150",
+    "sourceSha": "28d872b2102e7480e9c45125d739e7d81d4a663b0b499930a957e2d63dab02cf",
+    "sha": "6e943a16990582a7cc0f427d7ce7ec35435ccb7fc7ef5fb2e20d06fa6f10205d",
+    "old": "협력 정도가 변하는 과정을 보여 주는 예시이며, 실제 측정값은 아닙니다.",
+    "new": "협력 정도가 변하는 과정을 보여 주는 예시입니다. 여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "168",
+    "sourceSha": "8d81a70b12771e1ecd869d6fe43761ef88e6405bff70e1e47f15a6dacb121c40",
+    "sha": "cf2e8b7ce237117f7ab0d6ffbfb2f961ba31252733a7850aa7699e1009d24ba8",
+    "old": "실제 측정 점수를 나타낸 그래프가 아닙니다.",
+    "new": "여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "184",
+    "sourceSha": "cc4918933a50f729e4d49d63179638a4198976152cab6ab7ba963faf9b2e7cc4",
+    "sha": "9f46c62e8bcdd4a4c4cfae11a9bf89132d7bea7ca7e607947e24fbb571525eb1",
+    "old": "층의 너비는 변화량을 뜻하지 않는다.",
+    "new": "여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "187",
+    "sourceSha": "2e5a78b706efff76df261c24db62b49c014c136e576b18f9d76c48b788d6fe95",
+    "sha": "9f86bfc5f9b12e434a53f0a7e76db93c447f755e246825ad185a727af1370f62",
+    "old": "협력 정도가 변하는 과정을 보여 주는 예시이며, 실제 측정값은 아닙니다.",
+    "new": "협력 정도가 변하는 과정을 보여 주는 예시입니다. 여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  },
+  {
+    "id": "247",
+    "sourceSha": "4ad5906245d85e86f2de2e731f4a5243ab176b7e732cc406e2fd5577ffacd656",
+    "sha": "0557dbf06ef32c2ec59b23412da1095094332a083343f9fd285c1aa8d43fe711",
+    "old": "실제 측정 점수를 나타낸 그래프가 아닙니다.",
+    "new": "여기에 추가적인 설명을 입력할 수 있습니다.",
+    "sourceUnchanged": true
+  }
+]

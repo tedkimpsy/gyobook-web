@@ -7,6 +7,16 @@ const rows=d=>tailInfo(d.tail).rows;const indexLine=(r,i)=>r.id===i;
 function itemRows(d,i){return d.meta.objectMap.get(i)??new Map();}
 function setTail(d,rs){d.tail='\n'+rs.map(r=>r.line.endsWith('\n')?r.line:r.line+'\n').join('');d.meta=tailInfo(d.tail);return d;}
 function teacherPage(d,page){return rows(d).some(r=>r.k==='GYO_TEACHER_PAGE'&&new RegExp('^GYO_TEACHER_PAGE\\s+'+page+'\\s+1(?:\\s|$)').test(r.line));}
+// Archived V01–29 are native authored text/vector objects, sometimes with a
+// preserved binary illustration. Native FreeParts flattens them after explicit
+// consent. Do not reinterpret any semantic model or migrate unknown metadata.
+function referenceGroup(d,i){
+ const e=d.items[i],k=Math.abs(itemBlock(d,i));if(!e?.group||k<636||k>664||[652,657].includes(k))return false;
+ if([...d.meta.keyMap.keys()].some(x=>!['GYO_FOLIO','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_SIZED','GYO_GAP'].includes(x)))return false;
+ const ids=d.items.map((q,j)=>q.group===e.group?j:-1).filter(j=>j>=0);
+ if(ids.length<2||!ids.some(j=>d.items[j].data==='visual:reference:1'||d.items[j].data==='visual:reference:2'))return false;
+ return ids.every(j=>{const q=d.items[j];return q.page===e.page&&Math.abs(itemBlock(d,j))===k&&!q.type&&q.kind<=8&&![...itemRows(d,j).keys()].some(x=>!['GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_SIZED','GYO_GAP'].includes(x))&&(q.kind===5?/^\d+$/.test(q.data)&&!!d.images[Number(q.data)-1]:['visual:reference:1','visual:reference:2'].includes(q.data))&&(!q.kind?!/[\uE001-\uF8FF]/.test(q.text):true)});
+}
 function editability(d,i,{detachVisual=false}={}){
  const e=d.items[i];if(!e)return '선택 개체 없음';
  if(teacherPage(d,e.page))return '교사용 전용 페이지는 보호됩니다.';
@@ -14,6 +24,7 @@ function editability(d,i,{detachVisual=false}={}){
  if(!e.kind&&[...e.text].some(c=>c.charCodeAt(0)>0xe000&&c.charCodeAt(0)<=0xf8ff))return '각주/미주 앵커가 있는 문단';
  if(e.idx>=610&&e.idx<=615&&e.data==='textbook:block:1')return '정답/해설 역할 보호';
  const k=itemBlock(d,i);
+ if(detachVisual&&referenceGroup(d,i))return '';
  if(e.data?.startsWith('basic-shape:'))return k<=0?'':'본문 배치 개체';
  if(e.kind===5&&/^\d+$/.test(e.data))return k<=0?'':'본문 배치 그림';
  if(detachVisual&&Math.abs(k)>=636&&Math.abs(k)<=696&&![665,690,689,691,692,693,694,695,696].includes(Math.abs(k))&&['textbook:block:1','visual:approved:536'].includes(e.data)&&e.kind!==5)return '';
@@ -43,8 +54,8 @@ export function group(d,ids,page){
 }
 export function ungroup(d,ids,page,{detachVisual=false}={}){
  const ss=selection(d,ids,page,true),g=d.items[ss[0]].group;if(g<=0||ss.some(i=>d.items[i].group!==g))fail('그룹 하나를 선택하세요.');
- safe(d,ss,{detachVisual});const x=clone(d),provenance=[];
- for(const i of ss){let e=x.items[i];provenance.push({index:i,group:e.group,sourceKind:itemBlock(d,i),idx:e.idx,type:e.type,data:e.data});e.group=0;}
+ safe(d,ss,{detachVisual});const archival=detachVisual&&referenceGroup(d,ss[0]);const x=clone(d),provenance=[];
+ for(const i of ss){let e=x.items[i];provenance.push({index:i,group:e.group,sourceKind:itemBlock(d,i),idx:e.idx,type:e.type,data:e.data});e.group=0;if(archival){e.idx=0;e.type=0;if(e.kind!==5)e.data='';}}
  freeIntent(x,ss);return result(x,ss,provenance);
 }
 export function editPart(d,i,change,{measureText}={}){

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "063",
+    "sourceSha": "1c50a6ca49f7631b0e07d02e5780b591878c0450d806ec03d7482339cdf96e57",
+    "sha": "d7c0b3f7f136f8152391607b107fc4b247e6e1835582e0527c3aa0e9b2eb2322",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "index": 18,
+        "x0": 95.85,
+        "x1": 97.44999999999999,
+        "w0": 18.30000000000001,
+        "w1": 15.100000000000012
+      },
+      {
+        "index": 19,
+        "x0": 95.85,
+        "x1": 97.44999999999999,
+        "w0": 18.30000000000001,
+        "w1": 15.100000000000012
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "159",
+    "sourceSha": "03fd575f906b80c146ca03ab5677e3f21e7b68cd0097fa425440c8faf31c1f41",
+    "sha": "a6114ab443e7fc7e28fd7c560e3094d0280caefd497539c21f50ac69eb206e55",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "index": 18,
+        "x0": 95.85,
+        "x1": 97.44999999999999,
+        "w0": 18.30000000000001,
+        "w1": 15.100000000000012
+      },
+      {
+        "index": 19,
+        "x0": 95.85,
+        "x1": 97.44999999999999,
+        "w0": 18.30000000000001,
+        "w1": 15.100000000000012
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "160",
+    "sourceSha": "1d2c0049f48b98ec1bbde3b73826317514abf501eabe737955e4ebf0eba43412",
+    "sha": "0ceccce79a94f14bcb42830b183bbbbf7a0d46e6bf34ef91dcabefbf9bb8ca89",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "index": 18,
+        "x0": 95.85,
+        "x1": 97.44999999999999,
+        "w0": 18.30000000000001,
+        "w1": 15.100000000000012
+      },
+      {
+        "index": 19,
+        "x0": 95.85,
+        "x1": 97.44999999999999,
+        "w0": 18.30000000000001,
+        "w1": 15.100000000000012
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "060",
+    "sourceSha": "ea7dc076957c6419e4247ef794dc3695557bfa5b79bba504b5a2ace6abd7a5c8",
+    "sha": "11302c1a3e5a845ca5880f25ce42aadb99208a09c6fcd423d3c0953e48b3175c",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "index": 19,
+        "x0": 74.51599999999999,
+        "x1": 75.416,
+        "w0": 5.65,
+        "w1": 3.8500000000000005
+      },
+      {
+        "index": 20,
+        "x0": 129.834,
+        "x1": 130.734,
+        "w0": 5.65,
+        "w1": 3.8500000000000005
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "155",
+    "sourceSha": "6e6b533a1e60e5d9930132c34a858f7404644364dc34f4bda3c13c9e5f294322",
+    "sha": "34f81fadec29f22709d9d89aabde63720ad54e746a011bd168d88869e4d2c83b",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "index": 19,
+        "x0": 74.51599999999999,
+        "x1": 75.416,
+        "w0": 5.65,
+        "w1": 3.8500000000000005
+      },
+      {
+        "index": 20,
+        "x0": 129.834,
+        "x1": 130.734,
+        "w0": 5.65,
+        "w1": 3.8500000000000005
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "156",
+    "sourceSha": "1e722aa6e47bdbb3ea02d67bc6d6760448ae87e51f34103ffdfef3ae91c34af4",
+    "sha": "1bdad092c632766ca08838802dc092d26679c239dc679d2db8a72eaf7d4f87fd",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "index": 19,
+        "x0": 74.51599999999999,
+        "x1": 75.416,
+        "w0": 5.65,
+        "w1": 3.8500000000000005
+      },
+      {
+        "index": 20,
+        "x0": 129.834,
+        "x1": 130.734,
+        "w0": 5.65,
+        "w1": 3.8500000000000005
+      }
+    ],
+    "expectedTextUnchanged": true
+  },
+  {
+    "id": "246",
+    "sourceSha": "fecfb011a16bb3b8d3d159887edf6ff45d489e25af322d553a343974f50f93d1",
+    "sha": "b179108ebf82f3cf3edfd19caa56b670f6de4b40dea21abfe6ea7be2118c5947",
+    "sourceUnchanged": true,
+    "label": "화살표 여백 수정형",
+    "changes": [
+      {
+        "index": 24,
+        "x0": 74.20533333333333,
+        "x1": 75.10533333333333,
+        "w0": 5.65,
+        "w1": 3.8500000000000005
+      },
+      {
+        "index": 25,
+        "x0": 130.14466666666667,
+        "x1": 131.04466666666667,
+        "w0": 5.65,
+        "w1": 3.8500000000000005
+      }
+    ],
+    "expectedTextUnchanged": true
+  }
+]

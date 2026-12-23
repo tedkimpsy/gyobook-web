@@ -5,7 +5,7 @@ export function mountObjectInspector(host,{getDoc,getPage,getSelection,onCommit,
  const action=async fn=>{try{const r=await fn(getDoc(),getSelection(),getPage());if(r&&await onCommit(r)!==false){refresh();status.textContent='적용했습니다.';}}catch(e){status.textContent=String(e.message??e);}};
  const buttons=[];
  function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>action(fn));tools.append(b);buttons.push(b);}
- button('그룹 묶기',(d,s,p)=>ops.group(d,s,p));button('그룹 풀기',async(d,s,p)=>{try{return ops.ungroup(d,s,p);}catch(e){if(await confirmDetach(e.message))return ops.ungroup(d,s,p,{detachVisual:true});throw e;}});
+ button('그룹 묶기',(d,s,p)=>ops.group(d,s,p));button('그룹 풀기',async(d,s,p)=>{try{return ops.ungroup(d,s,p);}catch(e){if(!ops.selection(d,s,p).every(i=>ops.canEdit(d,i,{detachVisual:true}).enabled))throw e;if(await confirmDetach(e.message))return ops.ungroup(d,s,p,{detachVisual:true});throw e;}});
  for(const [l,k] of [['왼쪽 맞춤','left'],['가로 가운데','hcenter'],['오른쪽 맞춤','right'],['위쪽 맞춤','top'],['세로 가운데','vcenter'],['아래쪽 맞춤','bottom']])button(l,(d,s,p)=>ops.alignSelection(d,s,p,k));
  for(const [l,k] of [['가로 균등','x'],['세로 균등','y']])button(l,(d,s,p)=>ops.distributeSelection(d,s,p,k));
  for(const [l,k] of [['맨 앞으로','front'],['맨 뒤로','back']])button(l,(d,s,p)=>ops.orderSelection(d,s,p,k));

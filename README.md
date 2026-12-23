@@ -1,8 +1,19 @@
-# Gyobook Web / 교재공방 Web R0.4.49
+# Gyobook Web / 교재공방 Web R0.4.50
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.50** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.50). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 유지. 기존 원본에서 분리한 선택적 개선 서식23을 추가합니다.
+- 시각화 원본 연결 해제: V01/05/08/13/20/28 참조형 개체를 명시적 동의 후 자유편집. 실제 경고/취소/수정/재그룹/이력/저장재열기/PDF, 원본 도형·폰트·이미지 바이너리 유지. V13-live 투명 경로 클릭 판정 교정. 실제 최종7 GYO SHA exact, native strict7; 원본 모델27 검사는 별도.
+- 보고서72: 105/125/172/245/259mm ×4모드 실제20 UI, native strict856 records 및 독립 native compose 필드 exact0. 수치·작성자·invalid/Cancel/history/reopen/PDF, no-op Apply3 exact, 1024/1280/1600 닫힘·열림 6상태 확인.
+- 개선 서식23: placeholder11+화살표12. 원본과 개선본 개별 선택, 해당 원본/개선 SHA의 별도 manifest. 실제 각 preview/insert/save/reopen/PDF4p, native source 검수. 기존 문서 자동 변경 없음.
+- 대형 문서 실제 23/44/81쪽에서 각각30개 입력, 총90. Source/caret/visibility oracle과 일치, 실제148p PDF199,832 nonspace 문자 순서 exact, native strict3. Windows isolated 최악4.186s, 동시 작업 final worst7.695s, p50/p95 119/259ms. 모든 대형 재조판 지연 완전 해결 주장하지 않음.
+- 115개 엄격 수용 기준 75 verified / 37 verified_limited / 3 partial ([matrix](functional-spec-web-115.csv)). 구현률이 아닙니다. F06 추가 차트/rich 선택형 원고와 X35 다양한 구조, 전구역 worst-case reflow 계속 검수. 물리 macOS, 모니터/IME 후보창/용지 출력 별도.
+
+Independent Linux final gate passed on exact 967-member source: 23 optional refined derivatives, original/variant output92 pages; actual V7 free editing, clinical20+no-op3+viewport6, 540/540 initial line plans, 90 keyboard edits compared to same-platform .49 GYO byte exact on all three documents and source/caret exact (styled prefix shift inherited unchanged, visibility true). Baseline smoke10 pages, clip guard and repaired4,420 chars, workbook60 pages, chart42, preflight and restore7. Optional native-formula Typst proof7 pages pixel0. Windows staged smoke4/10 pages and repair3/4,420 exact. Loaded Linux timing is uncontrolled, not a speed guarantee.
+
+## 이전 버전 / Previous stable review (R0.4.49)
 
 **Web R0.4.49** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.49). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 유지. 사용자 문서와 기존 버전은 자동 변경하지 않습니다.
 - 복합 구역: 실제 전폭+2단+3단, 비율/gutter 수정; 고정 표22개+JPEG, 본문 A/B/C/D 유지. A6 슬롯 다음 쪽까지, B/C 각각2 슬롯. 이탈/겹침0, 실제 2쪽 PDF, native strict5, 18 필드 및 원본 text/data exact, UndoRedo/reopen.
