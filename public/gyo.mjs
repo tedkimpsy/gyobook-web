@@ -79,7 +79,12 @@ export function blank(){return {family:'GYO1',pages:1,originalPages:0,originalCo
 export function makeItem(o={}){return {page:0,kind:0,x:19,y:25,w:172,h:18,pt:11.5,step:1.55,stroke:.55,bold:0,align:0,fg:0x161616,bg:-1,group:0,type:0,idx:0,data:'',text:'',...o}}
 export function newGroup(doc){return Math.max(0,...doc.items.map(e=>e.group))+1}
 export function appendItem(doc,e){if(doc.items.length>=100000)throw Error('최대 개체 수 초과');doc.items.push(e);return doc.items.length-1}
+const nativeMetadataKeys=new Set(['GYO_ANSWERS', 'GYO_BLOCK', 'GYO_BOOKREF', 'GYO_CELL', 'GYO_COLUMN_END', 'GYO_DESIGN', 'GYO_EXAM', 'GYO_EXAM_START', 'GYO_FILL_COLUMN', 'GYO_FOLIO', 'GYO_FONT', 'GYO_FOOTER', 'GYO_GAP', 'GYO_GENOGRAM', 'GYO_GRID', 'GYO_KWORD', 'GYO_LAYOUT', 'GYO_LAYOUT_H', 'GYO_MASTER', 'GYO_NOTE', 'GYO_QANSWER', 'GYO_QORD', 'GYO_ROLE', 'GYO_SHEET', 'GYO_SHEET_H', 'GYO_SIZED', 'GYO_SKIN', 'GYO_SPARK_CELL', 'GYO_STYLE', 'GYO_TEACHER_PAGE', 'GYO_TEXT', 'GYO_TEXT2', 'GYO_TYPO']);
+export function unknownMetadata(doc){return [...doc.meta.keyMap.keys()].filter(k=>!nativeMetadataKeys.has(k));}
+export function unknownMetadataMessage(doc){const keys=unknownMetadata(doc);return keys.length?`지원하지 않는 GYO 메타데이터 (${keys.join(", ")})가 있습니다. 원본 GYO 열기·저장은 가능하지만 편집 및 PDF/Typst 내보내기는 차단됩니다. 원본 Windows 교재공방에서 확인하세요.`:"";}
+export function assertKnownMetadata(doc){const reason=unknownMetadataMessage(doc);if(reason)throw Error(reason);}
 export function editReason(doc,i,operation='text'){
+ const unknown=unknownMetadataMessage(doc);if(unknown)return unknown;
  const e=doc.items[i],m=doc.meta.objectMap.get(i);if(!e)return '선택된 요소 없음';
  if(operation==='text'&&e.kind!==0)return '텍스트 요소가 아닙니다.';
  if(m?.has('GYO_TEXT')||m?.has('GYO_TEXT2'))return '부분 글자 서식의 안전한 편집은 아직 지원하지 않습니다.';

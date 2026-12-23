@@ -1,5 +1,5 @@
 import {legacyChartPaint,legacyThemePlan,legacyThemeHatchAttributes} from './public/legacy-chart-theme.mjs';
-import {selectivePlainModel} from './public/gyo.mjs';
+import {selectivePlainModel,assertKnownMetadata} from './public/gyo.mjs';
 import {chartGlyphPrintScript,chartPhysicalMarkup} from './public/chart-glyph-plan.mjs';
 import {physicalFrame,nativeVectorGeometry} from './public/physical-geometry.mjs';
 import {discoverBrowser} from './browser-runtime.mjs';
@@ -140,7 +140,7 @@ function printJob(req,j){
  if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)throw Error('Local origin required');
  if(!j||typeof j.gyo!=='string'||!j.options||!['ordinary','student','teacher','key','workbook-document','workbook-student','workbook-key'].includes(j.edition)||!['auto','keep','adaptive'].includes(j.wrap))throw Error('인쇄 옵션의 형식이 올바르지 않습니다.');
  const opts={...j.options},allowed=['mode','dpi','pages','bleed','crop_marks','watermark','opacity','restrict_copy','restrict_print','distribution','password','profile','watermark_font'];if(Object.keys(opts).some(k=>!allowed.includes(k)))throw Error('지원하지 않는 인쇄 옵션');
- let bytes=Buffer.from(j.gyo,'base64');if(bytes.length>48e6)throw Error('GYO 크기 초과');let source;if(j.edition==='ordinary')source=ordinarySource(bytes,j.wrap,opts.bleed?3:0);else{if(opts.bleed)throw Error('시험지·워크북 도련은 별도 검증이 필요합니다.');source=j.edition.startsWith('workbook-')?ordinarySource(workbookRun(bytes,j.edition.slice(9)),j.wrap,0):{pdf:editionPdf(bytes,j.edition,j.wrap),manifest:null}}if(source.manifest&&opts.mode&&opts.mode!=='live')throw Error('참조 링크가 있는 문서의 래스터/외곽선 출력은 지원하지 않습니다.');let pdf=source.pdf;
+ let bytes=Buffer.from(j.gyo,'base64');if(bytes.length>48e6)throw Error('GYO 크기 초과');assertKnownMetadata(openGyo(bytes));let source;if(j.edition==='ordinary')source=ordinarySource(bytes,j.wrap,opts.bleed?3:0);else{if(opts.bleed)throw Error('시험지·워크북 도련은 별도 검증이 필요합니다.');source=j.edition.startsWith('workbook-')?ordinarySource(workbookRun(bytes,j.edition.slice(9)),j.wrap,0):{pdf:editionPdf(bytes,j.edition,j.wrap),manifest:null}}if(source.manifest&&opts.mode&&opts.mode!=='live')throw Error('참조 링크가 있는 문서의 래스터/외곽선 출력은 지원하지 않습니다.');let pdf=source.pdf;
  let dir=fs.mkdtempSync(path.join(os.tmpdir(),'gyo-print-job-'));try{
   let src=path.join(dir,'input.pdf'),dst=path.join(dir,'output.pdf');fs.writeFileSync(src,pdf);
   for(let [key,file,suffix,max] of [['profile',j.profile,'.icc',16*1024*1024],['watermark_font',j.font,'.ttf',20*1024*1024]]){if(!opts[key])continue;if(typeof file!=='string')throw Error('선택한 파일 없음');let b=Buffer.from(file,'base64');if(b.length>max||!b.length)throw Error('첨부 파일 크기 오류');if(key==='watermark_font'&&typeof j.fontExt==='string'&&['.ttf','.otf','.ttc'].includes(j.fontExt))suffix=j.fontExt;let f=path.join(dir,key+suffix);fs.writeFileSync(f,b);opts[key]=f}

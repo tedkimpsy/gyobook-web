@@ -1,8 +1,20 @@
-# Gyobook Web / 교재공방 Web R0.4.44
+# Gyobook Web / 교재공방 Web R0.4.45
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.45** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.45). 원본 GYO950/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본/교정본 각22. 기존 R54.5 및 사용자 원본 파일은 자동 변경하지 않습니다.
+- **장문 입력:** 23쪽/81쪽 실제 각각30회, p50/p95 111.5/155ms 및45.1/102.5ms (이전 1,179/3,467ms 및27,174/30,538ms). 전체104쪽 조판·원문·PDF 비교/native strict2, 첫 화면·커서60회, 실제 경계 Enter/붙여넣기/Backspace/UndoRedo. 단일 일반 연속 본문만 최적화, 복합 구조는 기존 방식 유지. 물리60fps 판정이 아닙니다.
+- **연결 그림:** 1·2단 간격0–30mm,31 차단; 교체·리사이즈·300ppi 후 간격 유지, 후속 본문 자동 배치, 원래 공유 이미지 SHA·Cancel/UndoRedo/재열기/PDF/native12 정확. 주석·복합 문서 보호.
+- **가계도:** 명시적 편집 가능한 가계도 원본/그림만 삽입 구분. 그림만 저장 시 숨긴 개인정보/GYO_GENOGRAM 원본 메타데이터 제거, 타 이미지·문서 유지. 실제5 native/PDF, 취소·Undo/Redo·재열기, PDF 개인정보 제외. 그림 자체에 표시한 정보는 그대로 유지합니다.
+- **예제 보관함:** 원본 ID·SHA 일치한 실제35개 잘린 표시명 복원. 검색/미리보기/취소35/35, 원본 바이트 보존. 전체323 삽입/worksheet61은 추가 검수 범위입니다.
+- **원본 보호:** 1268/1268 actual 브라우저 import→download save 및 직접 parse/serialize SHA 완전 일치. 33개 native metadata key 허용; 불명 key가 가진 원본은 열기/원본 저장 가능, 편집·PDF 내보내기는 명시적 차단. 기존 시험지 역할 보호 유지. .44에서 확인한 silent unknown-metadata export 제한 교정.
+- 115개 기준: 65 verified / 26 verified_limited / 24 partial ([matrix](functional-spec-web-115.csv)). 모든 조합, actual Mac, 물리 모니터/IME/종이 인쇄 완전 검증을 주장하지 않습니다.
+
+**Independent Linux final gate:** exact930 source seal and 1,022 canonical hashes, native128/special14/counsel11/clinical22. Baseline10p, historic400/repaired3p4,420 exact, workbook60p, chart42, preflight3p and restore7. Unknown metadata23 endpoint requests blocked400; actual readonly source save exact and valid recovery; parser corpus1268/1268 exact. Genogram mandatory raster/edit mode and mixed2p/history/privacy/crowded guard, linked gap3 actual, archive alias35/35; tail60 typing first line/scroll/source/geometry and Enter/paste24p/Backspace/History. Windows staged smoke10p and protected clip400/repaired3p4,420 exact. Above latency comparison is controlled Windows measurement, not physical display FPS; concurrent Linux p50 198.9/79.8ms and p95 1,025.2/428.8ms. No physical paper.
+
+## 이전 버전 / Previous stable review (R0.4.44)
 
 **Web R0.4.44** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.44). 원본 GYO950/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본/교정본 각22. 기존 R54.5와 사용자 문서를 수정하지 않습니다.
 - **연속선 V30:** 원본 태그2–5, 수치/drag/equal과 양 끝10/90, palette15, invalid decimal/빈 label/최소간격 차단, 원본5 reset/Cancel/UndoRedo·재열기/PDF. Native12 geometry0·source/PDF text exact, 82mm 포함.

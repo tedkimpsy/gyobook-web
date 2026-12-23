@@ -1,4 +1,4 @@
-import {itemBlock} from './gyo.mjs';
+import {itemBlock,assertKnownMetadata} from './gyo.mjs';
 import {legacyGeometry} from './legacy-s08.mjs';
 const specialKeys=new Set(['GYO_EXAM','GYO_EXAM_START','GYO_ANSWERS','GYO_QANSWER','GYO_QORD','GYO_TEACHER_PAGE']);
 const questionKind=k=>k>=41&&k<=46||k>=130&&k<=139;
@@ -14,8 +14,10 @@ const legacyTeacherMessage='이 자료는 교사용 해설 페이지 또는 이�
 const incompleteExamMessage='시험지의 문항·답안 구분 정보가 완전하지 않습니다. GYO 원본을 보존하고 시험지 메뉴에서 문항·정답 및 해설을 확인하세요. 안전한 분리 출력을 검증하기 전에는 PDF를 내보낼 수 없습니다.';
 function blockedExamMessage(c){if(c.legacyPages.length||c.keys.includes('GYO_TEACHER_PAGE'))return legacyTeacherMessage;if(c.roles)return rawQuestionMessage;return incompleteExamMessage;}
 export function assertOrdinaryReview(d){
+ assertKnownMetadata(d);
  const c=classifyExport(d);if(c.restricted&&!c.exam)throw Error(blockedExamMessage(c));if(c.restricted)throw Error('문항·정답·교사용 쪽이 확인됩니다. 일반 검토 PDF 대신 시험지 메뉴에서 학생용·정답 및 해설·교사용 PDF를 선택하세요.');
 }
 export function assertExamReview(d){
+ assertKnownMetadata(d);
  const c=classifyExport(d);if(!c.exam)throw Error(c.restricted?blockedExamMessage(c):'이 문서는 시험지로 구성되어 있지 않습니다. 일반 문서는 일반 검토용 PDF를 선택하세요. 시험지는 서식 갤러리에서 ‘시험지로 시작’으로 새로 구성하세요.');
 }

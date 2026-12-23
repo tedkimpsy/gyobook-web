@@ -1,6 +1,8 @@
 import {mountGenogramGuide} from './genogram-guide.mjs';
 import {Scanner,itemMeta,tailInfo,quote,blank,addImage,serializeGyo} from './gyo.mjs';
 export function genogramSource(doc,i){let l=itemMeta(doc,i,'GYO_GENOGRAM');if(!l)return null;let sc=new Scanner(l);sc.token();sc.number();return sc.q()}
+export function clearGenogramSource(doc,i){for(let row of tailInfo(doc.tail).rows)if(row.k==='GYO_GENOGRAM'&&row.id===i)doc.tail=doc.tail.replace(row.line,'');doc.meta=tailInfo(doc.tail)}
+export function keepOnlyReferencedImages(doc){let used=new Set();for(let e of doc.items){if(e.kind!==5)continue;let n=Number(e.data);if(!Number.isSafeInteger(n)||n<1||n>doc.images.length)throw Error('그림 원본을 확인할 수 없습니다.');used.add(n)}let ordered=[...used].sort((a,b)=>a-b),map=new Map(ordered.map((n,j)=>[n,j+1]));for(let e of doc.items)if(e.kind===5)e.data=String(map.get(Number(e.data)));doc.images=ordered.map(n=>doc.images[n-1]);doc.trailer=new Uint8Array();doc.originalImageCount=-1}
 export function setGenogramSource(doc,i,source){let old=itemMeta(doc,i,'GYO_GENOGRAM');if(old)doc.tail=doc.tail.replace(old,'GYO_GENOGRAM '+i+' '+quote(source)+'\n');else doc.tail+='\nGYO_GENOGRAM '+i+' '+quote(source)+'\n';doc.meta=tailInfo(doc.tail)}
 const el=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls||''});
 const hex=s=>Array.from(new TextEncoder().encode(String(s)),b=>b.toString(16).padStart(2,'0')).join('');
