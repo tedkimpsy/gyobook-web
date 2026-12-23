@@ -280,3 +280,5 @@ footer .page-view-controls{display:flex;align-items:center;gap:8px}footer .page-
   color: transparent !important;
   background: rgba(49, 108, 91, .22) !important;
 }
+
+.selective-plain-editor::selection,.selective-plain-editor *::selection{background:rgba(49,139,124,.24);color:transparent}

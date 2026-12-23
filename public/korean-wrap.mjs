@@ -39,9 +39,31 @@ export function chooseWrapPolicy(el,source=el.textContent,physicalWidthMm=null,m
   return remember(key,safe&&score(b)+.012<score(a)?'normal':'keep-all');
  }finally{p.remove()}
 }
+
+// Narrow adaptive plan: only simple, single-line Korean text; never inserts a character.
+export function selectiveKoreanRows(probe,source){
+ if(source.length<15||source.length>1000||!plainGraphemeSafe(source)||/[\n\t\r]/.test(source)||!/[가-힣]/u.test(source))return null;
+ const orig=wrapMetrics(probe),prior=orig.lines.slice(0,-1);if(!prior.length||Math.max(...prior.map(r=>r.gap))<.5)return null;
+ const st=getComputedStyle(probe),width=probe.getBoundingClientRect().width,ctx=document.createElement('canvas').getContext('2d');ctx.font=[st.fontStyle,st.fontWeight,st.fontSize,st.fontFamily].join(' ');if(st.letterSpacing!=='normal'&&Math.abs(parseFloat(st.letterSpacing))>.001)return null;
+ const gs=[...graphemeSegments(source)].map(x=>x.index);gs.push(source.length);const n=gs.length-1,rejected=new Set(),originalMax=Math.max(...prior.map(r=>r.gap));
+ function split(at){let l=at,r=at;while(l>0&&hangul.test(source[l-1]))l--;while(r<source.length&&hangul.test(source[r]))r++;if(l===at||r===at)return {mid:false,forbidden:false};let tail=source.slice(at,r);return {mid:true,forbidden:at-l<2||r-at<2||suffixes.includes(tail)||tail.length<=5&&suffixes.some(x=>x.length>1&&tail===x.slice(-tail.length))};}
+ const q=probe.cloneNode(false);Object.assign(q.style,{width:'max-content',whiteSpace:'pre',wordBreak:'normal',overflowWrap:'normal'});probe.parentElement.append(q);
+ try{for(let attempt=0;attempt<8;attempt++){
+  let dp=Array(n+1).fill(Infinity),next=Array(n+1).fill(-1);dp[n]=0;
+  for(let i=n-1;i>=0;i--)for(let j=i+1;j<=n;j++){let t=source.slice(gs[i],gs[j]),v=t.trimEnd(),z=ctx.measureText(v).width;if(z>width-.25)break;if(!v.trim()||rejected.has(gs[i]+':'+gs[j]))continue;if(j<n&&(open.test(v)||close.test(source.slice(gs[j]).trimStart())))continue;let b=split(gs[j]);if(j<n&&b.forbidden)continue;let gap=Math.max(0,1-z/width),cost=(j===n?0:gap*gap+3*Math.max(0,gap-.25)**2+(b.mid?.055:0))+.04;if(cost+dp[j]<dp[i]){dp[i]=cost+dp[j];next[i]=j}}
+  let rows=[],i=0;while(i<n&&next[i]>i){let j=next[i],t=source.slice(gs[i],gs[j]),v=t.trimEnd();rows.push({start:gs[i],end:gs[j],text:t,inkText:v,gap:1-ctx.measureText(v).width/width});i=j}
+  if(i!==n||rows.length>orig.lines.length||rows.map(r=>r.text).join('')!==source||Math.max(...rows.slice(0,-1).map(r=>r.gap))>.4||Math.max(...rows.slice(0,-1).map(r=>r.gap))>=originalMax-.2)return null;
+  // Canvas is only a cheap search hint. A platform's actual DOM glyph advances are authoritative.
+  // If a candidate row does not physically fit, exclude its exact source range and solve again.
+  let bad=0;for(let row of rows){q.textContent=row.inkText;const w=q.getBoundingClientRect().width;row.inkWidth=w;row.gap=Math.max(0,1-w/width);if(w>width+.005){rejected.add(row.start+':'+row.end);bad++}}
+  if(bad)continue;const actualMax=Math.max(...rows.slice(0,-1).map(r=>r.gap));if(actualMax>.4||actualMax>=originalMax-.2)return null;return rows;
+ }}finally{q.remove()}
+ return null;
+}
+
 export function applyAdaptive(el,source=el.textContent,physicalWidthMm=null,mode='auto'){
  if(el.textContent!==source)el.textContent=source;
- el.style.wordBreak=chooseWrapPolicy(el,source,physicalWidthMm,mode);el.style.overflowWrap='anywhere';el.style.lineBreak='strict';
+ el.dataset.adaptiveMode=mode;el.style.wordBreak=chooseWrapPolicy(el,source,physicalWidthMm,mode);el.style.overflowWrap='anywhere';el.style.lineBreak='strict';
  return []; // No synthetic LF; the source, selection indices and original explicit line breaks remain intact.
 }
 export function applyInputWrap(node,source,widthMm,mode='auto'){
@@ -67,7 +89,7 @@ export function canonicalPlainLinePlan(el,meta){
  probe.textContent=text;document.body.append(probe);const ref=probe.cloneNode(false),mark=document.createElement('span');Object.assign(ref.style,{width:'auto',whiteSpace:'pre',textAlign:'left'});ref.textContent='H';Object.assign(mark.style,{display:'inline-block',width:'0px',height:'0px',verticalAlign:'baseline'});ref.append(mark);document.body.append(ref);
  try{
  let rr=ref.getBoundingClientRect(),baseline=mark.getBoundingClientRect().top-rr.top,range=document.createRange();range.selectNodeContents(ref.firstChild);let refTop=range.getBoundingClientRect().top-rr.top,origin=probe.getBoundingClientRect(),node=probe.firstChild,at=0,last=-1,plan=[],tabs=[],requiredHeight=0,ctx=document.createElement('canvas').getContext('2d');
- let cap=size*1448/2048;const exact=/^\s*["']?Pretendard["']?(?:,|$)/.test(st.fontFamily)&&['400','500','600','700'].includes(st.fontWeight);if(!exact){ctx.font=[st.fontStyle,st.fontWeight,(size*32)+'px',st.fontFamily].join(' ');cap=ctx.measureText('H').actualBoundingBoxAscent/32;if(!(cap>0&&Number.isFinite(cap)))return null;}ctx.font=[st.fontStyle,st.fontWeight,size+'px',st.fontFamily].join(' ');for(let row of wrapMetrics(probe).lines){if(row.start<at||text.slice(at,row.start).trim())return null;range.setStart(node,row.start);range.setEnd(node,row.end);let rect=range.getBoundingClientRect(),idx=Math.max(0,Math.round((rect.top-origin.top-refTop)/advance));if(idx<=last||!Number.isFinite(idx))return null;let target=idx*advance+(exact?size*(.12+1448/2048):size*.12+cap),m=ctx.measureText(row.text.trim());if(!Number.isFinite(m.actualBoundingBoxDescent)||target+m.actualBoundingBoxDescent>meta.h*96/25.4+.1||target-m.actualBoundingBoxAscent+meta.y*96/25.4<-.25)return null;requiredHeight=Math.max(requiredHeight,target+m.actualBoundingBoxDescent);if(!row.text.includes('\t'))plan.push({start:row.start,end:row.end,text:row.text,idx,x:rect.left-origin.left,y:target,baselineOffset:target-baseline});
+ let cap=size*1448/2048;const exact=/^\s*["']?Pretendard["']?(?:,|$)/.test(st.fontFamily)&&['400','500','600','700'].includes(st.fontWeight);if(!exact){ctx.font=[st.fontStyle,st.fontWeight,(size*32)+'px',st.fontFamily].join(' ');cap=ctx.measureText('H').actualBoundingBoxAscent/32;if(!(cap>0&&Number.isFinite(cap)))return null;}ctx.font=[st.fontStyle,st.fontWeight,size+'px',st.fontFamily].join(' ');let selective=meta.selective&&el.dataset.adaptiveMode && el.dataset.adaptiveMode!=='keep'&&st.textAlign==='left'&&st.wordBreak==='keep-all'?selectiveKoreanRows(probe,text):null;if(selective){for(let [idx,row] of selective.entries()){let target=idx*advance+(exact?size*(.12+1448/2048):size*.12+cap),m=ctx.measureText(row.inkText);if(target+m.actualBoundingBoxDescent>meta.h*96/25.4+.1)return null;requiredHeight=Math.max(requiredHeight,target+m.actualBoundingBoxDescent);plan.push({start:row.start,end:row.end,text:row.text,idx,x:0,y:target,baselineOffset:target-baseline});}return {text,rows:plan,tabs:[],width,size,advance,baseline,requiredHeight,adaptive:true}}for(let row of wrapMetrics(probe).lines){if(row.start<at||text.slice(at,row.start).trim())return null;range.setStart(node,row.start);range.setEnd(node,row.end);let rect=range.getBoundingClientRect(),idx=Math.max(0,Math.round((rect.top-origin.top-refTop)/advance));if(idx<=last||!Number.isFinite(idx))return null;let target=idx*advance+(exact?size*(.12+1448/2048):size*.12+cap),m=ctx.measureText(row.text.trim());if(!Number.isFinite(m.actualBoundingBoxDescent)||target+m.actualBoundingBoxDescent>meta.h*96/25.4+.1||target-m.actualBoundingBoxAscent+meta.y*96/25.4<-.25)return null;requiredHeight=Math.max(requiredHeight,target+m.actualBoundingBoxDescent);if(!row.text.includes('\t'))plan.push({start:row.start,end:row.end,text:row.text,idx,x:rect.left-origin.left,y:target,baselineOffset:target-baseline});
  else{let start=row.start;const part=(a,b)=>{if(b<=a)return;range.setStart(node,a);range.setEnd(node,b);let q=range.getBoundingClientRect();plan.push({start:a,end:b,text:text.slice(a,b),idx,x:q.left-origin.left,y:target,baselineOffset:target-baseline})};
   for(let k=row.start;k<row.end;k++)if(text[k]==='\t'){part(start,k);range.setStart(node,k);range.setEnd(node,k+1);let q=range.getBoundingClientRect();tabs.push({start:k,end:k+1,idx,x1:q.left-origin.left,x2:q.right-origin.left,y:target});start=k+1}part(start,row.end);}
  at=row.end;last=idx}

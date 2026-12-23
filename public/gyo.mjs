@@ -143,3 +143,6 @@ export function insertTemplatePage(dest,src,blockPage=null,{forceNew=false,nativ
 }
 
 export function nativeTypo(doc,i,e){let meta=itemMeta(doc,i,'GYO_TYPO'),mode=0;if(meta){let a=meta.trim().split(/\s+/);mode=Number(a[2])&15}return {weight:e.bold?'700':mode===1?'600':mode===2?'500':'400',tracking:mode===1?'-.014em':mode===2?'.017em':'normal'}}
+
+// A common renderer/edit eligibility test. Protected, structured, rich and mixed documents retain their established wrapping.
+export function selectivePlainModel(d,i){let e=d.items[i];if(!e||e.kind!==0||e.type||e.group||Math.abs(itemBlock(d,i))!==0||d.meta.objectMap.has(i)||d.images.length||[...d.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO'].includes(k)))return false;let flow=/^webflow:v1:[0-9a-f-]{36}$/.test(e.data);return !flow||d.items.every(q=>q.kind===0&&q.data===e.data&&!q.type&&!q.group)}

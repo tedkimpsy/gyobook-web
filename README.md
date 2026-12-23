@@ -1,8 +1,20 @@
-# Gyobook Web / 교재공방 Web R0.4.37
+# Gyobook Web / 교재공방 Web R0.4.38.2
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.38.2** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.38.2). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각각 22개 유지. .38은 독립 Linux 좁은 52mm 3단 본문에서 고립된 줄을 발견하여 공개하지 않았습니다. .38.1은 원문 개행을 추가하지 않고 제한된 선택적 줄바꿈 재시도를 보완했으나 편집 취소 복원 오류로 공개하지 않았습니다. .38.2는 선택적 글줄 편집 DIV와 textarea가 동일 최초 원문을 유지하고 Escape로 정확히 복원하도록 수정합니다.
+- **편집 취소:** 실제 한국어 문단90조건 각각 Enter→Backspace→Escape·저장 원문 바이트 정확. 직접 7개 시험에서 356 최근 미확정 입력 복구·Undo·명시적 Save·그룹 Undo/Redo와 첫 줄/스크롤 유지. Windows 1,070 및 Linux 1,065 rAF 표본이며 물리 화면 60FPS/IME 후보창 실측을 의미하지 않습니다.
+- **시험지:** Q41 구조 번호와 Q43 빈칸 보존. 실제 문항 16종, 67개 편집 구성, 64개 구조 기호, 취소·Undo/Redo·저장/재열기 바이트 정확. Windows 64개 역할 PDF80쪽 @300DPI, 16 학생 반복 픽셀 0차이, 학생 정답/해설 없음; 교사용 및 정답판 유지. 혼합3 문항4 PDF5쪽, 구판/원본54 및 변조18 직접 요청 HTTP400. 독립 Linux 재현 입력은 `qa/exam38/`에 포함; 실행: `python qa/exam38/qa-role.py http://127.0.0.1:PORT output_dir` (68 PDF85쪽).
+- **편집/표:** 속성창 잘못된 X/Y/폭/높이 입력과 그림 비율, 수평/수직 화살표 경계 유효성 검사. GRID680 선 마스크·점선·테마·머리글·열폭/행 높이·패딩·정렬·병합/분할, 잘못된 삭제/폭 취소와 원본 보존. 새 직접 캔버스 TSV는 후속 검증 범위입니다.
+- **도해:** 4개 화면폭의 블록 미리보기 전환·Escape·검색 유지; V17/V22 원본 선택 및 동적 위자드 분리. V120 모두 실제 삽입/편집·저장·PDF 및 Windows native strict, Cancel60/60. 가계도 독립 .ggram 파일 열기/저장/검증, SVG·PNG·A4 PDF. 300DPI 출력과 실제 저장 모델 검사; 모든 물리 장치의 화면 안티앨리어싱 동일성을 주장하지 않습니다.
+- **한글 조판:** Windows·Linux 실제 15문단×3폭×2모드 90/90 원문·줄배치, 구두점 위반0, 좁은 52mm 실제 3단 220개 문장 2쪽6슬롯/Undo·Redo, 직접 CDP 한글 입력·Ctrl+B [4,8] 검증. Windows 이전 정상 30쪽 261,100,440픽셀 차이0. Rich/표/주석/혼합 구조는 기존 안전 경로 유지. 실제 물리 IME·후보창 및 모든 한글 어절에 대한 보장은 아닙니다.
+- 115개 인수 기준 상태는 18 verified / 12 verified_limited / 85 partial. 기능 구현율이 아니며 각 검증 범위는 [functional-spec-web-115.csv](functional-spec-web-115.csv) 참고. Mac 물리 장치, 실제 출력 기기, 물리 IME 및 모든 원본 명령/혼합 조합이 완료된 것은 아닙니다. 인쇄용 워크북 고급 옵션과 Windows worker 개선은 후속 개발범위로 이 버전에 포함되지 않습니다.
+
+Independent review uses the existing Windows and Linux launch instructions below; build Hunspell with the documented Python script and install Typst only for optional source/formula features. The public repository is source for QA, not a native or Electron release.
+
+## 이전 버전 / Previous stable review (R0.4.37)
 
 **Web R0.4.37** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.37). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각각 22개 유지. Windows와 Linux에서 실제 편집·저장·PDF 검증한 범위의 개선판입니다.
 
