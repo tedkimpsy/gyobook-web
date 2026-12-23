@@ -25,12 +25,13 @@ export function attachInlineSpell(editor,{getField,onFindings,onError=()=>{},req
 export class SpellDialog {
  constructor({getFields,replace,batchAllowed=()=>false,replaceMany=()=>false,loadDictionary=()=>({allow:[],ignore:[],terms:[]}),saveDictionary=()=>{},request=spellFetch}){
   Object.assign(this,{getFields,replace,batchAllowed,replaceMany,loadDictionary,saveDictionary,request});this.dictionary=loadDictionary();this.serial=0;this.mode='spell';this.rows=[];this.selection=-1;this.occurrence=0;this.ignoredOnce=new Set();this.manualEdits=new Map();
-  const dialog=el('dialog','gy-spell-dialog');this.dialog=dialog;const header=el('header','gy-spell-head'),title=el('div');title.append(el('h2','','맞춤법 검사'));header.append(title,b('닫기',()=>dialog.close(),'gy-spell-close'));dialog.append(header);
+  const dialog=el('dialog','gy-spell-dialog');this.dialog=dialog;const header=el('header','gy-spell-head'),title=el('div');title.append(el('h2','','맞춤법 검사'));header.append(title,b('닫기',()=>{this.cancelScan();dialog.close()},'gy-spell-close'));dialog.append(header);
   const tabs=el('div','gy-spell-tabs');this.spellTab=b('철자 · 맞춤법',()=>{this.mode='spell';this.scan()});this.spacingTab=b('띄어쓰기 검토',()=>{this.mode='spacing';this.scan()});tabs.append(this.spellTab,this.spacingTab);dialog.append(tabs);
   this.status=el('div','gy-spell-status','검사 준비');this.status.setAttribute('role','status');dialog.append(this.status);
   const grid=el('div','gy-spell-grid');this.list=el('section','gy-spell-list');this.list.setAttribute('aria-label','교정 후보');this.detail=el('section','gy-spell-detail');grid.append(this.list,this.detail);dialog.append(grid);
-  const footer=el('footer','gy-spell-foot');footer.append(el('small','','오프라인 검사 · 임상·상담 용어 사전'),b('다시 검사',()=>this.scan()));dialog.append(footer);document.body.append(dialog);
+  const footer=el('footer','gy-spell-foot');footer.append(el('small','','오프라인 검사 · 임상·상담 용어 사전'),b('다시 검사',()=>this.scan()));dialog.append(footer);dialog.addEventListener('cancel',()=>this.cancelScan());dialog.addEventListener('close',()=>{if(!dialog.open)this.cancelScan()});document.body.append(dialog);
  }
+ cancelScan(){this.serial++;}
  occurrenceKey(r){return JSON.stringify([r.fieldId,r.revision,r.start_utf16,r.end_utf16,r.token])}
  groupKey(r){return this.mode==='spacing'?this.occurrenceKey(r):JSON.stringify([r.token,r.suggestions??null])}
  select(index){this.selection=index;this.occurrence=0;this.render();this.fetchSuggestions()}

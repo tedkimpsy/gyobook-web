@@ -32,6 +32,7 @@ std::string json(std::string s){
 std::string xml(std::string s){std::string r;for(char c:s){switch(c){case '&':r+="&amp;";break;case '<':r+="&lt;";break;case '>':r+="&gt;";break;case '"':r+="&quot;";break;default:r+=c;}}return r;}
 std::string hex(int c){if(c<0)return "none";std::ostringstream o;o<<'#'<<std::hex<<std::setfill('0')<<std::setw(6)<<c;return o.str();}
 std::string err(const Issue& issue){return utf8(issue.message);}
+std::string diagnostic(const Issue& issue){return "{\"message\":"+json(err(issue))+",\"row\":"+std::to_string(issue.row)+",\"col\":"+std::to_string(issue.col)+"}";}
 std::string describe(const Spec& spec){
  std::ostringstream o;o<<"{\"kind\":"<<int(spec.kind)<<",\"name\":"<<json(utf8(std::wstring(name(spec.kind))))<<",\"columns\":[";
  bool first=true;for(const auto& c:columns(spec.kind,spec.options)){if(!first)o<<',';first=false;o<<"{\"name\":"<<json(utf8(c.title))<<",\"numeric\":"<<(c.numeric?"true":"false")<<",\"required\":"<<(c.required?"true":"false")<<'}';}
@@ -94,7 +95,7 @@ int main(int argc,char** argv){
   if(argc<2){std::cerr<<"usage: catalog | describe < stdin | render W H < stdin";return 2;}
   std::string input((std::istreambuf_iterator<char>(std::cin)),{});
   Spec spec;Issue issue;
-  if(!decode(wide(input),spec,issue)){std::cerr<<err(issue);return 3;}
+  bool diagnosticMode=argc==4&&std::string(argv[1])=="render-diagnostic";if(!decode(wide(input),spec,issue)){std::cerr<<(diagnosticMode?diagnostic(issue):err(issue));return 3;}
   if(std::string(argv[1])=="describe"){std::cout<<describe(spec);return 0;}
   if(argc==4&&std::string(argv[1])=="compact"){
    auto result=compact(spec,std::stod(argv[2]),std::stod(argv[3]),issue);if(result.empty()){std::cerr<<err(issue);return 4;}std::cout<<result;return 0;
@@ -105,9 +106,9 @@ int main(int argc,char** argv){
    std::wstring encoded;if(!encode(p.proposed,encoded,issue)){std::cerr<<err(issue);return 4;}
    std::cout<<"{\"text\":"<<json(utf8(encoded))<<",\"retained\":"<<p.retainedRows<<",\"empty\":"<<p.emptyRegions<<",\"replacedExample\":"<<(p.replacedBuiltInExample?"true":"false")<<",\"unmatched\":[";bool first=true;for(auto& id:p.unmatchedWithData){if(!first)std::cout<<',';first=false;std::cout<<json(utf8(id));}std::cout<<"]}";return 0;
   }
- if(argc==4&&std::string(argv[1])=="render"){
+ if(argc==4&&(std::string(argv[1])=="render"||diagnosticMode)){
    Frame f{std::stod(argv[2]),std::stod(argv[3])};Scene s;
-   if(!compile(spec,f,s,issue)){std::cerr<<err(issue);return 4;}
+   if(!compile(spec,f,s,issue)){std::cerr<<(diagnosticMode?diagnostic(issue):err(issue));return 4;}
    std::cout<<svg(s,f.w,f.h);return 0;
   }
   return 5;

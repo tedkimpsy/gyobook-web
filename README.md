@@ -1,6 +1,6 @@
-# Gyobook Web / 교재공방 Web R0.4.25.1
+# Gyobook Web / 교재공방 Web R0.4.27
 
-Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.25.1 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.27 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
 ## Start locally
 - Prerequisites: Node.js 24.x, Python 3.12, Typst 0.15.1 for formula/annotation preview and optional features, and Chrome/Chromium. Python packages are pinned in requirements-portable.txt. Install with python -m pip install -r requirements-portable.txt, then python -m playwright install chromium. For non-default executables set GYO_NODE, GYO_PYTHON, GYO_TYPST and GYO_CHROME. No third-party browser/Python/Electron runtime bundles are redistributed here.
@@ -49,3 +49,7 @@ External QA fixes: compact ribbon More menu and responsive side panels, keyboard
 ## R0.4.25.1 cross-reference hotfix
 
 A document with cross-references but no generated table of contents previously could be rejected during PDF export. TOC slot capacity validation now runs only when the TOC is enabled; active TOC missing/overflow protection remains. Synthetic fixtures are qa/r04251-handbook-reference.gyo, qa/r04251-toc-8.gyo, and qa/r04251-toc-45.gyo. This revision supersedes the unshipped R0.4.25 candidate.
+
+## R0.4.27 changes
+
+This release supersedes the unshipped R0.4.26 candidate. It combines gallery and responsive modal/side-panel UI improvements, font keyboard navigation and actual fit-to-window 300 DPI proof, image insertion and ratio handling, grouped spell review, checkbox keyboard and deletion/Undo/Redo, precise numeric property commit and Escape/invalid-input protection, table insertion reference labels, formula editing and native chart engine diagnostics. Valid chart output is unchanged when diagnostic mode is enabled; invalid data reports row/column errors. The common chart CLI source and corresponding Windows project binary are updated together; Linux/macOS use sh build_engine.sh. Synthetic formula fixtures are qa/r0427-*.gyo; use qa/chart-diagnostic-review.py to compare 42 catalog legacy/diagnostic cases locally (all return statuses must agree; successful SVGs must match byte-for-byte). Independent Linux gate: all 1,022 bank hashes, engine and Hunspell built without Windows helpers, five actual 300 DPI PDF cases (14 pages), checkbox Enter and Delete/Undo/Redo, no JS errors in scoped runs. These are review results, not a claim of full Windows/Mac/Linux parity. Previous public release web-r0.4.25.1 and older tags remain available.

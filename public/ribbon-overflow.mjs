@@ -34,6 +34,7 @@ export function mountResponsivePanels(){
  for(let [btn,panel] of pairs){btn.onclick=()=>{current=current===panel?null:panel;refresh();if(current)panel.querySelector('button:not([hidden]),input')?.focus({preventScroll:true})};}
  document.getElementById('mobile-fit').onclick=()=>{close();document.getElementById('fit-width').click()};
  document.addEventListener('pointerdown',e=>{if(current&&!current.contains(e.target)&&!pairs.some(([b])=>b.contains(e.target)))close()});
+ document.addEventListener('focusin',e=>{if(current&&!current.contains(e.target)&&!pairs.find(([,p])=>p===current)?.[0].contains(e.target))close()});
  document.addEventListener('keydown',e=>{if(current&&e.key==='Escape'){e.stopImmediatePropagation();close(true)}},true);
  viewport.addEventListener('change',()=>close());refresh();
 }
