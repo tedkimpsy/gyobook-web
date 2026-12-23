@@ -2,6 +2,16 @@
 
 Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.27 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
+## 최신 검토판 / Current stable review
+
+**Web R0.4.27** — [고정 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.27), commit `d58f9eb0128e1e7281ebed0486686f7abc64e2c0`.
+
+- 현재 공개판은 웹 편집기 소스 및 검수 자료입니다. Windows 네이티브 편집기나 Electron 실행 패키지, 온라인 배포 서비스가 아닙니다. 실제 이용 전 아래 실행 및 설치 절차를 따라주세요.
+- 포함: 원본 GYO 템플릿 950종과 자산 72개(총 1,022개 SHA-256 일치), 115개 기능 점검표 및 합성 QA 원고. 기존 버전 태그는 유지합니다.
+- 독립 Linux 검수: Windows 실행 파일 없이 C++ 엔진과 Hunspell을 빌드하고 브라우저 자동 탐색으로 실행했습니다. 300 DPI 실제 PDF 5건(14쪽), 학생용/교사용 분리, 표기 부호, 참조, 체크박스 입력 및 삭제/실행 취소/다시 실행을 검증했으며 해당 검수 중 JavaScript 오류 0건입니다. 별도 Windows 차트 진단 검수는 42개 카탈로그 사례의 반환 상태를 비교했고, 성공한 41개 SVG가 바이트 단위로 일치했습니다.
+- 미완료: `/` 메뉴는 현재 23개 일반 항목에서 전체 도구로 연결되는 구조입니다. Windows 원본의 전체 계층형 메뉴와 모든 기능의 일대일 일치는 아직 구현 중입니다. 외부 QA에서 제기된 고급 혼합 삽입 문제도 최신판에서 재검증 중입니다. R0.4.28은 현재 공개되지 않았습니다.
+
+**Run locally:** follow the Windows and Linux/macOS instructions below. The independent QA workflow is `python qa/smoke-review.py`; for chart diagnostics use `python qa/chart-diagnostic-review.py`. This release is a review edition with scoped verification, not a claim of full native parity. The `/` menu currently has 23 generic entries plus a handoff to the complete-tools panel; exact native menu hierarchy and advanced mixed-insertion regressions remain under active review. No R0.4.28 release is published.
 ## Start locally
 - Prerequisites: Node.js 24.x, Python 3.12, Typst 0.15.1 for formula/annotation preview and optional features, and Chrome/Chromium. Python packages are pinned in requirements-portable.txt. Install with python -m pip install -r requirements-portable.txt, then python -m playwright install chromium. For non-default executables set GYO_NODE, GYO_PYTHON, GYO_TYPST and GYO_CHROME. No third-party browser/Python/Electron runtime bundles are redistributed here.
 - Windows: double-click Start-Web-Portable.cmd. Common chart/genogram Windows binaries are included with their project source (engine/); if rebuilding, build_engine.cmd uses Visual Studio Build Tools 2022. Local Windows system fonts are detected when available, not distributed.
