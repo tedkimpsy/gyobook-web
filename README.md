@@ -12,6 +12,8 @@ Public repository for independent QA of the Gyobook Web editor. This stable revi
 - **출력 사전 검사:** 이전 .39/.40 Linux 정상3쪽 rich 문서의 GUI false-positive clipping 보완. 정상 actual UI3쪽과 기존 direct PDF 26,110,044픽셀 차이0; 실제 오래된 clipping source page1/2는 계속 GUI 차단·direct400, 취소 원본 byte exact. 갤러리200 actual UI 선택/검색/source/native strict200, 일부 portable PDF 장기 검수 별도 및 보호 S08 기대대로 차단.
 - 115개 인수 기준 상태는 49 verified / 25 verified_limited / 41 partial. 기능 구현율이 아니며 [functional-spec-web-115.csv](functional-spec-web-115.csv) 참고. 실제 Mac/모니터/물리 IME/종이 인쇄 및 모든 복합 편집 조합을 검증했다고 주장하지 않습니다.
 
+**Independent Linux final gate:** 922/922 sealed source SHA, canonical1,022 unchanged, no engine source changes from .40; baseline10p/clip3p/workbook60p/chart42/restore7 actual. The former Linux false-positive GUI clipping case now exports fitting3p with 26,110,044 pixels identical to previous valid direct output; historical unsafe source remains blocked. Actual text4/100pt and .8/4 ratios, height/collision/increments/gaps, path1366/390, groups2/5 pending edits, chart latency cancel and exam busy/error, four-width document design, no-Typst annotation new/replace/race/crowded/original T20 anchor and preview172/82 passed. **Post-freeze validation:** actual gallery 200 native and 199 ordinary Web outputs, expected protected S08 denied; sealed matrix status remains 49/25/41. Windows exact staged smoke10p and clipping3p passed.
+
 Run the existing Windows or Linux launcher using the installation and Hunspell build instructions below. Optional Typst formula/source features have separate dependencies; ordinary PDF output does not require Typst. This is public QA-review source, not the Electron runtime distribution.
 
 ## 이전 버전 / Previous stable review (R0.4.40)
