@@ -65,6 +65,26 @@ export function applyClinical(doc,model,rows){
  else throw Error("지원하지 않는 유형");
  g[0].data=payload;const items=doc.items.slice();for(let j=0;j<g.length;j++)items[m.indices[j]]=g[j];return{doc:{...doc,items},group:g,indices:m.indices,payload,svg:renderPrimitive(g)}
 }
+// Zero area is intentional only for a known native data glyph with matching input.
+export function intentionallyHiddenClinicalGlyph(doc,index,cache=new Map()){
+ const e=doc.items[index];if(!e||e.group<=0||e.w<0||e.h<0||e.w>0&&e.h>0||![1,2].includes(e.kind))return false;
+ const key=[e.page,e.group,e.type].join(':');let m=cache.get(key);
+ if(m===undefined){try{m=openClinical(doc,index)}catch{m=null}cache.set(key,m)}
+ if(!m||m.group[e.idx]!==e)return false;
+ const {type,schema,rows,group:g}=m,L=g.length,N=rows.length,C=rows[0]?.length||0;
+ if(e.kind===2&&e.w===0&&e.h===0){
+  if(type===53||type===54){let row=e.idx-(L-N*C-N);return row>=0&&row<N&&opt(rows[row][1])}
+  if(type>=56){let row=schema.dots.indexOf(e.idx);return row>=0&&opt(rows[row][1])}
+ }
+ if(type===55&&e.kind===1&&e.w>0&&e.h===0){
+  let row=e.idx-(L-24);if(row>=0&&row<N)return opt(rows[row][0])||/^(?:0+(?:\.0+)?)(?:%)?$/.test(num(rows[row][0]));
+  row=e.idx-1;if(row>=0&&row<N)return opt(rows[row][2])&&opt(rows[row][3]);
+ }
+ if(type===46&&e.kind===1&&e.w===0&&e.h>0){
+  let row=rows.findIndex((_,j)=>j!==7&&e.idx===30+5*j+(j>=4));return row>=0&&/^50(?:\.0+)?$/.test(num(rows[row][2]));
+ }
+ return false;
+}
 export function renderClinicalSVG(doc,index){return renderPrimitive(getGroup(doc,index).group)}
 export function mountClinicalWizard(host,{doc,index,model=null,onChange=()=>{},onCancel=()=>{}}={}){let m=model??openClinical(doc,index),D=host.ownerDocument;host.replaceChildren();const mk=(t,s,p)=>{let e=D.createElement(t);if(s)e.textContent=s;if(p)p.append(e);return e};
  let w=mk("div","",host);w.className="clinical-shell";w.style.cssText="font:400 14px Pretendard,'Pretendard Variable',sans-serif;color:#20322c;display:grid;gap:12px;max-width:1100px";mk("h2",m.title+" 데이터 편집",w).style.margin="0";mk("p","결과지에 이미 산출된 점수만 입력하세요. 이 화면은 원점수 채점이나 규준 변환을 수행하지 않습니다.",w).style.margin="0";

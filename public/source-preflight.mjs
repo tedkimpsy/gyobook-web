@@ -7,6 +7,7 @@ import {classifyExport} from './export-policy.mjs';
 import {bandsState,runningElements} from './running-bands.mjs';
 import {rawRows} from './raw-rows.mjs';
 import {wiscCellLocation,wiscLabel,wiscOneLine} from './wisc-cell-fit.mjs';
+import {intentionallyHiddenClinicalGlyph} from './clinical-wizard.mjs';
 import {projectNotes} from './notes.mjs';
 import {hasReferences,isTocMarker} from './reference-projection.mjs';
 import {linkManifest,tocProjection} from './reference-core.mjs';
@@ -15,7 +16,7 @@ const defaultBlockers=new Set(['GYO_BOOKREF','GYO_DESIGN','GYO_TEXT','GYO_TEXT2'
 const hasExplicit=(d,i)=>!!itemMeta(d,i,'GYO_FONT');
 export async function scanSource(d,{mode='proof',wrap='auto',unsupportedKeys=defaultBlockers,signal,onProgress=()=>{}}={}){
  let fontCatalog=null;try{let r=await fetch('/api/fonts',{cache:'no-store',signal});if(r.ok)fontCatalog=await r.json()}catch{}const available=new Set(fontCatalog?.fonts??[]);for(let x of Object.values(fontCatalog?.aliases??{}))for(let y of x)available.add(y);let coverageCache=new Map(),fontIssueKeys=new Set();
- let issues=[],visible=Array(d.pages).fill(0),ink=Array.from({length:d.pages},()=>[]),rasterCache=new Map(),fonts=new Map();let limit=mode==='screen'?96:300;
+ let clinicalHiddenCache=new Map(),issues=[],visible=Array(d.pages).fill(0),ink=Array.from({length:d.pages},()=>[]),rasterCache=new Map(),fonts=new Map();let limit=mode==='screen'?96:300;
  let add=(index,code,severity,message,detail='',page=index>=0?d.items[index]?.page:null)=>issues.push({index,code,severity,message,detail,page});
  let policy=classifyExport(d);if(policy.restricted)add(-1,'role','info','시험지 또는 정답 분리 원고','일반 PDF 대신 학생용·정답용·교사용을 선택하세요.');
  for(let k of d.meta.keyMap.keys())if(unsupportedKeys.has(k))add(-1,'unsupported','block','지원되지 않는 원본 조판 속성: '+k,'원본 데이터는 유지됩니다. 실제 지원되는 Windows 버전에서 출력하세요.');
@@ -31,7 +32,7 @@ export async function scanSource(d,{mode='proof',wrap='auto',unsupportedKeys=def
  // Hidden teacher answers are not audited as student visible components; role status is explicit above.
  if(policy.restricted&&e.idx>610&&e.idx<=615&&e.data==='textbook:block:1')continue;
  if(e.kind===0&&!e.text.trim())continue;
- if(e.w<=0&&e.kind!==3&&e.kind!==4||e.h<=0&&e.kind!==3&&e.kind!==4){add(i,'size','block','개체 크기 오류');continue}visible[e.page]++;
+ if(e.w<=0&&e.kind!==3&&e.kind!==4||e.h<=0&&e.kind!==3&&e.kind!==4){if(intentionallyHiddenClinicalGlyph(d,i,clinicalHiddenCache))continue;add(i,'size','block','개체 크기 오류');continue}visible[e.page]++;
  let inset=Math.min(e.x,e.y,pw-e.x-e.w,ph-e.y-e.h),stroke=e.kind&&e.kind!==5&&e.fg>=0?e.stroke*25.4/144:0;
  if(inset<-.01)add(i,'outside','warn','용지 밖 '+(-inset).toFixed(2)+' mm','의도한 도련이 아니라면 위치·크기를 조정하세요.');
  else if(inset<stroke-.01)add(i,'stroke','warn','테두리가 재단선 밖으로 '+(stroke-inset).toFixed(2)+' mm');

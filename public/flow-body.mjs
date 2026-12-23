@@ -233,9 +233,31 @@ function editLinkedImage(source,i,{width=null,image=null,requireExact=true}={},m
 }
 export function resizeLinkedFlowImage(source,i,width,mode='auto',requireExact=true){return editLinkedImage(source,i,{width,requireExact},mode)}
 export function replaceLinkedFlowImage(source,i,image,mode='auto'){return editLinkedImage(source,i,{image},mode)}
+function uniformOrdinaryRows(rows){let base=rows[0]?.e,keys=['pt','step','bold','align','fg','bg','stroke','idx'];return !!base&&rows.every(({e})=>keys.every(k=>e[k]===base[k]))}
+function contiguousOrdinaryRows(source,rows){return rows.every(({e},j)=>j===0||e.page===rows[j-1].e.page+1&&Math.abs(e.y-layout(source,e.page).top)<.0001)}
+function packedOrdinaryPlan(source){try{
+ if(source.images.length||[...source.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO'].includes(k)))return null;
+ let m=readDocumentMeta(source);if(m.layout.columns!==1||m.layout.regions.length)return null;let p=linkedFlowPlan(source);if(!p||p.length<2||p.some(u=>u.kind!=='story'))return null;
+ if(source.items.some(e=>e.kind||e.type||e.group||e.idx!==-3)||p.some(u=>!uniformOrdinaryRows(unitRows(source,u))||!contiguousOrdinaryRows(source,unitRows(source,u))))return null;
+ // Only follow a genuinely contiguous existing flow seam, not arbitrary
+ // independent paragraphs or intentional gaps. Trial is private.
+ let d=cloneLinkedFlow(source);for(let j=1;j<p.length;j++){let first=unitRows(d,p[j])[0]?.e,prev=unitTail(d,p[j-1]);if(!first)return null;let minimum=Math.max(7,first.pt*25.4/72*first.step+1),slot=linkedSlot(d,prev,prev.e.page,f=>({w:f.w,h:minimum}));if(slot.page!==first.page||Math.abs(slot.x-first.x)>.0001||Math.abs(slot.w-first.w)>.0001||Math.abs(slot.y-first.y)>.0001)return null}return p}catch{return null}
+}
+export function insertLinkedParagraph(source,i,mode='auto'){
+ let id=storyId(source.items[i]),a=id?storyItems(source,id):[],at=a.findIndex(x=>x.i===i);
+ if(mode!=='auto'||a.length<2||at<0||source.items.length!==a.length||source.images.length||[...source.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO'].includes(k)))return null;
+ let m=readDocumentMeta(source);if(m.layout.columns!==1||m.layout.regions.length||a.some(({e})=>e.kind||e.type||e.group||e.idx!==-3||!e.text)||!uniformOrdinaryRows(a)||!contiguousOrdinaryRows(source,a)||!linkedFlowPlan(source))return null;
+ // The native command appends an independent paragraph after the selected
+ // physical body-block. Keep all preceding fragments and their source exact.
+ let d=cloneLinkedFlow(source),previous=null,anchor=d.items[i],suffix=a.slice(at+1),after=[],units=[{kind:'story',id}];if(suffix.length){let next=newStory();for(let x of suffix)d.items[x.i].data=next;after.push({kind:'story',id:next})}
+ previous={e:anchor,gap:layout(d,anchor.page).gap};let pos=linkedSlot(d,previous,anchor.page,f=>({w:f.w,h:8})),fresh=newStory(),newUnit={kind:'story',id:fresh};d.items.push(makeItem({page:pos.page,x:pos.x,y:pos.y,w:pos.w,h:8,pt:11.5,idx:-3,text:'',data:fresh}));
+ reflowFollowing(d,after,unitTail(d,newUnit),mode);units.push(newUnit,...after);orderLinkedRecords(d,units);
+ if(after.length&&!packedOrdinaryPlan(d))throw Error('문단 뒤의 연속 배치를 정확히 확인할 수 없습니다.');
+ return {doc:d,index:d.items.findIndex(e=>storyId(e)===fresh),story:fresh}
+}
 export function reflowStory(doc,id,text,caret,affinity='forward',mode='auto'){
- let plan=linkedPicturePresent(doc)?linkedFlowPlan(doc):null,at=plan?.findIndex(u=>u.kind==='story'&&u.id===id)??-1;
- if(at<0||at===plan.length-1||!plan.some(u=>u.kind==='image'))return reflowStoryCore(doc,id,text,caret,affinity,mode);
+ let plan=linkedPicturePresent(doc)?linkedFlowPlan(doc):packedOrdinaryPlan(doc),at=plan?.findIndex(u=>u.kind==='story'&&u.id===id)??-1;
+ if(at<0||at===plan.length-1)return reflowStoryCore(doc,id,text,caret,affinity,mode);
  // Follow only a validated sequence; build privately and publish as a single transaction.
  let after=plan.slice(at+1),snapshot=(d)=>after.flatMap(u=>unitRows(d,u).map(({i,e})=>[i,e.page,e.x,e.y,e.w,e.h,e.data,e.text])),before=JSON.stringify(snapshot(doc)),d=cloneLinkedFlow(doc),r=reflowStoryCore(d,id,text,caret,affinity,mode,skipUnits(after)),target=d.items[r.index];
  reflowFollowing(d,after,unitTail(d,plan[at]),mode);orderLinkedRecords(d,plan);

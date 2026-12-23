@@ -1,8 +1,19 @@
-# Gyobook Web / 교재공방 Web R0.4.55
+# Gyobook Web / 교재공방 Web R0.4.56
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.56** — [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.56). Canonical 950 GYO/72 assets SHA1,022, native128 + special14/counsel11 + clinical22 and refined32 unchanged. Original GYO/template preservation; no new runtime dependency.
+- Native slash submenu pointer/hover 안정화: 실제 1366/1024 widths 12 submenus each, 50 hovers, 1,504 rAF per viewport same bbox; click/End/Enter/ArrowLeft/Cancel 9/9 at 1366/1024/390 source exact. This is not physical60fps measurement.
+- 자유 배치 actual page-rail lazy thumbnails: 6p chart/table/image/mixed orientations; current/reorder/duplicate/UndoRedo/live text refresh, protected numeric-only; native2, 6/6 PDF pixel0 @300DPI. Controlled Windows 600p 3cycles median navigation40.3ms/first actual thumbnail97.3ms, max5 preview/current4; not guaranteed.
+- Clinical intentional hidden native markers: T/TB30 occasional spurious size warning224→0, unrelated warnings retained; corrupt generic ellipse/nonblank WISC still warnings. 30p 261,100,440 RGB positions pixel0 and source exact, native6098 fields exact. Known inherited opened-original T45/46/49/50/51/52/53/54/55 manual and automatic folio overlap remains F8 warning (original preserved); in a user copy disable automatic folio or remove duplicate manual folio, then preview. The .43 known full-page insert placeholder correction is distinct from opening canonical original.
+- CtrlShiftEnter actual explicit paragraph on supported ordinary packed stories, source/old prefix/follower intentional gap exact. Actual3→4p, 23p, pending input, Escape/UndoRedo, reopen/growth6p, strict native4/4 and portable56p86,299 ordered nonspace chars exact. Unsupported nonuniform/protected/foreign/discontinuous 9 guarded.
+- 115 acceptance matrix: **80 verified / 33 verified_limited / 2 partial**. Physical Korean IME X05 and actual60fps/worst full downstream latency X29 remain partial; Mac physical, physical paper, OS-specific and unsupported compound scenarios require separate proof. No blanket all-features/full native parity claim. [Detailed matrix](functional-spec-web-115.csv).
+
+Independent Linux final exact sealed996 source files, SHA1,022 canonical bank, ordinary chart42, X22 540/540, rich12 native raster0; baseline10p, historical invalid source400/repaired4420 exact, workbook60p, preflight/restore pass. Actual slash3,347 rAF stable bounding boxes + nine selections; page rail600 maximum five preview images and protected source exact / reorder-edit history operations; hidden clinical F8 30+4 controls and all30p261,100,440 RGB pixel positions identical; independent explicit paragraph normal/long/growth/pending/gap exact. Windows staged actual10p smoke and repaired3p4420 exact. Remaining acceptance35 = 33 limited + 2 partial; no physical IME/display/print or worst full downstream latency claim. Final convergence release; no automatic canonical form corrections.
+
+## 이전 안정판 / Previous stable review (R0.4.55)
 
 **Web R0.4.55** — [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.55). Canonical GYO950/assets72 SHA1,022, native128, special14/counsel11/clinical22, refined32 unchanged. No automatic conversion of original template or GYO.
 

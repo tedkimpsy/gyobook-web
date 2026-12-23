@@ -13,3 +13,13 @@
 .native-slash-preview-body>.template-paper{flex:none;max-width:none;box-shadow:none}.native-slash-preview-body{min-width:0;width:100%;overflow:auto}.native-slash-preview-body>.native-slash-text-crop{min-width:0;max-width:100%}
 
 .native-slash-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none;color:#527163}.native-slash-icon .chrome-icon{width:15px;height:15px}.native-slash-tile .native-slash-icon{width:23px;height:23px}.native-slash-tile .native-slash-icon .chrome-icon{width:18px;height:18px}.native-slash-code{flex:none;min-width:30px;color:#527163;font:600 11px/1.2 Pretendard,sans-serif;letter-spacing:0;text-align:center}
+
+/* Stable slash popup geometry: hover/async preview cannot move command hit targets. */
+@media(min-width:621px){
+ .gy-native-slash{height:min(472px,calc(100dvh - 24px))}
+ .gy-native-slash .native-slash-content{flex:1;min-height:0}
+ .gy-native-slash .native-slash-list{height:100%;max-height:none;box-sizing:border-box}
+ .gy-native-slash .native-slash-preview{height:100%;box-sizing:border-box}
+ .gy-native-slash .native-slash-more{flex:none}
+ .gy-native-slash .native-slash-more[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+}
