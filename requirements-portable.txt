@@ -1,0 +1,7 @@
+psutil==5.9.8
+PyMuPDF==1.28.2
+playwright==1.62.0
+Pillow==12.3.0
+numpy==1.26.4
+
+fonttools==4.53.0

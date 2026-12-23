@@ -1,0 +1,75 @@
+// Restricted R54.5 LaTeX grammar. No executable markup. Export-safe SVG.
+const sy=Object.fromEntries("alpha:α beta:β gamma:γ delta:δ epsilon:ϵ varepsilon:ε zeta:ζ eta:η theta:θ vartheta:ϑ iota:ι kappa:κ lambda:λ mu:μ nu:ν xi:ξ omicron:ο pi:π varpi:ϖ rho:ρ varrho:ϱ sigma:σ varsigma:ς tau:τ upsilon:υ phi:ϕ varphi:φ chi:χ psi:ψ omega:ω Gamma:Γ Delta:Δ Theta:Θ Lambda:Λ Xi:Ξ Pi:Π Sigma:Σ Upsilon:Υ Phi:Φ Psi:Ψ Omega:Ω times:× div:÷ cdot:⋅ pm:± mp:∓ le:≤ leq:≤ ge:≥ geq:≥ ne:≠ neq:≠ approx:≈ equiv:≡ sim:∼ infty:∞ to:→ rightarrow:→ leftarrow:← leftrightarrow:↔ partial:∂ nabla:∇ in:∈ notin:∉ cup:∪ cap:∩ subset:⊂ subseteq:⊆ circ:∘ ldots:… dots:…".split(" ").map(x=>x.split(":")));
+const names=new Set("sin cos tan log ln exp min max lim arcsin sinh cosh".split(" ")),lg={sum:"∑",prod:"∏",int:"∫",oint:"∮"},sp={",":1,":":2,";":3," ":3,"!":0,quad:4,qquad:5};
+const ws=c=>c!==undefined&&/^[\t\n\r \u3000]$/.test(c),trim=s=>s.replace(/^[\t\n\r \u3000]+|[\t\n\r \u3000]+$/g,"");
+const err=["","수식 내용을 입력하세요.","수식 길이 또는 구조 한도를 초과했습니다.","괄호의 짝을 확인하세요.","지원하지 않는 LaTeX 명령입니다.","분자·분모·근호 내용을 중괄호에 입력하세요.","첨자는 한 번씩만 붙이고 내용을 입력하세요.","지원하지 않는 문자입니다."];
+function fail(code){let e=Error(err[code]);e.code=code;throw e}
+export function parseFormula(raw){
+ if(typeof raw!=="string")fail(7);if(raw.length>768)fail(2);if(raw.includes("\0"))fail(7);
+ let s=trim(raw);if(s.startsWith("$")){if(s.length<2||!s.endsWith("$"))fail(3);let m=s.length>=4&&s.startsWith("$$")&&s.endsWith("$$")?2:1;s=trim(s.slice(m,-m))}
+ else if(s.startsWith("\\(")||s.startsWith("\\[")){if(s.length<4||!s.endsWith(s[1]==="("?"\\)":"\\]"))fail(3);s=trim(s.slice(2,-2))}
+ let p=0,n=1;const make=(k,v={})=>{if(n>=256)fail(2);n++;return{k,...v}},skip=()=>{while(ws(s[p]))p++};
+ function brace(d){skip();if(s[p]!=="{")fail(5);p++;return row("}",d+1)}
+ function script(d){skip();if(!s[p]||"^_})]".includes(s[p]))fail(6);return atom(d+1)}
+ function cmd(d){p++;let a=p;while(s[p]&&/^[a-zA-Z]$/.test(s[p]))p++;let v=s.slice(a,p);if(!v){v=s[p++];if(v===undefined)fail(4);if(Object.hasOwn(sp,v))return make("space",{v:sp[v]});if("%{}_".includes(v))return make("roman",{v});fail(4)}
+ if(["frac","dfrac","tfrac"].includes(v))return make("frac",{a:brace(d),b:brace(d)});
+ if(v==="sqrt"){skip();let b=null;if(s[p]==="["){p++;b=row("]",d+1)}return make("root",{a:brace(d),b})}
+ if(Object.hasOwn(lg,v))return make("large",{v:lg[v]});if(Object.hasOwn(sp,v))return make("space",{v:sp[v]});if(Object.hasOwn(sy,v))return make("glyph",{v:sy[v]});if(names.has(v))return make("op",{v});fail(4)}
+ function atom(d){if(d>12)fail(2);let v=s[p];if(!v)fail(5);if(v==="\\")return cmd(d);if(v==="{"){p++;return row("}",d+1)}if("([".includes(v)){p++;return make("fence",{v,a:row(v==="("?")":"]",d+1)})}if("]})".includes(v))fail(3);if("^_".includes(v))fail(6);
+ if(/^[!+\-=*/<>.,:;|a-zA-Z0-9\u00b1\u00d7\u00f7\u2212\u221e\u2227\u2228\u2260-\u2265\u2248\u22c5\u2190-\u2194\u2202\u2207\u2208\u2209\u2229\u222a\u2282\u2286\u0391-\u03c9\u03d1\u03d5\u03d6\u03f1\u03f5]$/.test(v)){p++;return make("glyph",{v})}if("∑∏∫∮".includes(v)){p++;return make("large",{v})}fail(7)}
+ function row(end,d){if(d>12)fail(2);let list=[];while(true){skip();let v=s[p];if(v===end){if(end)p++;break}if(v===undefined)fail(3);let a=atom(d),b=null,c=null;for(;;){skip();if(s[p]==="^"&&!c){p++;c=script(d)}else if(s[p]==="_"&&!b){p++;b=script(d)}else if("^_".includes(s[p]??"\0"))fail(6);else break}if((b||c)&&a.k==="space")fail(6);if(b||c)a=make("attach",{a,b,c});list.push(a)}if(!list.some(a=>a.k!=="space"))fail(1);return list.length===1?list[0]:make("row",{list})}
+ return row(undefined,0)
+}
+function typ(n){switch(n.k){
+ case"glyph":return "|/*,;".includes(n.v)?JSON.stringify(n.v):n.v;case"roman":return JSON.stringify(n.v);
+ case"large":return({"∑":"sum","∏":"product","∫":"integral","∮":"integral.cont"})[n.v];
+ case"space":return ["","thin","med","thick","quad","wide"][n.v];case"op":return n.v;case"row":return n.list.map(typ).join(" ");
+ case"fence":return n.v+typ(n.a)+(n.v==="("?")":"]");
+ case"frac":return "#math.frac($"+typ(n.a)+"$, $"+typ(n.b)+"$)";
+ case"root":return n.b?"#math.root($"+typ(n.b)+"$, $"+typ(n.a)+"$)":"#math.sqrt($"+typ(n.a)+"$)";
+ case"attach":{let stack=["∑","∏","lim"].includes(n.a.v);return"#math.attach($"+typ(n.a)+"$"+(n.b?(stack?", b:$":", br:$")+typ(n.b)+"$":"")+(n.c?(stack?", t:$":", tr:$")+typ(n.c)+"$":"")+")"} }}
+export const formulaTypst=s=>typ(parseFormula(s));
+export function validateFormula(s){try{return{valid:true,ast:parseFormula(s)}}catch(e){return{valid:false,code:e.code??7,error:e.message}}}
+export function formulaRecord(source,{page=0,x=19,y=25,w=172,h=18,pt=14,fg=0x252f31,align=1}={}){parseFormula(source);if([x,y,w,h,pt].some(v=>!Number.isFinite(v))||w<2||h<2||w>297||h>297||pt<4||pt>100||!Number.isInteger(fg)||fg<0||fg>0xffffff||![0,1,2].includes(align))throw Error("수식 배치 값 오류");return{page,kind:9,x,y,w,h,pt,step:1.55,stroke:.55,bold:0,align,fg,bg:-1,group:0,type:0,idx:0,data:"math:latex:1",text:source}}
+const empty=()=>({w:0,u:0,d:0,p:[]});
+function blend(b,c,x,y){b.w=Math.max(b.w,x+c.w);b.u=Math.max(b.u,c.u-y);b.d=Math.max(b.d,c.d+y);for(let q of c.p)b.p.push(q.kind==="line"?{...q,x:q.x+x,y:q.y+y,x2:q.x2+x,y2:q.y2+y}:{...q,x:q.x+x,y:q.y+y});return b}
+function rule(b,x,y,x2,y2,t){b.p.push({kind:"line",x,y,x2,y2,t});b.w=Math.max(b.w,x2);b.u=Math.max(b.u,-Math.min(y,y2)+t/2);b.d=Math.max(b.d,Math.max(y,y2)+t/2)}
+function glyph(v,em,italic=false){if(v==="-")v="−";let side=/[+\-=<>*/±×÷−⋅≈≠≤≥←→↔∈∉⊂⊆]/.test(v)?.145*em:0,w=/[ilI1.,:;!|]/.test(v)?.40:/[WMmw∑∏]/.test(v)?.95:/[()[\]]/.test(v)?.5:.72;return{w:w*em+side*2+.04*em,u:em*.84,d:em*.24,p:[{kind:"text",x:side+.02*em,y:0,v,em,italic}]}}
+function box(n,em){let b=empty();switch(n.k){
+ case"glyph":case"roman":return glyph(n.v,em,n.k==="glyph"&&/^[A-Za-zα-ωϑϕϵϱ]$/.test(n.v));case"large":{let q=glyph(n.v,em*(["∫","∮"].includes(n.v)?1.54:1.32));blend(b,q,.06*em,(q.u-q.d)/2-.27*em);b.w+=.09*em;return b}
+ case"space":b.w=em*[0,.1667,.22,.28,1,2][n.v];return b;case"op":{const advance={sin:1.256,cos:1.355,tan:1.371,log:1.281,ln:.859,exp:1.48,min:1.713,max:1.811,lim:1.42,arcsin:2.562,sinh:1.833,cosh:1.932}[n.v];return {w:(advance+.15)*em,u:.84*em,d:.24*em,p:[{kind:"text",x:.02*em,y:0,v:n.v,em,italic:false}]}}case"row":for(let c of n.list)blend(b,box(c,em),b.w,0);return b;
+ case"fence":{let c=box(n.a,em),size=Math.max(em,(c.u+c.d)*.95),a=glyph(n.v,size),z=glyph(n.v==="("?")":"]",size);blend(b,a,0,(a.u-a.d+c.d-c.u)/2);blend(b,c,b.w+.015*em,0);blend(b,z,b.w+.015*em,(z.u-z.d+c.d-c.u)/2);return b}
+ case"frac":{let a=box(n.a,.85*em),d=box(n.b,.85*em),w=Math.max(a.w,d.w)+.3*em,y=-.27*em;blend(b,a,(w-a.w)/2,y-a.d-.16*em);blend(b,d,(w-d.w)/2,y+d.u+.17*em);rule(b,.045*em,y,w-.045*em,y,.057*em);b.w=w;return b}
+ case"root":{let c=box(n.a,em),q=n.b?box(n.b,.54*em):empty(),l=Math.max(.71*em,q.w+.37*em),w=l+c.w+.08*em,top=-Math.max(c.u,.6*em)-.1*em,bot=Math.max(c.d,.09*em)+.02*em,start=l-.65*em,tip=l-.05*em,mid=-.085*em;if(n.b)blend(b,q,0,top+.03*em-q.d);blend(b,c,l,0);rule(b,start,mid,start+.13*em,mid-.05*em,.055*em);rule(b,start+.13*em,mid-.05*em,start+.28*em,bot,.055*em);rule(b,start+.28*em,bot,tip,top,.055*em);rule(b,tip,top,w,top,.055*em);return b}
+ case"attach":{let a=box(n.a,em),d=n.b?box(n.b,.64*em):empty(),u=n.c?box(n.c,.64*em):empty();if(["∑","∏","lim"].includes(n.a.v)){let w=Math.max(a.w,d.w,u.w);blend(b,a,(w-a.w)/2,0);if(n.b)blend(b,d,(w-d.w)/2,a.d+d.u+.11*em);if(n.c)blend(b,u,(w-u.w)/2,-a.u-u.d-.09*em)}else{let x=a.w+.022*em;blend(b,a,0,0);if(n.b)blend(b,d,x,Math.max(.27*em,a.d+.15*em));if(n.c)blend(b,u,x,-Math.max(.47*em,a.u*.68+u.d*.25))}return b}
+ }}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[c]),f=n=>String(Math.round(n*10000)/10000);
+export function renderFormulaSVG(source,{pt=14,color=0x252f31,align=1,widthMM=172,heightMM=18,portable=false}={}){let b=box(parseFormula(source),1);if([widthMM,heightMM,pt].some(x=>!Number.isFinite(x)||x<=0))throw Error("수식 크기 오류");let ink=typeof color==="number"&&Number.isInteger(color)&&color>=0&&color<=0xffffff?"#"+color.toString(16).padStart(6,"0"):(typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color)?color:"#252f31");
+ let pad=Math.min(1.25,widthMM/10,heightMM/10),scale=Math.min(pt*25.4/72,(widthMM-2*pad)/Math.max(.01,b.w),(heightMM-2*pad)/Math.max(.01,b.u+b.d)),left=align===0?pad:align===2?widthMM-pad-b.w*scale:(widthMM-b.w*scale)/2,base=(heightMM-(b.u+b.d)*scale)/2+b.u*scale;
+ let parts=b.p.map(q=>q.kind==="line"?'<line x1="'+f(q.x)+'" y1="'+f(q.y)+'" x2="'+f(q.x2)+'" y2="'+f(q.y2)+'" stroke="'+ink+'" stroke-width="'+f(q.t)+'" stroke-linecap="round"/>':'<text x="'+f(q.x)+'" y="'+f(q.y)+'" font-size="'+f(q.em)+'" font-style="'+(q.italic?"italic":"normal")+'">'+esc(q.v)+'</text>').join("");
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+f(widthMM)+'mm" height="'+f(heightMM)+'mm" viewBox="0 0 '+f(widthMM)+' '+f(heightMM)+'" role="img" aria-label="'+esc(source)+'"><g fill="'+ink+'" font-family="'+(portable?"STIX Two Math, Pretendard, serif":"Cambria Math, STIX Two Math, Latin Modern Math, Pretendard, Pretendard Variable, serif")+'" transform="translate('+f(left)+' '+f(base)+') scale('+f(scale)+')">'+parts+'</g></svg>'}
+export const guidedKinds=[
+ ["plain","일반 수식",["식"],["2x + 3 = 7"]],["fraction","분수",["분자","분모","앞에 붙일 내용 (선택)"],["x+1","2",""]],["power","거듭제곱",["밑","지수"],["x","2"]],["index","아래첨자",["기호","아래첨자"],["x","1"]],["radical","근호",["근호 안","제곱근 (선택)"],["x+1",""]],["summation","합계",["더할 식","시작","끝"],["k","k=1","n"]],["integral","적분",["적분할 식","변수","아래 한계 (선택)","위 한계 (선택)"],["x^{2}","x","0","1"]],["greek","그리스 문자",["문자"],["pi"]]
+];
+export function guidedSource(kind,vals){let k=guidedKinds.find(x=>x[0]===kind);if(!k)throw Error("지원하지 않는 유형");let a=k[2].map((_,i)=>trim(String(vals[i]??"")));k[2].forEach((l,i)=>{if(!l.includes("(선택)")&&!a[i])throw Error(l+" 칸을 채워 주세요.")});let b=x=>"{"+x+"}";switch(kind){case"plain":return a[0];case"fraction":return(a[2]?a[2]+" ":"")+"\\frac"+b(a[0])+b(a[1]);case"power":return b(a[0])+"^"+b(a[1]);case"index":return b(a[0])+"_"+b(a[1]);case"radical":return"\\sqrt"+(a[1]?"["+a[1]+"]":"")+b(a[0]);case"summation":return"\\sum_"+b(a[1])+"^"+b(a[2])+b(a[0]);case"integral":if(!/^[A-Za-zα-ω]$/.test(a[1]))throw Error("적분 변수에 문자 하나를 입력하세요.");if(Boolean(a[2])!==Boolean(a[3]))throw Error("위·아래 한계를 함께 입력하거나 비워 두세요.");return"\\int"+(a[2]?"_"+b(a[2])+"^"+b(a[3]):"")+b(a[0])+"\\,d"+a[1];case"greek":if(!Object.hasOwn(sy,a[0])||!/^[\u0370-\u03ff]$/.test(sy[a[0]]))throw Error("그리스 문자를 선택하세요.");return"\\"+a[0]}}
+export function mountFormulaWizard(host,{model={},onChange=()=>{},onCancel=()=>{}}={}){
+ let doc=host.ownerDocument;host.replaceChildren();const mk=(tag,label,parent)=>{let e=doc.createElement(tag);if(label)e.textContent=label;if(parent)parent.append(e);return e};
+ let wrap=mk("div","",host);wrap.style.cssText="font:400 14px Pretendard, 'Pretendard Variable', sans-serif;color:#20322c;display:grid;gap:16px;padding:18px;max-width:760px";
+ mk("h2","수식 편집",wrap).style.margin="0";
+ let tabs=mk("div","",wrap);tabs.style.cssText="display:flex;gap:8px";let easy=mk("button","쉬운 입력",tabs),adv=mk("button","LaTeX",tabs),sel=mk("select","",wrap);
+ for(let k of guidedKinds){let o=mk("option",k[1],sel);o.value=k[0]}let fields=mk("div","",wrap);fields.style.cssText="display:grid;gap:10px";
+ let raw=mk("textarea","",wrap);raw.rows=4;raw.value=model.source??model.text??"\\frac{x+1}{2}";raw.style.cssText="font:15px monospace;min-height:92px;padding:10px;border:1px solid #ccd6d0;border-radius:8px";
+ let preview=mk("div","",wrap);preview.style.cssText="min-height:128px;border:1px solid #d3e5db;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:auto";let error=mk("p","",wrap);error.role="status";error.style.cssText="color:#9b2b2b;min-height:20px;margin:0";
+ let tokens=mk("div","",wrap);tokens.style.cssText="display:flex;flex-wrap:wrap;gap:7px";
+ let footer=mk("div","",wrap);footer.style.cssText="display:flex;gap:10px;justify-content:flex-end";let sample=mk("button","예시",footer),cancel=mk("button","취소",footer),apply=mk("button","적용",footer);
+ function styleButton(e){e.type="button";e.style.cssText="border:1px solid #cadbd1;padding:9px 13px;border-radius:7px;background:white;color:#20322c;font:inherit;cursor:pointer"}
+ [easy,adv,sample,cancel,apply].forEach(styleButton);apply.style.background="#086151";apply.style.color="white";sel.style.cssText="border:1px solid #cadbd1;padding:10px;border-radius:7px;background:white;font:inherit";
+ let mode=model.source||model.text?"raw":"easy",source="";
+ function values(){return [...fields.querySelectorAll("input,select")].map(e=>e.value)}
+ function redraw(){let k=guidedKinds.find(x=>x[0]===sel.value);fields.replaceChildren();k[2].forEach((l,i)=>{let label=mk("label",l,fields);label.style.cssText="display:grid;gap:5px;color:#40574a";let e=mk(k[0]==="greek"?"select":"input","",label);if(k[0]==="greek")for(let g of Object.keys(sy).filter(x=>/^[\u0370-\u03ff]$/.test(sy[x]))){let o=mk("option",sy[g]+" "+g,e);o.value=g}e.value=k[3][i];e.style.cssText="font:inherit;border:1px solid #ccd6d0;border-radius:7px;padding:9px";e.addEventListener("input",refresh)});refresh()}
+ function refresh(){try{source=mode==="raw"?raw.value:guidedSource(sel.value,values());preview.innerHTML=renderFormulaSVG(source,{pt:model.pt??20,color:model.color??model.fg??0x252f31,widthMM:100,heightMM:36});preview.firstElementChild.style.maxWidth="100%";error.textContent="";apply.disabled=false}catch(e){preview.replaceChildren();error.textContent=e.message;apply.disabled=true}}
+ function switchTab(m){if(mode==="easy"&&m==="raw")try{raw.value=guidedSource(sel.value,values())}catch{}mode=m;raw.hidden=m!=="raw";sel.hidden=fields.hidden=m!=="easy";easy.setAttribute("aria-pressed",String(m==="easy"));adv.setAttribute("aria-pressed",String(m==="raw"));refresh()}
+ easy.onclick=()=>switchTab("easy");adv.onclick=()=>switchTab("raw");sel.onchange=redraw;raw.addEventListener("input",refresh);
+ for(let ch of ["+","−","×","÷","=","≤","≥","∞","α","β","μ","σ"]){let e=mk("button",ch,tokens);styleButton(e);e.onmousedown=x=>x.preventDefault();e.onclick=()=>{let input=mode==="raw"?raw:([...fields.querySelectorAll("input")].includes(doc.activeElement)?doc.activeElement:fields.querySelector("input"));if(!input)return;let i=input.selectionStart??input.value.length;input.setRangeText(ch,i,input.selectionEnd??i,"end");input.focus();refresh()}}
+ sample.onclick=()=>{if(mode==="raw")raw.value="\\frac{x-\\mu}{\\sigma}";else redraw();refresh()};cancel.onclick=onCancel;apply.onclick=()=>{if(!apply.disabled){parseFormula(source);onChange({...model,source,text:source,data:"math:latex:1",kind:9,svg:renderFormulaSVG(source,{pt:model.pt??14,color:model.color??model.fg??0x252f31,align:model.align??1,widthMM:model.w??172,heightMM:model.h??18})})}};sel.value="fraction";redraw();switchTab(mode);return{element:wrap,getSource:()=>source,dispose:()=>host.replaceChildren()}
+}

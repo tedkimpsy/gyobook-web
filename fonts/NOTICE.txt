@@ -1,0 +1,2 @@
+Source license: https://raw.githubusercontent.com/orioncactus/pretendard/main/LICENSE
+Copied unmodified static OTF files from local Windows installed Pretendard, copyright (c) 2023 Kil Hyung-jin as contained in font name table. CSS family alias Gyobook UI does not modify font metadata. Document typography not replaced. Lucide geometry from R54.5 native source; its original notices are included.

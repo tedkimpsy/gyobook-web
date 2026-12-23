@@ -1,0 +1,15 @@
+.canvas-aid{position:absolute;display:block;pointer-events:none;z-index:9;overflow:visible}
+.guide-layer{left:0;top:0;width:100%;height:100%;overflow:hidden}
+.ruler-top{left:0;top:-21px;width:100%;height:21px}
+.ruler-left{left:-24px;top:0;width:24px;height:100%}
+.ruler-corner{left:-24px;top:-21px;width:24px;height:21px}
+.show-rulers .page-view-row{gap:36px}
+.show-rulers .page-view{gap:32px}
+.view-aids-form{display:grid;gap:16px;padding:10px 4px}
+.view-aid-row{display:flex;gap:12px;align-items:center;font-size:14px}
+.view-aid-row input{accent-color:#35685a;width:17px;height:17px}
+.image-print-control{display:grid;gap:7px;margin:14px 0;padding:10px;border:1px solid #dfe5df;border-radius:8px;font-size:12px;color:#4a5d51}
+.image-print-control button{border:1px solid #d6ded7;white-space:normal;text-align:left}
+.image-print-summary p{line-height:1.6}
+footer .page-view-controls{white-space:nowrap;flex:none}
+footer .page-view-controls button{padding:2px 8px;border:1px solid #dfe5df;border-radius:4px;font-size:11px;white-space:nowrap}

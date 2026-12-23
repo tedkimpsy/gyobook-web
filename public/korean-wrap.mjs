@@ -1,0 +1,58 @@
+const seg=new Intl.Segmenter('ko',{granularity:'grapheme'});
+const close=/^[)\]}>〉》」』】〕〗〙〛）］｝”’!?！？.,、。，．:;：；%％°…‥]/u;
+const open=/[(\[<{〈《「『【〔〖〘〚（［｛“‘]$/u;
+const suffixes=['로부터','로서','로써','에서의','들에게','들에서','에게는','로는','이면서','이지만','라서','이므로','으로부터','에게서','으로서','으로써','에서부터','이라고','이라는','이라고는','이라는','입니다','습니다','했습니다','하였습니다','했습니다','됩니다','였습니다','한다','하다','하였다','했다','된다','되다','이다','이었다','있다','없다','하고','하며','해서','하여','에는','에서는','으로는','으로','에서','에게','까지','부터','처럼','보다','마저','조차','이라도','라도','의','은','는','이','가','을','를','에','도','만','와','과','로','께'];
+const hangul=/^[가-힣\u1100-\u11ff]+$/u;
+const cache=new Map(), MAX=512;
+if(typeof document!=='undefined')document.fonts?.addEventListener('loadingdone',()=>cache.clear());
+function remember(k,v){cache.set(k,v);if(cache.size>MAX)cache.delete(cache.keys().next().value);return v}
+const fallback={lines:[],meanGap:0,huge:0,orphans:0,badPunctuation:0,wordSplits:0,shortFragments:0,overflow:0};
+export function wrapMetrics(el){
+ let node=el.firstChild;if(!node||node.nodeType!==3)return {...fallback};
+ let text=node.textContent,st=getComputedStyle(el),r=el.getBoundingClientRect(),left=r.left+parseFloat(st.paddingLeft||0)+parseFloat(st.borderLeftWidth||0),width=r.width-parseFloat(st.borderLeftWidth||0)-parseFloat(st.borderRightWidth||0)-parseFloat(st.paddingLeft||0)-parseFloat(st.paddingRight||0),edge=left+width;
+ if(width<=0)return {...fallback};let groups=new Map(),range=document.createRange();
+ for(let p of seg.segment(text)){if(p.segment==='\n'||p.segment==='\r\n')continue;range.setStart(node,p.index);range.setEnd(node,p.index+p.segment.length);let rect=range.getBoundingClientRect(),key=Math.round(rect.top*10)/10,g=groups.get(key);if(!g){g={start:p.index,end:p.index,right:left,inkEnd:p.index};groups.set(key,g)}g.end=p.index+p.segment.length;if(!/^\s+$/u.test(p.segment)){g.right=Math.max(g.right,rect.right);g.inkEnd=g.end}}
+ let rows=[...groups.values()].map(x=>({...x,text:text.slice(x.start,x.end),gap:Math.max(0,edge-x.right)/width,overflow:Math.max(0,x.right-edge)/width}));
+ let gaps=[],wordSplits=0,orphans=0,shortFragments=0,badPunctuation=0,overflow=0;
+ for(let i=0;i<rows.length;i++){let row=rows[i],next=rows[i+1],q=row.text.trim();overflow+=row.overflow>.005?1:0;if(next&&!/[\r\n]/.test(text.slice(row.end,next.start))){
+  gaps.push(row.gap);let boundary=next.start,prev=text[boundary-1],cur=text[boundary];if(open.test(q))badPunctuation++;if(close.test(next.text.trim()))badPunctuation++;
+  if(prev&&cur&&hangul.test(prev)&&hangul.test(cur)){wordSplits++;let l=boundary-1,r=boundary;while(l>0&&hangul.test(text[l-1]))l--;while(r<text.length&&hangul.test(text[r]))r++;let leftPart=text.slice(l,boundary),rightPart=text.slice(boundary,r);if(suffixes.includes(rightPart)||rightPart.length<=5&&suffixes.some(s=>s.length>1&&rightPart===s.slice(-rightPart.length)))orphans++;else if(leftPart.length<2||rightPart.length<2)shortFragments++}
+ }}
+ return {lines:rows,meanGap:gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:0,huge:gaps.filter(x=>x>=.25).length,orphans,badPunctuation,wordSplits,shortFragments,overflow};
+}
+function canonicalStyle(el,physicalWidthMm){
+ const st=getComputedStyle(el),r=el.getBoundingClientRect(),width=r.width-parseFloat(st.borderLeftWidth||0)-parseFloat(st.borderRightWidth||0)-parseFloat(st.paddingLeft||0)-parseFloat(st.paddingRight||0),canon=physicalWidthMm>0?physicalWidthMm*96/25.4:width,ratio=width/canon||1;
+ return {position:'fixed',left:'-10000px',top:'0',visibility:'hidden',width:canon+'px',fontFamily:st.fontFamily,fontWeight:st.fontWeight,fontStyle:st.fontStyle,fontSize:parseFloat(st.fontSize)/ratio+'px',lineHeight:st.lineHeight==='normal'?'normal':parseFloat(st.lineHeight)/ratio+'px',letterSpacing:st.letterSpacing==='normal'?'normal':parseFloat(st.letterSpacing)/ratio+'px',whiteSpace:'pre-wrap',overflowWrap:'anywhere',lineBreak:'strict',wordBreak:'keep-all',textAlign:'left',border:0,padding:0,boxSizing:'border-box'};
+}
+function canonicalProbe(style,source){let q=document.createElement('div');q.lang='ko';Object.assign(q.style,style);q.textContent=source;document.body.append(q);return q}
+export function chooseWrapPolicy(el,source=el.textContent,physicalWidthMm=null,mode='auto'){
+ if(mode==='keep'||typeof source!=='string'||source.length<15||source.length>8192||!/[가-힣]/u.test(source))return 'keep-all';
+ const style=canonicalStyle(el,physicalWidthMm),key=JSON.stringify([source,style.width,style.fontFamily,style.fontSize,style.fontWeight,style.fontStyle,style.lineHeight,style.letterSpacing,mode]);if(cache.has(key))return cache.get(key);const p=canonicalProbe(style,source);try{
+  let a=wrapMetrics(p);if(a.meanGap<.07&&!a.huge)return remember(key,'keep-all');p.style.wordBreak='normal';let b=wrapMetrics(p);
+  // Keep the source intact. Relax only when visual gain exceeds added split cost, never
+  // knowingly add suffix-only lines or illegal punctuation, and avoid additional lines.
+  const score=m=>m.meanGap+.035*m.huge+.012*m.wordSplits+.065*m.shortFragments+2*m.orphans+2*m.badPunctuation+2*m.overflow;
+  const safe=b.orphans<=a.orphans&&b.badPunctuation<=a.badPunctuation&&b.overflow<=a.overflow&&b.lines.length<=a.lines.length;
+  return remember(key,safe&&score(b)+.012<score(a)?'normal':'keep-all');
+ }finally{p.remove()}
+}
+export function applyAdaptive(el,source=el.textContent,physicalWidthMm=null,mode='auto'){
+ if(el.textContent!==source)el.textContent=source;
+ el.style.wordBreak=chooseWrapPolicy(el,source,physicalWidthMm,mode);el.style.overflowWrap='anywhere';el.style.lineBreak='strict';
+ return []; // No synthetic LF; the source, selection indices and original explicit line breaks remain intact.
+}
+export function applyInputWrap(node,source,widthMm,mode='auto'){
+ // A textarea keeps its real value. Only CSS line break policy changes; IME remains native.
+ node.style.wordBreak=chooseWrapPolicy(node,source,widthMm,mode);node.style.overflowWrap='anywhere';node.style.lineBreak='strict';
+}
+// Reference-only translation of native safeio.rs boundary (width fit supplied by caller).
+export function nativeBoundary(text,fit){if(fit>=text.length)return text.length;let cut=fit,space=Math.max(text.lastIndexOf(' ',fit-1),text.lastIndexOf('\t',fit-1));if(space>=0&&(space+1)*4>fit*3)cut=space+1;let bs=new Set([0,...Array.from(seg.segment(text),x=>x.index+x.segment.length)]);while(cut>0){let ink=cut;while(ink>0&&/[ \t\u3000]/.test(text[ink-1]))ink--;if(ink&&open.test(text[ink-1]))cut=ink-1;else if(!bs.has(cut)||close.test(text.slice(cut)))cut--;else break}return cut||Array.from(seg.segment(text))[0]?.segment.length||0}
+
+export function freezeNativeDiagramRows(el){
+ if(el.childElementCount||!el.textContent)return;
+ const source=el.textContent,st=getComputedStyle(el),q=document.createElement('div');
+ for(const k of ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','lineBreak','textAlign','width'])q.style[k]=st[k];
+ Object.assign(q.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',margin:'0',padding:'0',border:'0',boxSizing:'border-box',whiteSpace:'pre-wrap',wordBreak:'normal',overflowWrap:'anywhere'});document.body.append(q);
+ let rows=[];try{for(const line of source.replace(/\r/g,'').split('\n')){if(!line){rows.push('');continue}q.textContent=line;let t=q.firstChild,r=new Range(),row='',y=null;for(const g of new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(line)){r.setStart(t,g.index);r.setEnd(t,g.index+g.segment.length);let z=r.getBoundingClientRect().top;if(y!==null&&Math.abs(z-y)>1&&row){rows.push(row);row=''}y=z;row+=g.segment}rows.push(row)}}finally{q.remove()}
+ el.textContent=rows.join('\n');el.style.whiteSpace='pre';el.style.overflowWrap='normal';el.style.wordBreak='normal';
+}

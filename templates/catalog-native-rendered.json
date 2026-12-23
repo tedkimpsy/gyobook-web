@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "652",
+    "name": "K01-color-rendered · 막대",
+    "code": "K01-color-rendered",
+    "source_id": "1",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 26,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K01-color-rendered.gyo",
+    "sha256": "b8aa4ce71ac0c74bb94b8d2879f41e9436b483a85e0c5908bfea3cb9398dc77f"
+  },
+  {
+    "id": "654",
+    "name": "K01-mono-rendered · 막대",
+    "code": "K01-mono-rendered",
+    "source_id": "1",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 26,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K01-mono-rendered.gyo",
+    "sha256": "da9b8aad24fd532cce51ab72e4107b2b69e624e15ccc71b827a839bccbb8aa17"
+  },
+  {
+    "id": "656",
+    "name": "K02-color-rendered · 그룹형 막대",
+    "code": "K02-color-rendered",
+    "source_id": "2",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 41,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K02-color-rendered.gyo",
+    "sha256": "9c720f6655a63f2d2510929229ed9fc9dcb3a94e6646459f35a5b130c081d2a4"
+  },
+  {
+    "id": "658",
+    "name": "K02-mono-rendered · 그룹형 막대",
+    "code": "K02-mono-rendered",
+    "source_id": "2",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 157,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K02-mono-rendered.gyo",
+    "sha256": "77fa5249e1fcfb96ce3487101a9a27c579b66ac52a8879bf5bd8e83e3a451cf6"
+  },
+  {
+    "id": "660",
+    "name": "K03-color-rendered · 누적 막대",
+    "code": "K03-color-rendered",
+    "source_id": "3",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 38,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K03-color-rendered.gyo",
+    "sha256": "dd230ebc10cda275b93ab6d11eb46a84c34f07b5be369b7f072ae7c37810521b"
+  },
+  {
+    "id": "662",
+    "name": "K03-mono-rendered · 누적 막대",
+    "code": "K03-mono-rendered",
+    "source_id": "3",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 133,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K03-mono-rendered.gyo",
+    "sha256": "8588a887324cae4460d8e26846bcb4936abdca5b583b55fc9589ce381f6d1e05"
+  },
+  {
+    "id": "664",
+    "name": "K04-color-rendered · 롤리팝",
+    "code": "K04-color-rendered",
+    "source_id": "4",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 29,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K04-color-rendered.gyo",
+    "sha256": "9a95cec93348189034f91b3bc6ca9eab7bfa3a4259aa702ef3ba2b46fa78063d"
+  },
+  {
+    "id": "666",
+    "name": "K04-mono-rendered · 롤리팝",
+    "code": "K04-mono-rendered",
+    "source_id": "4",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 29,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K04-mono-rendered.gyo",
+    "sha256": "0a44e6f1e01a4bfc2d93f5164d02f6e2d4c9e0afa27bdbca3e8de661fdd04822"
+  },
+  {
+    "id": "668",
+    "name": "K05-color-rendered · 덤벨·갭",
+    "code": "K05-color-rendered",
+    "source_id": "5",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 43,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K05-color-rendered.gyo",
+    "sha256": "d42d93b19a9ff948045e11da12d6151d6654717d8029bdf1c1be3a60bbd481d7"
+  },
+  {
+    "id": "670",
+    "name": "K05-mono-rendered · 덤벨·갭",
+    "code": "K05-mono-rendered",
+    "source_id": "5",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 43,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K05-mono-rendered.gyo",
+    "sha256": "d224848456184456a30de6b73ac1a9a98fdf4e41e9bd9be2dae6f844641e3d3f"
+  },
+  {
+    "id": "672",
+    "name": "K06-color-rendered · 불릿",
+    "code": "K06-color-rendered",
+    "source_id": "6",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 55,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K06-color-rendered.gyo",
+    "sha256": "5ba1da784d3b7c3f296801726d6fb3f410024bb0d7a77ce5ef66f7ef84282dbd"
+  },
+  {
+    "id": "674",
+    "name": "K06-mono-rendered · 불릿",
+    "code": "K06-mono-rendered",
+    "source_id": "6",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 147,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K06-mono-rendered.gyo",
+    "sha256": "df0990471ce8eca0de734951a38391da816ef2d04e0a191b3a201f83d3ddda33"
+  },
+  {
+    "id": "676",
+    "name": "K07-color-rendered · 레이더",
+    "code": "K07-color-rendered",
+    "source_id": "7",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 51,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K07-color-rendered.gyo",
+    "sha256": "aae2a19157742338bf9881607c79763005eea90eff43effd87e9aabacbce3f0f"
+  },
+  {
+    "id": "678",
+    "name": "K07-mono-rendered · 레이더",
+    "code": "K07-mono-rendered",
+    "source_id": "7",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 51,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K07-mono-rendered.gyo",
+    "sha256": "88e19d74d853a8c3da0be951af62eb9177d79dee5bfc94bc580737729304d874"
+  },
+  {
+    "id": "680",
+    "name": "K08-color-rendered · 선",
+    "code": "K08-color-rendered",
+    "source_id": "8",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 51,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K08-color-rendered.gyo",
+    "sha256": "05483ac7e90e4c1a3348f8ea95974593f4de8387b07204a8ec91ca37812fcf25"
+  },
+  {
+    "id": "682",
+    "name": "K08-mono-rendered · 선",
+    "code": "K08-mono-rendered",
+    "source_id": "8",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 51,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K08-mono-rendered.gyo",
+    "sha256": "c293a7495d1546721abb459846442d02257325dd1cea33d8589778229adfc21c"
+  },
+  {
+    "id": "684",
+    "name": "K09-color-rendered · 영역",
+    "code": "K09-color-rendered",
+    "source_id": "9",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 49,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K09-color-rendered.gyo",
+    "sha256": "7c8ea5c75079af0846213646ba121d91a210e705b05f8ff5bc26ae1ecd9ebe42"
+  },
+  {
+    "id": "686",
+    "name": "K09-mono-rendered · 영역",
+    "code": "K09-mono-rendered",
+    "source_id": "9",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 49,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K09-mono-rendered.gyo",
+    "sha256": "9e00df91c1e3df923d0fe13ba93875712e8d6ffb23035e03d0c89c9366355e73"
+  },
+  {
+    "id": "688",
+    "name": "K10-color-rendered · 누적 영역",
+    "code": "K10-color-rendered",
+    "source_id": "10",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 46,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K10-color-rendered.gyo",
+    "sha256": "ffef19749e0ecf727cd41b6af5f6b4e9f96ba9a8aa454078e01a82e7c10ebc2f"
+  },
+  {
+    "id": "690",
+    "name": "K10-mono-rendered · 누적 영역",
+    "code": "K10-mono-rendered",
+    "source_id": "10",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 46,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K10-mono-rendered.gyo",
+    "sha256": "1af2c8b6aa2af41ac251752baf42ca7384e9607805e5b8831eebb034cc8bdc7e"
+  },
+  {
+    "id": "692",
+    "name": "K11-color-rendered · 슬로프",
+    "code": "K11-color-rendered",
+    "source_id": "11",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 34,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K11-color-rendered.gyo",
+    "sha256": "2722e9f4f7da257f3d1d2ff327775fccd31b9f87d71a82a024070f763c8e63c3"
+  },
+  {
+    "id": "694",
+    "name": "K11-mono-rendered · 슬로프",
+    "code": "K11-mono-rendered",
+    "source_id": "11",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 34,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K11-mono-rendered.gyo",
+    "sha256": "b99c1d390be80c324ba3c43426bd5735c130e20321e909231d7ea12a4ae5061e"
+  },
+  {
+    "id": "696",
+    "name": "K12-color-rendered · 스파크라인",
+    "code": "K12-color-rendered",
+    "source_id": "12",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 35,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K12-color-rendered.gyo",
+    "sha256": "a4eafe4506b36fece3fa5bf9c361d600ee564a2f3b632b02459e8718810b21c8"
+  },
+  {
+    "id": "698",
+    "name": "K12-mono-rendered · 스파크라인",
+    "code": "K12-mono-rendered",
+    "source_id": "12",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 35,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K12-mono-rendered.gyo",
+    "sha256": "cf54c7cb3a3ded4fe3db9477190288304dc926e72a35c7659852fdd5593cbc60"
+  },
+  {
+    "id": "700",
+    "name": "K13-color-rendered · 스트림",
+    "code": "K13-color-rendered",
+    "source_id": "13",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 35,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K13-color-rendered.gyo",
+    "sha256": "f8469f9f1a05ada61c962a28efbb6d861cafbea6df08574bdd520111a45e0611"
+  },
+  {
+    "id": "702",
+    "name": "K13-mono-rendered · 스트림",
+    "code": "K13-mono-rendered",
+    "source_id": "13",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 35,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K13-mono-rendered.gyo",
+    "sha256": "f38311671fead94821343c09b5a2ae1c9561064769201a405bcf98121e9de574"
+  },
+  {
+    "id": "704",
+    "name": "K14-color-rendered · 히스토그램",
+    "code": "K14-color-rendered",
+    "source_id": "14",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 39,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K14-color-rendered.gyo",
+    "sha256": "83497f7323a8fd478a06d7a5d8775c0a67b5dc7b61b35aa65284a07b60a97be9"
+  },
+  {
+    "id": "706",
+    "name": "K14-mono-rendered · 히스토그램",
+    "code": "K14-mono-rendered",
+    "source_id": "14",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 122,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K14-mono-rendered.gyo",
+    "sha256": "a971a6c38e6d01f99cfdd2d6dfaf108129ab679dbac52eef64911a54f0daea0a"
+  },
+  {
+    "id": "708",
+    "name": "K15-color-rendered · 커널 밀도 (KDE)",
+    "code": "K15-color-rendered",
+    "source_id": "15",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 122,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K15-color-rendered.gyo",
+    "sha256": "3148c0c120a32a8664319d22384a4458601a5eefd7f2036a453170dab5eb5efb"
+  },
+  {
+    "id": "710",
+    "name": "K15-mono-rendered · 커널 밀도 (KDE)",
+    "code": "K15-mono-rendered",
+    "source_id": "15",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 122,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K15-mono-rendered.gyo",
+    "sha256": "a036aefaeaf2fdb3850ffb5df5be143172edfcfed9a7be6fa832659a12fd28fa"
+  },
+  {
+    "id": "712",
+    "name": "K16-color-rendered · 박스",
+    "code": "K16-color-rendered",
+    "source_id": "16",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 42,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K16-color-rendered.gyo",
+    "sha256": "d53c6a0e4aef305783724caeee6a360d837ce80448037bebe59b84b37c4d9896"
+  },
+  {
+    "id": "714",
+    "name": "K16-mono-rendered · 박스",
+    "code": "K16-mono-rendered",
+    "source_id": "16",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 76,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K16-mono-rendered.gyo",
+    "sha256": "44faf04b72efd2479cd49dd19f2b09cab600376a41f4ebf8d12f5ef42289c1f7"
+  },
+  {
+    "id": "716",
+    "name": "K17-color-rendered · 바이올린",
+    "code": "K17-color-rendered",
+    "source_id": "17",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 36,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K17-color-rendered.gyo",
+    "sha256": "46162542fcb1ffddba5859cbbcd423482645ac325e231d8afaf45503f8e09a6a"
+  },
+  {
+    "id": "718",
+    "name": "K17-mono-rendered · 바이올린",
+    "code": "K17-mono-rendered",
+    "source_id": "17",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 36,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K17-mono-rendered.gyo",
+    "sha256": "9a63de17d594e37dd2be4a51d9dfdf488bc2b79e1425953a0b798adc32bc0f86"
+  },
+  {
+    "id": "720",
+    "name": "K18-color-rendered · 리지라인",
+    "code": "K18-color-rendered",
+    "source_id": "18",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 38,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K18-color-rendered.gyo",
+    "sha256": "03df1d58ad060252c3ab2d9c5f700ff4f6a0c67e8e0a103aa5649045edc63479"
+  },
+  {
+    "id": "722",
+    "name": "K18-mono-rendered · 리지라인",
+    "code": "K18-mono-rendered",
+    "source_id": "18",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 38,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K18-mono-rendered.gyo",
+    "sha256": "40657ea40691836f8bbb96a9eca74f446bcb6417b18df6297511b18267472152"
+  },
+  {
+    "id": "724",
+    "name": "K19-color-rendered · 로렌츠",
+    "code": "K19-color-rendered",
+    "source_id": "19",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 38,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K19-color-rendered.gyo",
+    "sha256": "ea51c56f0397cbe9041057ef3dbd814c8931228e9a1d7b22021c76e5b97f5e89"
+  },
+  {
+    "id": "726",
+    "name": "K19-mono-rendered · 로렌츠",
+    "code": "K19-mono-rendered",
+    "source_id": "19",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 38,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K19-mono-rendered.gyo",
+    "sha256": "eadac1fa92ee6b719139fcfdfe8b5cc28cf8b2b2d7a0a4e9e3a406bb0ecea703"
+  },
+  {
+    "id": "728",
+    "name": "K20-color-rendered · 산점도",
+    "code": "K20-color-rendered",
+    "source_id": "20",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 48,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K20-color-rendered.gyo",
+    "sha256": "8a5ad8b3ce5335967dd4a36c8e6dde91bafc42ffe76274cd74c8b7e45640ea81"
+  },
+  {
+    "id": "730",
+    "name": "K20-mono-rendered · 산점도",
+    "code": "K20-mono-rendered",
+    "source_id": "20",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 48,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K20-mono-rendered.gyo",
+    "sha256": "8b7740d4b66cf2c86fee39b5a56727e292059b13333b5e8835825d59495772da"
+  },
+  {
+    "id": "732",
+    "name": "K21-color-rendered · 버블",
+    "code": "K21-color-rendered",
+    "source_id": "21",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 72,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K21-color-rendered.gyo",
+    "sha256": "2c162ccba68b5837cd43edc18b7070433384a871e59d02240d12e3eaa471b4bb"
+  },
+  {
+    "id": "734",
+    "name": "K21-mono-rendered · 버블",
+    "code": "K21-mono-rendered",
+    "source_id": "21",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 72,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K21-mono-rendered.gyo",
+    "sha256": "c870efdd0a07a6e20c0f460a8f10c24693d7b6976119b4076e4f2ebee099cfd0"
+  },
+  {
+    "id": "736",
+    "name": "K22-color-rendered · 히트맵",
+    "code": "K22-color-rendered",
+    "source_id": "22",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 60,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K22-color-rendered.gyo",
+    "sha256": "50c039aa62764c36198ccca238dce5e753a21ebff140896fb60640effc9ceca3"
+  },
+  {
+    "id": "738",
+    "name": "K22-mono-rendered · 히트맵",
+    "code": "K22-mono-rendered",
+    "source_id": "22",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 80,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K22-mono-rendered.gyo",
+    "sha256": "c1f01321963a4ea2c82d5910ddf30271607d33c32a7eec5a17317c8c4abd7488"
+  },
+  {
+    "id": "740",
+    "name": "K23-color-rendered · 페어 플롯",
+    "code": "K23-color-rendered",
+    "source_id": "23",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 80,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K23-color-rendered.gyo",
+    "sha256": "7ea32b681f6e31bfbcefab38f8f8d46b183bd598c8bd224699b21c4ae8f59340"
+  },
+  {
+    "id": "742",
+    "name": "K23-mono-rendered · 페어 플롯",
+    "code": "K23-mono-rendered",
+    "source_id": "23",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 80,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K23-mono-rendered.gyo",
+    "sha256": "b57d88cba370f6de28d349fa0c67882e14b8d43231cc167cc4c2ede47532b89a"
+  },
+  {
+    "id": "744",
+    "name": "K24-color-rendered · 파이",
+    "code": "K24-color-rendered",
+    "source_id": "24",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 32,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K24-color-rendered.gyo",
+    "sha256": "17078896b70a7a0e01c03564d45710bb33dfd44230595d8d5717370fdacc42d6"
+  },
+  {
+    "id": "746",
+    "name": "K24-mono-rendered · 파이",
+    "code": "K24-mono-rendered",
+    "source_id": "24",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 38,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K24-mono-rendered.gyo",
+    "sha256": "4bfcad01918a8fd8ea3fece7c349c715c13edc10da15d9ffc41d317ad7dedf67"
+  },
+  {
+    "id": "748",
+    "name": "K25-color-rendered · 도넛",
+    "code": "K25-color-rendered",
+    "source_id": "25",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 34,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K25-color-rendered.gyo",
+    "sha256": "cd0c2edf571c7d67bf52f39e9fa4527f0a09cc95ab6176437ef34fd63b0a6377"
+  },
+  {
+    "id": "750",
+    "name": "K25-mono-rendered · 도넛",
+    "code": "K25-mono-rendered",
+    "source_id": "25",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 40,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K25-mono-rendered.gyo",
+    "sha256": "3e6cc82360a25f241be1714f4dfd2c1630ed50e92af1eca4cb7d1c876d91035f"
+  },
+  {
+    "id": "752",
+    "name": "K26-color-rendered · 트리맵",
+    "code": "K26-color-rendered",
+    "source_id": "26",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 24,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K26-color-rendered.gyo",
+    "sha256": "3c73981889f6733aa1180c49577ee124d341eaa2ba4983cf02b599221f317ab8"
+  },
+  {
+    "id": "754",
+    "name": "K26-mono-rendered · 트리맵",
+    "code": "K26-mono-rendered",
+    "source_id": "26",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 83,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K26-mono-rendered.gyo",
+    "sha256": "a4be308ac6e3c19cef3ee661154018b9e2c34fc15ee1d77dac48606a2d9a233c"
+  },
+  {
+    "id": "756",
+    "name": "K27-color-rendered · 와플",
+    "code": "K27-color-rendered",
+    "source_id": "27",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 124,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K27-color-rendered.gyo",
+    "sha256": "f9b1601e198f3a93e3289f09ec72bf699cab002065820b7f2d21135fc88aacb9"
+  },
+  {
+    "id": "758",
+    "name": "K27-mono-rendered · 와플",
+    "code": "K27-mono-rendered",
+    "source_id": "27",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 214,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K27-mono-rendered.gyo",
+    "sha256": "d48aaf4169e99bc7549e0ac500c0fcfc55e63e1598ab5e8de946da95e93a2e44"
+  },
+  {
+    "id": "760",
+    "name": "K28-color-rendered · 발산형 리커트",
+    "code": "K28-color-rendered",
+    "source_id": "28",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 69,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K28-color-rendered.gyo",
+    "sha256": "8117e5525350241a37a2b5f733e3a949222d3ec668e30e4b49faf558ee30d058"
+  },
+  {
+    "id": "762",
+    "name": "K28-mono-rendered · 발산형 리커트",
+    "code": "K28-mono-rendered",
+    "source_id": "28",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 238,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K28-mono-rendered.gyo",
+    "sha256": "bd6cc4c022cc673f5c410b6d4c83518e08121559db3a63b23b70962582645100"
+  },
+  {
+    "id": "764",
+    "name": "K29-color-rendered · 생키",
+    "code": "K29-color-rendered",
+    "source_id": "29",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 20,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K29-color-rendered.gyo",
+    "sha256": "8b0de9876dd1babd9203ccc97411faef458e3fedd354e81c5fbe2fc7523cdbe1"
+  },
+  {
+    "id": "766",
+    "name": "K29-mono-rendered · 생키",
+    "code": "K29-mono-rendered",
+    "source_id": "29",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 20,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K29-mono-rendered.gyo",
+    "sha256": "fb244c158437339707f581c5a5e03a20e23cedddea89d7014481a02c06ba51e7"
+  },
+  {
+    "id": "768",
+    "name": "K30-color-rendered · 네트워크",
+    "code": "K30-color-rendered",
+    "source_id": "30",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 38,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K30-color-rendered.gyo",
+    "sha256": "9c920a0257a87d181ca603b6a882fffa071d32c25aba2e36ce061daa46c3e6e9"
+  },
+  {
+    "id": "770",
+    "name": "K30-mono-rendered · 네트워크",
+    "code": "K30-mono-rendered",
+    "source_id": "30",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 38,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K30-mono-rendered.gyo",
+    "sha256": "a28f4ad9a3d45078b873f15d9ed5099f8697fba6f9d5032aa06a11a3604bdeee"
+  },
+  {
+    "id": "772",
+    "name": "K31-color-rendered · 코드 (Chord)",
+    "code": "K31-color-rendered",
+    "source_id": "31",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 59,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K31-color-rendered.gyo",
+    "sha256": "d51252aaaca66c55fdf3e5502ef4f0e2d098e782d985c6c9e5b6a1ab3ef2f1dd"
+  },
+  {
+    "id": "774",
+    "name": "K31-mono-rendered · 코드 (Chord)",
+    "code": "K31-mono-rendered",
+    "source_id": "31",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 59,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K31-mono-rendered.gyo",
+    "sha256": "a282a0359054360a99e1958b709e823adb7b3cbd008c110046755f8e52093c3a"
+  },
+  {
+    "id": "776",
+    "name": "K32-color-rendered · 워드 클라우드",
+    "code": "K32-color-rendered",
+    "source_id": "32",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 8,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K32-color-rendered.gyo",
+    "sha256": "ff61f72218ddc5977d3f776c29f777f4550755aac62fd981d6ab734ca80cf738"
+  },
+  {
+    "id": "778",
+    "name": "K32-mono-rendered · 워드 클라우드",
+    "code": "K32-mono-rendered",
+    "source_id": "32",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 8,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K32-mono-rendered.gyo",
+    "sha256": "5685befb8ce494461c9322b241b3f2d582e5024f8bc087dacd74076d5a99e1fc"
+  },
+  {
+    "id": "780",
+    "name": "K33-color-rendered · 의사결정 나무",
+    "code": "K33-color-rendered",
+    "source_id": "33",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 27,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K33-color-rendered.gyo",
+    "sha256": "c3c04e52e9446e2534d4eb400c9cd9e689ed7f30dcbdfff3837391c6c7461cc9"
+  },
+  {
+    "id": "782",
+    "name": "K33-mono-rendered · 의사결정 나무",
+    "code": "K33-mono-rendered",
+    "source_id": "33",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 27,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K33-mono-rendered.gyo",
+    "sha256": "0cbdf23f734a4067162da6b2be92cf5e68595a04f0efe588b162385bd358b5e6"
+  },
+  {
+    "id": "784",
+    "name": "K34-color-rendered · 경로",
+    "code": "K34-color-rendered",
+    "source_id": "34",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 20,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K34-color-rendered.gyo",
+    "sha256": "8f76d251cdcb7a359716be9906c94f11525750af7905795c8e48223dd0702511"
+  },
+  {
+    "id": "786",
+    "name": "K34-mono-rendered · 경로",
+    "code": "K34-mono-rendered",
+    "source_id": "34",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 20,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K34-mono-rendered.gyo",
+    "sha256": "51175618b8e27f068a76d9b81ef9291bdae7925d3c5ac689bd02751afd45bed6"
+  },
+  {
+    "id": "788",
+    "name": "K35-color-rendered · 단계구분도",
+    "code": "K35-color-rendered",
+    "source_id": "35",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 74,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K35-color-rendered.gyo",
+    "sha256": "305ca298614776408ea213846cc23db89bf20e0afec0a8c9607f39811d496f68"
+  },
+  {
+    "id": "790",
+    "name": "K35-mono-rendered · 단계구분도",
+    "code": "K35-mono-rendered",
+    "source_id": "35",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 74,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K35-mono-rendered.gyo",
+    "sha256": "e826acddd50536558a95a52024131707117842d6834620f132322ae62d27286e"
+  },
+  {
+    "id": "792",
+    "name": "K36-color-rendered · 카토그램",
+    "code": "K36-color-rendered",
+    "source_id": "36",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 48,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K36-color-rendered.gyo",
+    "sha256": "618fdd8624320517ba4293d69e6e5e3d476c0066ea63215f9b841b0b6c8bdd26"
+  },
+  {
+    "id": "794",
+    "name": "K36-mono-rendered · 카토그램",
+    "code": "K36-mono-rendered",
+    "source_id": "36",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 48,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K36-mono-rendered.gyo",
+    "sha256": "7722ffe3eba0cd3e97fddacf69c72a73a306014820e74f766feb4f4cad9422b3"
+  },
+  {
+    "id": "796",
+    "name": "K37-color-rendered · 점 밀도 지도",
+    "code": "K37-color-rendered",
+    "source_id": "37",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 125,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K37-color-rendered.gyo",
+    "sha256": "ad3adf7b4945a9f389962a7fcc71b4d8c14ccd7f35f3cf0ec97cd4717f05ffcf"
+  },
+  {
+    "id": "798",
+    "name": "K37-mono-rendered · 점 밀도 지도",
+    "code": "K37-mono-rendered",
+    "source_id": "37",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 125,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K37-mono-rendered.gyo",
+    "sha256": "bdb80520cb9e7cea45d79ed6759979ef539849c93e61682b6926856a9de9290c"
+  },
+  {
+    "id": "800",
+    "name": "K38-color-rendered · NPS 미터",
+    "code": "K38-color-rendered",
+    "source_id": "38",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 33,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K38-color-rendered.gyo",
+    "sha256": "04c09418daccaf5c84188af868f15211436a923141c6ded392be84a7648a6c2f"
+  },
+  {
+    "id": "802",
+    "name": "K38-mono-rendered · NPS 미터",
+    "code": "K38-mono-rendered",
+    "source_id": "38",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 69,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K38-mono-rendered.gyo",
+    "sha256": "ebc15bfbaf9b516009771d8e368a823bd0ce71f6d841174f28cc949d4970d1e0"
+  },
+  {
+    "id": "804",
+    "name": "K39-color-rendered · 통증 시각상사척도 (VAS)",
+    "code": "K39-color-rendered",
+    "source_id": "39",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 8,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K39-color-rendered.gyo",
+    "sha256": "0daf553ed46f9711a5cfa88cf3ca2cb6de694f987d41ade7a5f295a9b2c913bb"
+  },
+  {
+    "id": "806",
+    "name": "K39-mono-rendered · 통증 시각상사척도 (VAS)",
+    "code": "K39-mono-rendered",
+    "source_id": "39",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 8,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K39-mono-rendered.gyo",
+    "sha256": "1198c153442866bef39d14e30d36d9a22daabe818dd2c75959dc388850b7a072"
+  },
+  {
+    "id": "808",
+    "name": "K40-color-rendered · 얼굴 통증 척도",
+    "code": "K40-color-rendered",
+    "source_id": "40",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 97,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K40-color-rendered.gyo",
+    "sha256": "f55262ac8e31beac8fb3f9f51cc5f321871021a57cfeb8dab6ba32d641c80b92"
+  },
+  {
+    "id": "810",
+    "name": "K40-mono-rendered · 얼굴 통증 척도",
+    "code": "K40-mono-rendered",
+    "source_id": "40",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 97,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K40-mono-rendered.gyo",
+    "sha256": "d7dd365c19f7e1ea55ac0de725ce910dca0f15282f4e500d9878cb29b0f0632e"
+  },
+  {
+    "id": "812",
+    "name": "K41-color-rendered · 리커트 설문 문항",
+    "code": "K41-color-rendered",
+    "source_id": "41",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 47,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K41-color-rendered.gyo",
+    "sha256": "435dd4d5b3eda70ea62b4b210c3aed774e497e1470952d005994cedba3bde676"
+  },
+  {
+    "id": "814",
+    "name": "K41-mono-rendered · 리커트 설문 문항",
+    "code": "K41-mono-rendered",
+    "source_id": "41",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 47,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K41-mono-rendered.gyo",
+    "sha256": "d572467f1d97ad7700967441e8ef4c0f32de2e7f529500595e16648784633e6b"
+  },
+  {
+    "id": "816",
+    "name": "K42-color-rendered · PHQ-9 · GAD-7 치료 경과",
+    "code": "K42-color-rendered",
+    "source_id": "42",
+    "variant": "color",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 113,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K42-color-rendered.gyo",
+    "sha256": "a7c5e335bf3b2f5ac3a3440dabd2de611d1e3d295a8142da0d6dfa11ba2d2e50"
+  },
+  {
+    "id": "818",
+    "name": "K42-mono-rendered · PHQ-9 · GAD-7 치료 경과",
+    "code": "K42-mono-rendered",
+    "source_id": "42",
+    "variant": "mono",
+    "category": "차트 (원본 렌더링 요소)",
+    "pages": 1,
+    "objects": 113,
+    "images": 0,
+    "metadata": [
+      "GYO_FOLIO"
+    ],
+    "insert": false,
+    "source": "R54.5 native builder gyo-extra/K42-mono-rendered.gyo",
+    "sha256": "fb5563a8597d205092e8f9782ccad03c0c8dc7b744758bc79d9ba628f96c5c29"
+  }
+]

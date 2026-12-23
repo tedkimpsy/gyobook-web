@@ -1,0 +1,47 @@
+import {applyAdaptive} from './korean-wrap.mjs';
+import {layout,dimensions,makeItem,itemFont} from './gyo.mjs';
+import {readDocumentMeta} from './document-meta.mjs';
+import {pageFrames,pageSlots,canMixedFlow,replaceStory} from './mixed-flow.mjs';
+const seg=new Intl.Segmenter('ko',{granularity:'grapheme'}), tag=/^webflow:v1:[0-9a-f-]{36}$/;
+export function storyId(e){return e?.kind===0&&tag.test(e.data)?e.data:null}
+export function newStory(){return 'webflow:v1:'+crypto.randomUUID()}
+export function storyItems(doc,id){return doc.items.map((e,i)=>({e,i})).filter(x=>storyId(x.e)===id)}
+export function canFlow(doc,id){return canMixedFlow(doc,id,storyId)}
+function metrics(doc,e,index,mode='auto'){let p=document.createElement('div');let family=itemFont(doc,index);Object.assign(p.style,{position:'fixed',left:'-10000px',top:0,visibility:'hidden',width:e.w*96/25.4+'px',fontFamily:'"'+family+'",Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:e.bold?'600':'400',lineHeight:String(e.step),whiteSpace:'pre-wrap',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});document.body.append(p);return {height:(t,adapt=false)=>{p.style.wordBreak='keep-all';p.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';if(adapt)applyAdaptive(p,p.textContent,e.w,mode);return p.scrollHeight},close:()=>p.remove()}}
+function split(text,maxHeight,measure){
+ if(measure(text)<=maxHeight)return text.length;
+ const boundaries=[0,...Array.from(seg.segment(text),x=>x.index+x.segment.length)];let lo=0,hi=boundaries.length-1;while(lo<hi){let m=Math.ceil((lo+hi)/2);if(measure(text.slice(0,boundaries[m]))<=maxHeight)lo=m;else hi=m-1}
+ let end=boundaries[lo];if(!end)throw Error('본문 영역에 한 줄을 배치할 수 없습니다.');
+ // When the next grapheme is within the same word, use last real separator on that line if possible.
+ if(end<text.length&&!/\s/u.test(text[end])&&!/\s/u.test(text[end-1])){let prefix=text.slice(0,end),last=Math.max(prefix.lastIndexOf(' '),prefix.lastIndexOf('\n'),prefix.lastIndexOf('\t'));if(last>=0&&end-last<40&&last+1>0&&measure(prefix.slice(0,last+1))>=measure(prefix)-1)end=last+1}
+ return end
+}
+export function reflowStory(doc,id,text,caret,affinity="forward",mode='auto'){
+ if(!canFlow(doc,id))throw Error('현재 문서의 본문을 안전하게 자동 배치할 수 없습니다.');
+ let old=storyItems(doc,id),base=old[0].e,first=old[0].i,newItems=[],left=text,offset=0,target=null,meta=readDocumentMeta(doc),ex=e=>storyId(e)===id;
+ // Determine the original starting frame; preserve explicit start y, but move down past any fixed obstacle.
+ let f=pageFrames(meta,base.page),dist=q=>Math.hypot(Math.max(q.x-base.x,0,base.x-q.x-q.w),Math.max(q.y-base.y,0,base.y-q.b));let startFrame=f.reduce((j,q,i)=>dist(q)<dist(f[j])?i:j,0);
+ let stop=false;
+ for(let pg=base.page;pg<2000&&!stop;pg++){
+  if(pg>=doc.pages&&!meta.sheets[pg]&&meta.sheets[pg-1])meta.sheets[pg]=structuredClone(meta.sheets[pg-1]);
+  let slots=pageSlots(doc,meta,pg,ex);for(let slot of slots){
+   if(pg===base.page&&slot.frame<startFrame)continue;
+   let y=pg===base.page&&slot.frame===startFrame?Math.max(base.y,slot.y):slot.y;
+   if(slot.b-y<base.pt*25.4/72*base.step+1)continue;
+   let e=makeItem({...base,page:pg,x:slot.x,y,w:slot.w,raw:undefined,original:undefined});let m=metrics(doc,e,first,mode),remaining=slot.b-y,cut,part,h;
+   try{cut=split(left,Math.floor(remaining*96/25.4)-2,m.height);if(cut<left.length&&left[cut]==='\n')cut++;part=left.slice(0,cut);h=Math.min(remaining,Math.max(base.pt*25.4/72*base.step+1,m.height(part,true)*25.4/96+.5))}catch(err){if(left.length&&err.message.includes('폭'))continue;throw err}finally{m.close()}
+   e.text=part;e.h=h;newItems.push(e);
+   if(target===null&&(caret<offset+cut||caret===offset+cut&&(cut===left.length||affinity==="backward")))target={slot:newItems.length-1,position:Math.max(0,caret-offset),page:pg};
+   offset+=cut;left=left.slice(cut);if(!left){stop=true;break}
+  }
+ }
+ if(!stop||!newItems.length)throw Error('안전한 본문 배치 공간이 없습니다.');
+ let indexes=replaceStory(doc,old,newItems,meta);target??={slot:newItems.length-1,page:newItems.at(-1).page,position:newItems.at(-1).text.length};return{index:indexes[target.slot],page:target.page,position:target.position}
+}
+export function logicalEdit(doc,i,value,caret,deletePrevious=false,mode='auto'){
+ let id=storyId(doc.items[i]),a=storyItems(doc,id),full='',before=0;
+ for(let {e,i:j} of a){if(j===i){before=full.length;full+=value}else full+=e.text}
+ let pos=before+caret;
+ if(deletePrevious&&pos>0){let previous=Array.from(seg.segment(full.slice(0,pos))).at(-1);full=full.slice(0,previous.index)+full.slice(pos);pos=previous.index}
+ return reflowStory(doc,id,full,pos,deletePrevious?"backward":"forward",mode)
+}

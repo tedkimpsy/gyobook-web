@@ -1,0 +1,20 @@
+# Gyobook Web / 교재공방 Web R0.4.22
+
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.22 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+
+## Start locally
+- Prerequisites: Node.js 24.x, Python 3.12, Typst 0.15.1 for formula/annotation preview and optional features, and Chrome/Chromium. Python packages are pinned in requirements-portable.txt. Install with python -m pip install -r requirements-portable.txt, then python -m playwright install chromium. For non-default executables set GYO_NODE, GYO_PYTHON, GYO_TYPST and GYO_CHROME. No third-party browser/Python/Electron runtime bundles are redistributed here.
+- Windows: double-click Start-Web-Portable.cmd. Common chart/genogram Windows binaries are included with their project source (engine/); if rebuilding, build_engine.cmd uses Visual Studio Build Tools 2022. Local Windows system fonts are detected when available, not distributed.
+- Linux/macOS: install a C++17 compiler, run sh build_engine.sh then sh start-web-portable.sh. Bundled open licensed dictionaries are included; Hunspell shared library for Linux/macOS is installed/built separately. Optional Kiwi model not required.
+- Browse the localhost URL printed by the server; never expose its local-only interface to an untrusted network.
+- Run python qa/smoke-review.py to verify local PDF generation: 2-page mixed orientation, student-only exam, signed NPS chart and 22 formulas (6 pages). Uses synthetic GYO fixtures only, temporary output and 300 DPI page renders. No upload.
+
+## Materials and independent QA
+950 original GYO templates and 72 assets are included with the project owner's public redistribution confirmation. review-bank-integrity.json records their exact SHA256 hashes; project native cover data and separate public assets are also included. Original source attribution for maps, open fonts and dictionaries is retained. 115-function assessment matrix is functional-spec-web-115.csv; it is not a claim all functions are complete. All QA documents under qa/ are synthetic, not personal clinical records.
+
+Recommended testing: Korean paragraph wrapping and caret; chart and diagram editing; table merge/split; grouping and per-object editing; page flow and exam role separation; save/reopen GYO; 300 DPI PDF physical layout; cancellation/overwrite; visual quality and usability. Explicitly distinguish observed pass, failure and untested.
+
+Independent reproducibility: fresh Linux R0.4.22 source+bank checkout verified 1,024 hashes, rebuilt common engines, actual H2/DVPRS empty1p and populated2p save/reopen byte-identical and physical A4 PDF; archive API336 + UI modal, no JS errors in that scoped run. Independent Windows review checkout smoke 4 cases/10 pages, student answer/explanation secrets absent, signed NPS minus/plus labels preserved. Full Windows/Mac/Linux/115 feature parity is not asserted.
+
+## Rights and scope
+The project owner makes this source available for public review/testing. No general open-source license is assigned to the project's own application source by this repository. Third-party components retain their existing licenses and attribution; see THIRD-PARTY-NOTICES.md and included license documents. No personal records, credentials, access logs, proprietary system fonts, or large third-party runtime bundles are included. This is a review source, not a signed installer or commercial product distribution.

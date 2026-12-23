@@ -1,0 +1,19 @@
+"""Local Chromium print fallback for process launch failures. Same generated HTML."""
+import sys,pathlib,re
+from playwright.sync_api import sync_playwright
+src=pathlib.Path(sys.argv[1]).resolve();out=pathlib.Path(sys.argv[2]).resolve();chrome=sys.argv[3]
+assert src.is_file() and src.suffix==".html" and out.suffix==".pdf" and src.parent==out.parent
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=chrome,headless=True,args=["--disable-gpu","--disable-background-networking","--no-proxy-server","--disable-extensions"])
+ page=b.new_page();page.route("http://**/*",lambda route:route.abort());page.route("https://**/*",lambda route:route.abort());page.goto(src.as_uri(),wait_until="load");page.evaluate("document.fonts.ready");page.wait_for_timeout(200);
+ session=page.context.new_cdp_session(page);session.send("DOM.enable");session.send("CSS.enable");root=session.send("DOM.getDocument")["root"]["nodeId"];norm=lambda s:re.sub(r"[\W_]+","",s.casefold());seen=set()
+ for node in session.send("DOM.querySelectorAll",{"nodeId":root,"selector":"[data-required-font]"})["nodeIds"]:
+  attrs=session.send("DOM.getAttributes",{"nodeId":node})["attributes"];name=dict(zip(attrs[::2],attrs[1::2])).get("data-required-font","");key=norm(name)
+  if not key or key in seen:continue
+  ink=session.send("DOM.querySelector",{"nodeId":node,"selector":".baseline-ink"})["nodeId"]
+  fonts=session.send("CSS.getPlatformFontsForNode",{"nodeId":ink or node})["fonts"]
+  if not fonts:continue
+  seen.add(key)
+  if not any(key in (norm(f.get("familyName","")),norm(f.get("postScriptName",""))) or (key=="pretendard" and f.get("isCustomFont") and norm(f.get("postScriptName","")) in {"pretendardregular","pretendardmedium","pretendardsemibold","pretendardbold"}) for f in fonts):
+   print("Explicit font unavailable: "+name,file=sys.stderr);b.close();sys.exit(2)
+ page.pdf(path=str(out),print_background=True,prefer_css_page_size=True,display_header_footer=False);b.close()

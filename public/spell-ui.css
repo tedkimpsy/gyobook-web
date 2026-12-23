@@ -1,0 +1,27 @@
+.gy-spell-dialog{width:min(1000px,90vw);height:min(670px,88vh);border:1px solid #deddd9;border-radius:17px;color:#272723;background:#fff;padding:0;box-shadow:0 18px 70px #27272338;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;font-size:14px;overflow:hidden;box-sizing:border-box}
+.gy-spell-dialog::backdrop{background:#25272350}
+.gy-spell-head{display:flex;align-items:start;justify-content:space-between;padding:24px 28px 18px;border-bottom:1px solid #efeeeb}
+.gy-spell-head h2{font-size:22px;margin:0 0 8px;font-weight:650}.gy-spell-head p{font-size:13px;color:#686961;margin:0}
+.gy-spell-btn,.gy-spell-close,.gy-spell-candidate{font:inherit;border:1px solid #deddd9;border-radius:7px;background:white;color:#3a3b35;padding:8px 13px;cursor:pointer;white-space:nowrap;transition:background .12s}
+.gy-spell-btn:hover,.gy-spell-close:hover,.gy-spell-candidate:hover{background:#f2f4ef}.gy-spell-close{border:0;background:#f6f6f3}
+.gy-spell-tabs{padding:13px 28px;display:flex;gap:8px}.gy-spell-tabs .active{background:#e7f0e8;border-color:#b9cbbb;color:#315d3a;font-weight:600}
+.gy-spell-status{font-size:12px;color:#64675e;padding:2px 28px 13px}
+.gy-spell-grid{display:grid;grid-template-columns:minmax(260px,34%) 1fr;height:calc(100% - 226px);border-block:1px solid #efeeeb;overflow:hidden}
+.gy-spell-list{overflow:auto;border-right:1px solid #efeeeb;padding:13px 10px;background:#faf9f6}.gy-spell-row{display:flex;gap:6px;flex-direction:column;text-align:left;width:100%;font:inherit;background:transparent;border:1px solid transparent;border-radius:8px;padding:12px 14px;cursor:pointer;color:#282a24}.gy-spell-row:hover{background:#f0f0eb}.gy-spell-row.selected{background:white;border-color:#bacbbb;box-shadow:0 1px 3px #1b20180a}.gy-row-label,.gy-field-label{color:#74766d;font-size:12px}.gy-row-token{font-size:14px;font-weight:600}
+.gy-spell-detail{padding:22px 25px;overflow:auto}.gy-spell-detail h3{font-size:19px;margin:6px 0 14px}.gy-spell-preview{font-size:15px;line-height:1.8;border:1px solid #e3e4db;background:#f9faf7;padding:15px 17px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;color:#373932}
+.gy-spell-mark{color:inherit;background:#fff1ef;text-decoration:underline wavy #d45c4e;text-underline-offset:4px;cursor:pointer}.gy-candidate-list{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}.gy-spell-candidate{font-weight:550;color:#315d3a;background:#f6f9f4}
+.gy-manual{font:inherit;border:1px solid #c9ccc0;padding:9px 10px;border-radius:7px;width:55%;margin-right:7px;box-sizing:border-box}.gy-spell-primary{background:#43674d!important;color:white!important;border-color:#43674d!important}.gy-spell-actions{display:flex;gap:8px;margin-top:18px}
+.gy-spell-foot{position:absolute;bottom:0;background:white;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 28px;color:#73776b;border-top:1px solid #efeeeb}.gy-empty{font-size:13px;color:#777;padding:15px}
+.gy-spell-dialog :focus-visible{outline:2px solid #61876b;outline-offset:3px}
+::highlight(gyo-spell){text-decoration:underline wavy #bd564b;text-underline-offset:3px}
+.gy-edit-proof{position:absolute;right:3px;bottom:2px;font-size:10px;line-height:1;background:#fff7ee;color:#8d4c39;padding:2px 4px;border-radius:3px;pointer-events:none}
+.gy-edit-proof:empty{display:none}
+#spell-wizard{margin-left:auto;background:#e9f2eb;color:#315d3a;border:1px solid #c6d3c5;border-radius:6px;padding:6px 9px;font-size:12px}
+/* Isolate spell dialog header/footer from the editor's global chrome rules. */
+.gy-spell-dialog[open]{display:flex;flex-direction:column}
+.gy-spell-head{height:auto;min-height:80px;box-sizing:border-box;flex-shrink:0;gap:12px}
+.gy-spell-tabs,.gy-spell-status{flex-shrink:0}
+.gy-spell-grid{height:auto;flex:1;min-height:0}
+.gy-spell-foot{position:static;height:auto;min-height:51px;flex-shrink:0;font-size:13px;box-sizing:border-box}
+.gy-spell-foot small{font-size:12px}
+.gy-spell-dialog .gy-spell-row{flex-shrink:0}

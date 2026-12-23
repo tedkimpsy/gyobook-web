@@ -1,0 +1,13 @@
+{
+  "version": "1.7.6",
+  "ko": "0.7.94",
+  "en": "LibreOffice dictionaries 79195b017e6d70151337856c59e7d13d311d6630",
+  "sha256": {
+    "source/hunspell-1.7.6.tar.gz": "9c650ace31d4d8cc1da925a9507c3de1d50f1a54857af2f72429f517d5d53467",
+    "dictionaries/ko/ko.aff": "7b8930ce1357691591a3c38afc9cba787ec6dce0e30d0438bd156c4b4c94dbdf",
+    "dictionaries/ko/ko.dic": "14117a72811ed6a083ed374ceb728b0846a689da6f4dbfe0a84d3b3bce124e80",
+    "dictionaries/en_US/en_US.aff": "e746c882dd6f303c2c46e7452804b9201115a6942cfeb15f18f8edf774d2e24e",
+    "dictionaries/en_US/en_US.dic": "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647",
+    "bin/hunspell.dll": "e51a07f1a253926f45cf45d19a27642ceee7865b25b8b9702093fa68e0485267"
+  }
+}

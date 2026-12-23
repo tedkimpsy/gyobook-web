@@ -1,0 +1,24 @@
+import {openGyo,serializeGyo,nativeTypo} from './gyo.mjs';
+export const COVER_FIELDS=['series','title','subtitle','lead','author','institution','date'];
+const labels=['분류','제목','부제','도입문','글쓴이','발행 기관','날짜'];const mm=25.4/72,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function sizes(base,floor,step){let s=[base];while(base>floor){base=Math.max(floor,base-step);s.push(base)}return s}
+export async function portableCover(raw,nominal,fields,measure,{design,wide=false}={}){
+ if(fields==null)return raw;if(!Array.isArray(fields)||fields.length!==7||fields.some(x=>typeof x!=='string'||x.length>500||x.includes('\0'))||!fields[1].trim())throw Error('제목과 표지 입력 형식을 확인하세요.');
+ const d=openGyo(raw),n=openGyo(nominal),work=[],queries=[],makeQ=(id,e,text,pt,w=e.w)=>{let i=d.items.indexOf(e),t=nativeTypo(d,i,e);return{id,text,widthMM:w,pt,step:e.step,font:'Pretendard',weight:Number(t.weight),tracking:parseFloat(t.tracking)||0,align:['left','center','right'][e.align]||'left',wrapMode:'legacy'}};
+ for(let [i,k] of COVER_FIELDS.entries()){let e=d.items.find(e=>e.data==='cover:'+k&&e.kind===0),base=n.items.find(e=>e.data==='cover:'+k&&e.kind===0);if(!e||!base)throw Error('표지 텍스트 필드 누락');let text=fields[i];if(design===91&&i===1){work.push({e,base,text,i,special:true});continue}
+ let floor=design===91?Math.min(base.pt,i===2?14:i===3?10.75:8.5):Math.min(base.pt,i===1?23:i===3?10.5:i===2?10:8.5),steps=sizes(base.pt,floor,design===91?.25:.5);if(design!==91&&i===1&&steps.at(-1)>18)steps.push(...sizes(steps.at(-1),18,.5).slice(1));let ids=[];for(let j=0;j<steps.length;j++){let id=k+'-'+j;ids.push(id);queries.push(makeQ(id,e,text,steps[j]))}work.push({e,base,text,sizes:steps,ids,i})}
+ if(design===91){let t=work.find(x=>x.special),e=t.e,init=wide?53:55,initialW=wide?227:169,maxW=wide?160:169,steps=sizes(wide?47:49,wide?30:32,.5);queries.push(makeQ('paper-initial',e,t.text,init,initialW));for(let pt of steps){queries.push(makeQ('paper-'+pt+'-'+maxW,e,t.text,pt,maxW));}t.steps=steps;t.maxW=maxW;t.init=init;t.initialW=initialW}
+ const measured=new Map((await measure(queries)).map(x=>[x.id,x]));
+ const get=(id,text)=>{let r=measured.get(id);if(!r||r.text!==text)throw Error('공통 측정 결과가 원문과 다릅니다.');return r};
+ const count=(r,text)=>text.length?r.rows.length:0;
+ for(let w of work.filter(x=>!x.special)){let match=-1;for(let j=0;j<w.ids.length;j++){let r=get(w.ids[j],w.text),h=(1.1+Math.max(0,count(r,w.text)-1)*w.e.step)*w.sizes[j]*mm;if(h<=w.e.h+(design===91?.025:.04)){match=j;w.rows=count(r,w.text);break}}if(match<0)throw Error(labels[w.i]+' 내용을 줄여 주세요.');w.e.text=w.text;w.e.pt=w.sizes[match];}
+ if(design===82&&!wide){let t=work[1],s=work[2];s.e.y=clamp(55+(1.1+Math.max(0,t.rows-1)*t.e.step)*t.e.pt*25.4/72+13,80,98)}
+ if(design===91){let t=work[1],e=t.e,r=get('paper-initial',t.text);e.pt=t.init;e.w=t.initialW;if(count(r,t.text)>1){e.w=t.maxW;let selected=t.steps.find(pt=>count(get('paper-'+pt+'-'+t.maxW,t.text),t.text)<=2);if(selected==null)throw Error('제목 내용을 줄여 주세요.');e.pt=selected;r=get('paper-'+selected+'-'+t.maxW,t.text);
+ if(r.rows.length===2&&!t.text.includes('\n')){let score=x=>x.rows.length===2?Math.min(x.rows[0].widthMM,x.rows[1].widthMM)/Math.max(1,...x.rows.map(z=>z.widthMM)):-1;let good=score(r),bestW=t.maxW,best=r;if(good<.48){let queries=[];for(let w=t.maxW-2;w>=t.maxW*.84;w-=2)queries.push(makeQ('paper-'+selected+'-'+w,e,t.text,selected,w));let extra=new Map((await measure(queries)).map(r=>[r.id,r]));for(let w=t.maxW-2;w>=t.maxW*.84;w-=2){let alt=extra.get('paper-'+selected+'-'+w);if(!alt||alt.text!==t.text)throw Error('공통 측정 결과가 원문과 다릅니다.');let k=score(alt);if(k>good+.035){good=k;bestW=w;best=alt}if(good>=.64)break}}e.w=bestW;r=best}}
+ t.rows=count(r,t.text);e.text=t.text;e.h=Math.max(8,(1.1+Math.max(0,t.rows-1)*e.step)*e.pt*25.4/72+.45);
+ const inkEnd=w=>w.e.y+(w.rows?(1.075+(w.rows-1)*w.e.step)*w.e.pt*mm:0),s=work[2],l=work[3];s.e.y=inkEnd(t)+8.2;l.e.y=inkEnd(s)+6.5;
+ const im=d.items.find(x=>x.kind===5);if(!im)throw Error('표지 배경 자산 없음');const bytes=d.images[Number(im.data)-1]?.bytes;if(!bytes)throw Error('표지 배경 자산 없음');let view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),iw=view.getUint32(16),ih=view.getUint32(20),ratio=iw/ih;if(!(iw>0&&ih>0))throw Error('표지 이미지 형식 오류');let x,y,w,maxH;if(!wide){w=Math.min(174,Math.floor(iw*25.4/300));x=(210-w)*.5;y=Math.max(139.5,Math.max(inkEnd(s),inkEnd(l))+13.5);maxH=Math.max(28,260.5-y)}else{w=131;x=151;y=work[0].e.w>130?Math.max(83,inkEnd(work[0])+7):83;maxH=Math.max(28,174-y)}let tw=Math.min(w,maxH*ratio);Object.assign(im,{x:x+(w-tw)*.5,y,w:tw,h:tw/ratio});
+ if(!fields[4]&&!fields[5]&&!fields[6]){let remove=d.items.findIndex(x=>x.kind===3&&x.y>(wide?180:260));if(remove>=0){d.items.splice(remove,1);d.tail=d.tail.replace(/^(GYO_(?:TYPO|FONT)\s+)(\d+)/gm,(_,a,b)=>a+(Number(b)>remove?Number(b)-1:Number(b)));d.originalCount=-1;d.originalBytes=undefined;d.trailer=new Uint8Array()}}
+ }
+ return serializeGyo(d)
+}
