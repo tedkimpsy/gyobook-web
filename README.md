@@ -1,8 +1,22 @@
-# Gyobook Web / 교재공방 Web R0.4.51
+# Gyobook Web / 교재공방 Web R0.4.52.1
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.52.1** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.52.1). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 유지. 별도 개선본31(이전28+신규3).
+- **선택형 편집 가능한 Typst 원고:** native 차트42×색/흑백84 실제 원고 ZIP 컴파일. 원본 .social 자료 정확 보존, 전체84 텍스트 exact·PDF raster 이미지0, 5,106 editable Typst 벡터/텍스트 primitives, 실제 PDF3,404 vector objects. 휴대용 글꼴 원본 native70/84 300DPI pixel0; K14–19 총12건 이전 의도된 축/외곽선 수정, K36 색/흑백2건은 Windows native Gulim의 ∝ 대비 Typst 기본 대체글꼴 차이. 명시적 시스템 글꼴 선택과 로컬 Gulim 확인 후 actual 두 건 native pixel0; 독점 글꼴 파일 복사 없음, 기본 휴대용 유지. 설치 글꼴 없으면 차단/휴대용 안내. 일반 PDF 경로와 별도.
+- R0.4.52 공개 보류 및 교체: Linux 독립 검수에서 rich6p 중 page2의 70,854px 차이가 발견됨. Canvas 긴 두 run +13씩, 총16962/frame16958, native16936. 기존 번들의 OFL cmap/hmtx 결정적 normal-tracking grouped advance16956로 교정. 새 글꼴/독점 폰트 미포함, 지원하지 않는 복합 문자 shaping은 기존 측정 fallback과 안내 유지. 실제 Windows 원본6p + 별도 33/52/75/98/125/172mm sweep6p 총12/12 native pixel0, 36 상자, 실제 styled edit recompile, OTF mappings57,344 검수(50,364 eligible exact / 6,980 fallback). 일반 화면/PDF와 보호 역할 경로 변경 없음.
+- Rich6p 18개 서식 상자 원본 native pixel0, 실제 서식 텍스트 수정 재컴파일16pt/color exact; native guided26/7p 수식 pixel0, 22식6p 편집 후 재컴파일. 실제 브라우저 ZIP 다운로드, 잘못된 옵션/보호시험지400 유지. 미지원 복합 구조 무리하게 변환하지 않음.
+- 쪽 찾기: 전체 제목 줄바꿈과 키보드 ArrowUp/Down/Home/End/Enter, 1600/1024/390 실제 검색/이동/취소/오류·결과 없음, 불필요한 맞춤법 버튼 제거, overflow0, 원본 bytes exact.
+- 보고서72 preview: GYO_TEXT2 marker 실제 SVG tspan bbox 색/alpha57 exact, PDF3p 26,110,044 pixels0 @300DPI. 1024/1280 footer 겹침 교정, 1600 포함 실제 마지막 field/reset/scroll·preview 안정.
+- 별도 도해 개선본3, 원본 선택/삽입 유지, 실제 UI/reopen/PDF4p씩12p 독립 후보 pixel0, native strict3, 원본 arrow crop 외 차이 없음.
+- 115개 엄격 수용 기준77 verified / 36 verified_limited / 2 partial ([matrix](functional-spec-web-115.csv)). 구현률이 아닙니다. 대형 cooperative reflow 별도 검수 중. 물리 macOS·모니터/IME 후보창/용지 출력과 일반 PDF·선택 원고 경로 구분.
+
+Independent Linux final gate passed on exact 985-member source: rich original6 + additional width sweep6 =12 actual native pages at 300dpi pixel0 and text exact, formatted text edit/recompile; K01 and native formula26/7p pixel0, K36 local font unavailable explicitly denied and default portable actual UI, invalid/protected400 both options. The exact rebuilt Linux chart84 results equal the Windows chart84 results recorded above, all ordinary42 chart render log/status byte identical .51. Baseline10, historic clip400/repaired4,420 chars, workbook60, chart42, preflight and restore, X22 540/540. Windows staged actual baseline10p + repaired3p4,420 + rich12p native pixels0/edited recompile passed.
+- Existing project-owned Windows chart_cli.exe refreshed from exact source; provenance SHA256 engine/chart_cli.cpp 4515ddd1a54ec6155e38175dbc2f73eb3e1f1c05849c6496b2582716efd4b983, engine/chart_lower_portable.hpp ad9a8ca071f59c28609614f744dc927d6d730e61caca9beeeaca42e0fa32855a, bin/chart_cli.exe 670a0778bb42e827cf34379bd65d296d80981f8a9c9440fd0d9d8d7820cc5769. Windows build MSVC /std:c++17 /utf-8 /EHsc /O1 /MT /bigobj; Linux builds from source with normal build_engine.sh. This is the project's own engine binary at its existing path, not a third-party runtime distribution. The .52 candidate was never tagged or published.
+
+## 이전 버전 / Previous stable review (R0.4.51)
 
 **Web R0.4.51** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.51). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 보존. 이전 별도 선택적 개선 서식23에 화살표 개선5를 추가하여28개.
 - 쪽 찾기: 원본 native 제목 발췌(최대 글꼴)+페이지 검색, 실제 선택 페이지 미리보기·이동. 1600/1024/390에서 제목/번호/잘못된 입력, 이동7 및 Escape 취소9→7, 원본 저장 exact. 동일10쪽 반복 PDF30p 300DPI pixel0.

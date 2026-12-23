@@ -1,3 +1,4 @@
+#include "chart_lower_portable.hpp"
 #include <fstream>
 #include <iostream>
 #include <iomanip>
@@ -40,6 +41,12 @@ std::string describe(const Spec& spec){
  for(const auto& a:editableOptions(spec.kind)){if(a.type==OptionType::LocalGeoJson)continue;if(!first)o<<',';first=false;
  o<<"{\"key\":"<<json(utf8(a.key))<<",\"label\":"<<json(utf8(a.label))<<",\"type\":"<<int(a.type)<<",\"choices\":[";bool flag=true;for(auto& c:a.choices){if(!flag)o<<',';flag=false;o<<"["<<json(utf8(c.first))<<","<<json(utf8(c.second))<<"]";}o<<"]}";}
  o<<"]}";return o.str();
+}
+std::string nativePrimitives(const Scene& scene){
+ auto parts=GyobookExactChart::lower(scene); std::ostringstream o;o.imbue(std::locale::classic());o<<std::setprecision(17)<<'[';bool first=true;
+ for(auto& p:parts){if(!first)o<<',';first=false;
+ o<<"{\"kind\":"<<p.kind<<",\"x\":"<<p.x<<",\"y\":"<<p.y<<",\"w\":"<<p.w<<",\"h\":"<<p.h<<",\"pt\":"<<p.pt<<",\"step\":"<<p.step<<",\"stroke\":"<<p.stroke<<",\"bold\":"<<p.bold<<",\"align\":"<<p.align<<",\"fg\":"<<p.fg<<",\"bg\":"<<p.bg<<",\"idx\":"<<p.idx<<",\"text\":"<<json(utf8(p.text))<<'}';}
+ o<<']';return o.str();
 }
 std::string svg(const Scene& s, double w,double h){
  std::ostringstream o;o.imbue(std::locale::classic());o<<std::setprecision(10);
@@ -106,6 +113,9 @@ int main(int argc,char** argv){
    std::wstring encoded;if(!encode(p.proposed,encoded,issue)){std::cerr<<err(issue);return 4;}
    std::cout<<"{\"text\":"<<json(utf8(encoded))<<",\"retained\":"<<p.retainedRows<<",\"empty\":"<<p.emptyRegions<<",\"replacedExample\":"<<(p.replacedBuiltInExample?"true":"false")<<",\"unmatched\":[";bool first=true;for(auto& id:p.unmatchedWithData){if(!first)std::cout<<',';first=false;std::cout<<json(utf8(id));}std::cout<<"]}";return 0;
   }
+ if(argc==4&&std::string(argv[1])=="native-primitives"){
+ Frame f{std::stod(argv[2]),std::stod(argv[3])};Scene s;if(!compile(spec,f,s,issue)){std::cerr<<err(issue);return 4;}std::cout<<nativePrimitives(s);return 0;
+ }
  if(argc==4&&(std::string(argv[1])=="render"||diagnosticMode)){
    Frame f{std::stod(argv[2]),std::stod(argv[3])};Scene s;
    if(!compile(spec,f,s,issue)){std::cerr<<(diagnosticMode?diagnostic(issue):err(issue));return 4;}
