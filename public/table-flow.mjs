@@ -1,3 +1,4 @@
+import {explicitNativeGap,nativeGapValue} from './structured-gap.mjs';
 // R54.5 portable compound/table fit and transactional physical-frame flow.
 // Uses existing verified native GRID680 builder instead of a parallel format.
 import {openGyo,serializeGyo,makeItem,itemBlock,itemMeta,tailInfo,itemFont} from './gyo.mjs';
@@ -68,7 +69,26 @@ function safety(m){assert(!m.exam&&!Object.keys(m.teacher).length&&!Object.keys(
 function readCellMeta(doc,i,e){return {...e,sourceIndex:i,vertical:Number(itemMeta(doc,i,'GYO_CELL')?.trim().split(/\s+/).at(-1)??1),columnEnd:Number(itemMeta(doc,i,'GYO_COLUMN_END')?.trim().split(/\s+/).at(-1)??0)}}
 // Local table/compound growth reflows the following ordinary body and supported
 // compounds in order; page insertion preserves unrelated existing pages.
+// Reopen a native tagged comparison/term table as one logical table before
+// editing. Repeated header cells are verified and collapsed, including their
+// styling. Only continuation-only pages may be removed; no unrelated authored
+// page content is silently relocated or deleted.
+function joinedLegacyEdit(source,index,opts){let target=source.items[index],id=Math.abs(itemBlock(source,index));if(!target||![103,104].includes(id)||target.group<=0)return null;let members=source.items.map((e,i)=>({e,i})).filter(x=>x.e.group===target.group),has=members.some(({e})=>e.idx===-16010||e.idx===-16011);if(!has)return null;assert(members.every(({e,i})=>itemBlock(source,i)===id&&marked(e)),'연결 표의 원본 블록 정보가 일치하지 않습니다.');let fragments=[];
+ for(let {e,i} of members){if(e.idx===-16010||e.idx===-16011)fragments.push([]);assert(fragments.length,'연결 표의 시작 표시가 없습니다.');fragments.at(-1).push(readCellMeta(source,i,e))}
+ assert(fragments.length>=2&&fragments[0][0].idx===-16010&&fragments.slice(1).every(f=>f[0].idx===-16011),'연결 표의 순서를 확인할 수 없습니다.');const first=fragments[0][0],page=first.page,last=Math.max(...members.map(({e})=>e.page));assert(fragments.every((f,j)=>f.every(e=>e.page===f[0].page)&&(!j||f[0].page>=fragments[j-1][0].page)),'연결 표 쪽 순서가 잘못되었습니다.');
+ let m=readDocumentMeta(source);safety(m);const removed=new Set(members.map(x=>x.i)),carry=[];for(let pg=page+1;pg<=last;pg++){let extra=source.items.map((e,i)=>({e,i})).filter(x=>x.e.page===pg&&!removed.has(x.i));if(extra.length){let l=m.sheets[pg]??m.layout,bottom=Math.max(...members.filter(x=>x.e.page===pg).map(x=>x.e.y+x.e.h));assert(pg===last&&l.columns===1&&!l.regions.length&&extra.every(({e,i})=>!e.kind&&!e.type&&e.idx===-3&&['','flow:click'].includes(e.data)&&(!e.group||source.items.filter(x=>x.group===e.group).length===1)&&e.y>=bottom-.01&&[...(source.meta.objectMap.get(i)?.keys()??[])].every(k=>['GYO_FONT','GYO_KWORD','GYO_GAP','GYO_TYPO'].includes(k))),'이어진 표 뒤에 다른 본문이 있어 전체 흐름 편집이 필요합니다.');assert(source.items.every((e,i)=>e.page!==page||removed.has(i)||e.y+e.h<=first.y+.01),'첫 쪽의 표 이후 연결 흐름을 안전하게 보존할 수 없습니다.');carry.push(...extra.sort((a,b)=>a.e.y-b.e.y||a.i-b.i))}assert(!Object.values(m.masters).some(x=>x.local&&x.id===pg)&&!Object.values(m.footers).some(x=>x.local&&x.id===pg),'이어진 표 쪽의 고유 머리말·꼬리말을 보존해야 합니다.');let a=m.sheets[pg]??m.layout,b=m.sheets[page]??m.layout;assert(['landscape','left','right','top','bottom','gap','gutter','columns'].every(k=>a[k]===b[k])&&!a.regions.length,'이어진 표의 쪽 서식이 다릅니다.');}
+ if(id===104)for(let f of fragments.slice(1))for(let i=1;i<=3;i++){let a=f[i],b=fragments[0][i];assert(a&&b&&itemFont(source,a.sourceIndex)===itemFont(source,b.sourceIndex)&&a.columnEnd===b.columnEnd,'이어진 비교표 머리글 속성이 다릅니다.');for(let k of ['GYO_KWORD','GYO_TYPO','GYO_GAP']){let suffix=x=>(itemMeta(source,x.sourceIndex,k)??'').trim().replace(/^\S+\s+\d+\s*/, '');assert(suffix(a)===suffix(b),'이어진 비교표 머리글 서식이 다릅니다.')}}
+ let joined=joinMarkedTable(fragments,id),chosen=index;if(!joined.some(e=>e.sourceIndex===chosen)&&id===104){let f=fragments.find(q=>q.some(e=>e.sourceIndex===index)),j=f?.findIndex(e=>e.sourceIndex===index);assert(j>=1&&j<=3,'이어진 표의 편집 대상 셀을 확인할 수 없습니다.');chosen=fragments[0][j].sourceIndex}assert(joined.some(e=>e.sourceIndex===chosen),'편집 대상 표 셀이 없습니다.');if(opts.validateOnly)return true;
+ const doc=openGyo(serializeGyo(source)),items=[],map=new Map(),n=last-page;let start=Math.min(...removed),newIndex=-1,anchor=first.y,origin=Math.min(...fragments[0].map(e=>e.x)),carried=new Map(carry.map((x,j)=>[x.i,j]));for(let [i,e] of doc.items.entries()){if(i===start){for(let p of joined){let old=p.sourceIndex,k=items.length;map.set(old,k);if(old===chosen)newIndex=k;let q={...p,page,x:origin,y:anchor,raw:undefined,original:undefined};delete q.sourceIndex;delete q.vertical;delete q.columnEnd;items.push(q)}}if(removed.has(i))continue;map.set(i,items.length);items.push(carried.has(i)?{...e,page,x:origin,y:anchor+.001*(carried.get(i)+1),raw:undefined,original:undefined}:e.page>last?{...e,page:e.page-n}:e)}
+ assert(newIndex>=0,'편집할 표 셀을 찾지 못했습니다.');m.other=m.other.flatMap(line=>{let k=line.trimStart().split(/\s+/,1)[0];if(!allowedIndexed.has(k))return[line];let hit=line.match(/^\s*\S+\s+(\d+)/);assert(hit,'표 정보 인덱스 오류');let old=+hit[1];if(!map.has(old))return[];let text=line.replace(/^\s*\S+\s+\d+/,t=>t.replace(/\d+$/,map.get(old)));if(k==='GYO_BLOCK'&&removed.has(old)){let v=text.trim().split(/\s+/);v[3]='0';text=v.join(' ')+'\n'}return[text]});
+ if(n){for(let pg=page+1;pg<=last;pg++)delete m.sheets[pg];pageShiftMap(m,last+1,-n);doc.pages-=n;m.pages=doc.pages}doc.items=items;doc.tail=serializeDocumentMeta(doc,m);let normalized=openGyo(serializeGyo(doc));return reflowUnit(normalized,newIndex,opts)
+}
+
+export function canEditJoinedLegacy(source,index){try{return joinedLegacyEdit(source,index,{validateOnly:true})===true}catch{return false}}
+
+
 export function reflowUnit(source,index,{wrap,editText,tableCell,tableDraft,mindDraft,mindMeasure,allowNewPages=true}={}){
+  const joined=joinedLegacyEdit(source,index,{wrap,editText,tableCell,tableDraft,mindDraft,mindMeasure,allowNewPages});if(joined)return joined;
  const doc=openGyo(serializeGyo(source)),m=readDocumentMeta(doc);safety(m);assert(typeof wrap==='function','실측 줄배치 필요');let target=doc.items[index];assert(target,'선택 요소 없음');
  const nativeWrap=wrap,cache=new Map();wrap=(e,i,d)=>{let key=JSON.stringify([i,e.text,e.w,e.pt,e.step,e.bold,e.align,e.idx]);if(!cache.has(key)){let rows=nativeWrap(e,i,d);if(cache.size<2048)cache.set(key,rows);return rows}return cache.get(key)};
  let page=target.page,layout=m.sheets[page]??m.layout,ff=frames(layout),D=dim(layout),block=Math.abs(itemBlock(doc,index));
@@ -95,6 +115,7 @@ export function reflowUnit(source,index,{wrap,editText,tableCell,tableDraft,mind
  function slot(){let f=slotFrames[cell];return {...f,page:currentPage,y:Math.max(f.y,y),b:bottom(f)}}
  function fits(f,h){if(f.y+h>f.b+.001)return false;if(f.page!==page)return true;return !fixed.some(e=>e.x+e.w>f.x+.01&&e.x<f.x+f.w-.01&&e.y+e.h+layout.gap>f.y+.01&&e.y-layout.gap<f.y+h-.01)}
  const measure=(e,w,idx=-1)=>need({...e,w,sourceIndex:idx},wrap,doc);
+ const unitGap=u=>u.source.map(i=>explicitNativeGap(doc,i)).find(v=>v!==null)??nativeGapValue(doc,u.source[0],layout);
  for(let u of units){
   if(u.isTarget&&editText!==undefined&&u.id!==680){let i=u.source.indexOf(index);assert(i>=0&&!u.parts[i].kind,'텍스트 셀 선택');u.parts[i].text=String(editText)}
   if(u.id===680){
@@ -104,7 +125,7 @@ export function reflowUnit(source,index,{wrap,editText,tableCell,tableDraft,mind
     try{
      let d=buildNativeTable(t,{measure:(e,w)=>measure(e,w),width,limit:f.b-yy,originX:x,originY:yy,group:u.group,block:itemBlock(doc,u.source[0]),page:f.page,layout:pFor(f.page)}),h=Math.max(...d.items.map(e=>e.y+e.h))-yy;
      if(!fits({...f,x,w:width,y:yy},h))throw Error('다른 개체와 겹칩니다.');
-     fragments.push({u,items:d.items.map(e=>({...e,page:f.page})),metadata:d.meta.rows.filter(r=>r.k==='GYO_BLOCK'||r.k==='GYO_CELL').map(r=>r.line),page:f.page});y=yy+h+layout.gap;break
+     fragments.push({u,items:d.items.map(e=>({...e,page:f.page})),metadata:d.meta.rows.filter(r=>r.k==='GYO_BLOCK'||r.k==='GYO_CELL').map(r=>r.line),page:f.page});y=yy+h+unitGap(u);break
     }catch(err){if(!next())throw Error('표가 현재 쪽/단에 들어가지 않습니다. 원본은 변경하지 않았습니다. '+err.message)}
    }
   }else if(u.id===86){
@@ -122,13 +143,13 @@ export function reflowUnit(source,index,{wrap,editText,tableCell,tableDraft,mind
   }else if(u.body){
    let source=u.parts[0],text=source.text.replaceAll('\r',''),at=0,parts=[],g=source.group||Math.max(...doc.items.map(e=>e.group))+u.source[0]+1;
    do{let f=slot(),box={...source,page:f.page,x:f.x,y:f.y,w:f.w,text:text.slice(at)},rows=wrap(box,source.sourceIndex,doc);assert(rows.join('')===box.text.replaceAll('\n',''),'줄배치 원문 변경');let first=Math.max(2,1.1*box.pt*MM+.25),step=box.pt*box.step*MM,count=Math.min(rows.length,1+Math.floor((f.b-f.y-first)/step));if(count<1){assert(next(),'본문을 더 넣을 공간 없음');continue}
-    let begin=at;for(let k=0;k<count;k++){at+=rows[k].length;if(text[at]==='\n')at++}let e={...box,text:text.slice(begin,at),data:parts.length?'flow:continued':source.data,h:first+(count-1)*step,group:g};if(!fits(f,e.h)){at=begin;assert(next(),'본문 충돌');continue}parts.push(e);y=e.y+e.h+layout.gap;if(at<text.length)assert(next(),'본문이 구획을 넘었습니다.')
+    let begin=at;for(let k=0;k<count;k++){at+=rows[k].length;if(text[at]==='\n')at++}let e={...box,text:text.slice(begin,at),data:parts.length?'flow:continued':source.data,h:first+(count-1)*step,group:g};if(!fits(f,e.h)){at=begin;assert(next(),'본문 충돌');continue}parts.push(e);y=e.y+e.h+unitGap(u);if(at<text.length)assert(next(),'본문이 구획을 넘었습니다.')
    }while(at<text.length);fragments.push({u,items:parts})
   }else{
    assert(u.parts.every(marked),'복합 블록 원본 생성기 규칙 불일치');
    let fit=u.id===103||u.id===104?fitMarkedTable:fitMarkedBox;
    if(u.id===103||u.id===104){let trial=slot(),fitted=fit(u.parts,u.id,flow?trial.w:u.box.w,wrap,doc);
-    if(fits(trial,fitted.height)){fragments.push({u,items:fitted.parts.map(e=>({...e,x:e.x+(flow?trial.x:u.box.x),y:e.y+(flow?trial.y:u.box.y),page:trial.page,group:u.group,flowFitWidth:flow?trial.w:u.box.w}))});y=trial.y+fitted.height+layout.gap;}
+    if(fits(trial,fitted.height)){fragments.push({u,items:fitted.parts.map(e=>({...e,x:e.x+(flow?trial.x:u.box.x),y:e.y+(flow?trial.y:u.box.y),page:trial.page,group:u.group,flowFitWidth:flow?trial.w:u.box.w}))});y=trial.y+fitted.height+unitGap(u);}
     else if(flow){
      // Collect candidate frames without mutating author document. Stop at
      // explicit grid edge (native mixed-grid pages may not auto spill).
@@ -137,9 +158,9 @@ export function reflowUnit(source,index,{wrap,editText,tableCell,tableDraft,mind
      cell=old.cell;currentPage=old.currentPage;newPages=old.newPages;y=old.y;slotFrames=old.slotFrames;
      let placed=placeLegacyTable(u.parts,u.id,slots,{wrap,doc,group:u.group});assert(placed.every(p=>fits(p.frame,p.height)),'표 행과 고정 개체가 겹칩니다.');
      let last=placed.at(-1);while(currentPage<last.page||Math.abs(slot().x-last.frame.x)>.001||Math.abs(slot().b-last.frame.b)>.001)assert(next(),'표 배치 위치 불일치');
-     y=last.frame.y+last.height+layout.gap;fragments.push({u,items:placed.flatMap(p=>p.parts)})
+     y=last.frame.y+last.height+unitGap(u);fragments.push({u,items:placed.flatMap(p=>p.parts)})
     }else throw Error('고정 표는 현재 공간에 들어갈 수 없습니다.')
-   }else for(;;){let f=slot(),fitted=fit(u.parts,u.id,flow?f.w:u.box.w,wrap,doc);if(fits(f,fitted.height)){fragments.push({u,items:fitted.parts.map(e=>({...e,page:f.page,x:e.x+(flow?f.x:u.box.x),y:e.y+(flow?f.y:u.box.y),group:u.group,flowFitWidth:flow?f.w:u.box.w}))});y=f.y+fitted.height+layout.gap;break}assert(next(),'복합 블록이 구획에 들어가지 않습니다.')}
+   }else for(;;){let f=slot(),fitted=fit(u.parts,u.id,flow?f.w:u.box.w,wrap,doc);if(fits(f,fitted.height)){fragments.push({u,items:fitted.parts.map(e=>({...e,page:f.page,x:e.x+(flow?f.x:u.box.x),y:e.y+(flow?f.y:u.box.y),group:u.group,flowFitWidth:flow?f.w:u.box.w}))});y=f.y+fitted.height+unitGap(u);break}assert(next(),'복합 블록이 구획에 들어가지 않습니다.')}
   }
  }
  // Preserve every unaffected object, remap only explicitly supported metadata.
@@ -148,7 +169,7 @@ export function reflowUnit(source,index,{wrap,editText,tableCell,tableDraft,mind
  for(let [i,e]of doc.items.entries()){
   let f=replacementByFirst.get(i);if(f){
    let base=items.length;for(let [j,p]of f.items.entries()){items.push({...p,raw:undefined,original:undefined});if(!f.metadata&&p.sourceIndex!==undefined){let a=oldMap.get(p.sourceIndex)??[];a.push(base+j);oldMap.set(p.sourceIndex,a)}}
-   if(f.metadata)for(let line of f.metadata){let out=line.replace(/^\s*(\S+)\s+(\d+)/,(_match,k,id)=>k+' '+(base+Number(id)));let v=out.trim().split(/\s+/);if(v[0]==='GYO_BLOCK'&&f.page>page){v[3]='1';out=v.join(' ')+'\n'}generated.push(out);}
+   if(f.metadata)for(let line of f.metadata){let out=line.replace(/^\s*(\S+)\s+(\d+)/,(_match,k,id)=>k+' '+(base+Number(id)));let v=out.trim().split(/\s+/);if(v[0]==='GYO_BLOCK'){if(f.page>page)v[3]='1';let gap=f.u.source.map(i=>explicitNativeGap(doc,i)).find(n=>n!==null);if(gap!==undefined&&v.length===6)v[5]=String(gap);out=v.join(' ')+'\n'}generated.push(out);}
   }
   if(remove.has(i))continue;oldMap.set(i,[items.length]);items.push(e.page>page?{...e,page:e.page+newPages}:e)
  }

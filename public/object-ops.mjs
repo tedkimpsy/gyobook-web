@@ -71,7 +71,7 @@ export function transferSelection(d,ids,from,to,x,y){
  if(!Number.isInteger(to)||to<0||to>=d.pages||to===from)fail('이동할 다른 쪽을 선택하세요.');
  if(['GYO_NOTE','GYO_BOOKREF','GYO_EXAM','GYO_TEACHER_PAGE','GYO_GRID','GYO_MASTER','GYO_FOOTER'].some(k=>d.meta.keyMap.has(k)))fail('연결된 문서 구조에서는 쪽 간 개체 이동을 지원하지 않습니다.');
  if(rows(d).some(r=>!indexed.has(r.k)&&!global.has(r.k)))fail('알 수 없는 문서 정보가 있어 쪽 간 이동을 제한합니다.');
- if(ss.some(i=>{const e=d.items[i];return e.kind===5||e.kind>8||e.data&&!e.data.startsWith('basic-shape:')||itemBlock(d,i)>0||(!e.kind&&itemBlock(d,i)!==-1)||itemRows(d,i).has('GYO_GAP')}))fail('일반 자유 배치 도형 또는 분리된 텍스트 상자만 다른 쪽으로 이동할 수 있습니다.');
+ if(ss.some(i=>{const e=d.items[i],image=e.kind===5&&/^\d+$/.test(e.data)&&!!d.images[Number(e.data)-1];return (e.kind===5&&!image)||e.kind>8||e.data&&!e.data.startsWith('basic-shape:')&&!image||itemBlock(d,i)>0||(!e.kind&&itemBlock(d,i)!==-1)||itemRows(d,i).has('GYO_GAP')}))fail('일반 자유 배치 그림·도형 또는 분리된 텍스트 상자만 다른 쪽으로 이동할 수 있습니다.');
  const b=bounds(d,ss),p=dimensions(d,to);if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||x+b.w>p.w+.001||y+b.h>p.h+.001)fail('개체 전체가 대상 쪽 안에 들어가도록 놓으세요.');
  const o=clone(d);for(const i of ss){const e=o.items[i];e.page=to;e.x=x+(e.x-b.l);e.y=y+(e.y-b.t);checkGeometry(o,e)}return result(o,ss);
 }

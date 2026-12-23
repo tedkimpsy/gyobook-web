@@ -1,0 +1,43 @@
+{
+  "source": "R0.4.34 common C++ source; fresh local Windows build verified against the two changed chart headers",
+  "windowsExe": {
+    "bin/chart_cli.exe": "6cfa029d17226da9450e0bdba6d28d6a896a46a6f2f1fcef8b7e55561f8b21f7"
+  },
+  "engineSource": {
+    "engine/chart_cli.cpp": "956e93b356f145a0514c36e4454d94dbd603575429c06227ec8f193435b5cadd",
+    "engine/social_compare_common.h": "02c06d7de9a3a0e72abe63fe753f5f739e90e9e68e453d6211281c9732959c76",
+    "engine/social_compare_vertical.h": "06a1395368a0e3a19776eb8a5d339520753f5f8e8744b86eece9422e5de247c2",
+    "engine/social_decision_layout.h": "eecd93914e1a5658ca57f2e1b16aca8a1bf253d38c5804aa4aa51a06e27e97aa",
+    "engine/social_decision_links.h": "803f3b1cd76f139f78c250273ec18995ffc0b973ee5906f896a2f2f0bafeebe8",
+    "engine/social_distribution_stats.h": "eafd67a80baeac7c0594e70239d35d81630812188f74e02b3ac1e10d2c2aa205",
+    "engine/social_flow_diagram.h": "87bbb4494e0102cbc4881b8b0307af85f78d5289df76aecfb64662f8edf59f1e",
+    "engine/social_flow_order.h": "d3023872811b74396ccadf1d91270520945aeff51dfc2362e872862151b68a4c",
+    "engine/social_likert_vertical.h": "f0d8463dbce5d4ace6906c3b1aceb905babd234c1f322d60acd488c364467153",
+    "engine/social_plot_api.h": "153ed6eb954b0b195f895c821b27a746c70d14e49176396f4a795167059d43e2",
+    "engine/social_plot_appearance.h": "ee72499d30723607cb38c509a01d94f95010132b384a1397f267a442e7d291b2",
+    "engine/social_plot_catalog.h": "d7805cbbe3cdc332f79e06b1de185fbe703ef3835f1de7bb1a171ddde87420bf",
+    "engine/social_plot_compare.h": "5f24873565e6194a3c10d8ef56b411ec5dbadb6560e1ee3e3eebed2f0584143b",
+    "engine/social_plot_compile.h": "42d836834212ab363ea32d8e5ba7785b4281832a29dec562f205ed2283808421",
+    "engine/social_plot_composition.h": "87057819b8f200dd50e985e7a84b30273b9f0cfe47041d249e2cc22a96f37155",
+    "engine/social_plot_distribution.h": "2c22b687c4fbab448ce33d013ddf4b188c99719519c8c15e9f9db639adc4cad7",
+    "engine/social_plot_encoding.h": "66ed7ca59367bd1cdae96d860d46e7dbfadce5d8e913d0895664b6a9e9a4cd49",
+    "engine/social_plot_flow.h": "8c419cf31da69e0a8b45e402dc2b00f8d760948b019ec1d85b27bd4832c5c61b",
+    "engine/social_plot_geography.h": "cc7d69b4a515de453a1abc3bffc4503dc9339fc26ff907da9adad42f0cd77649",
+    "engine/social_plot_geo_examples.h": "2a829120d53b2a770a7f816708a948ea3be09d86b8ec8b7fced5361da70093d6",
+    "engine/social_plot_geo_geometry.h": "57b48330eb6a10eda3be317f5b65a8aa11450279f3096c9c0de66b959da6b4f7",
+    "engine/social_plot_geo_json.h": "209d79258cd1c62721274a96219691122e176e008f70b89be55e54b6b4eb01bb",
+    "engine/social_plot_nps.h": "7ff38fe617de9229a8726948938c9cfd5709f672e0b4f381dc363374c819136f",
+    "engine/social_plot_pain_faces.h": "fe90f6ccaf766f2669ed72a0432481f802ab203e68e224858920498c59533b36",
+    "engine/social_plot_pain_vas.h": "5cd79978e5307cce0a3bcd545e3e445490bc68535efdac265e2eec0ecd94a8ea",
+    "engine/social_plot_questionnaire.h": "d3449ec75ef7f1cc420db662b97bbadeb069ef00191a4208445ba5b0f88e19f0",
+    "engine/social_plot_relation.h": "8e5dee3a9d00fcee20c8490e7685ab05ecc622c242f504de2bfc5c44536b4f0e",
+    "engine/social_plot_treatment_tracking.h": "24cc5f3761f1151403a1c66d42ba37ae34c40e9b4d3b8824cc84d01804a0e2fc",
+    "engine/social_plot_trend.h": "c813c6547792b4d3926889d107e43f4c5e56ec908ea1b04648c21bb013479808",
+    "engine/genogram/cli.cpp": "ead6698723fce224e2bd017a90f1d30f077aedd32b21184c738cd90ff62229ce",
+    "engine/genogram/layout.cpp": "5e581b1fd16254564aa6cb7a0c0ce0864a6d285830da77a57da3fb9fd2de871d",
+    "engine/genogram/model.cpp": "c366c3951b9bd33d336e2efee540bc6e17d8ba071e54cf612aa2ef827452c07f",
+    "engine/genogram/svg.cpp": "f7580d3e6f3924ece6a052cadc7c100589588992753b4a344b0c3ee8d8ab93e0",
+    "engine/windows/counsel_cli.cpp": "0d9eac117a692ba65d4243600bbab4fe1297c868e704b10fb2b996426915a256",
+    "engine/windows/diagram_cli.cpp": "66aaa63e5d94ad370ccc168bfc31f67c5009e063bd2d8c698331b3b49423e1b9"
+  }
+}

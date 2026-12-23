@@ -1,0 +1,55 @@
+[
+  {
+    "edition": "student",
+    "pages": 18,
+    "markers": {
+      "PRIVATE_ANSWER_QA": [],
+      "PRIVATE_EXPLAIN_QA": [],
+      "워크북_공개_본문_QA": [
+        1
+      ],
+      "워크북_마지막_공개_본문_QA": [
+        18
+      ]
+    },
+    "nativePages": 18
+  },
+  {
+    "edition": "document",
+    "pages": 21,
+    "markers": {
+      "PRIVATE_ANSWER_QA": [
+        6
+      ],
+      "PRIVATE_EXPLAIN_QA": [
+        6
+      ],
+      "워크북_공개_본문_QA": [
+        1
+      ],
+      "워크북_마지막_공개_본문_QA": [
+        18
+      ]
+    },
+    "nativePages": 21
+  },
+  {
+    "edition": "key",
+    "pages": 21,
+    "markers": {
+      "PRIVATE_ANSWER_QA": [
+        19
+      ],
+      "PRIVATE_EXPLAIN_QA": [
+        19
+      ],
+      "워크북_공개_본문_QA": [
+        1
+      ],
+      "워크북_마지막_공개_본문_QA": [
+        18
+      ]
+    },
+    "nativePages": 21
+  }
+]

@@ -9,7 +9,7 @@ export function explicitNativeGap(d,i){let v=intent(d,i);return Number.isFinite(
 export function nativeGapValue(d,i,p){return effective(d,i,p)}
 export function nativeFlowFootprints(d,fixed,p){
  let units=[],seen=new Set();
- for(let {e,i} of fixed){if(seen.has(i))continue;let v=intent(d,i),ids=v.kind>0&&e.group>0?fixed.filter(q=>q.e.page===e.page&&q.e.group===e.group&&intent(d,q.i).kind===v.kind).map(q=>q.i):[i];for(let j of ids)seen.add(j);let b=bounds(d,ids);if(rule(e)&&v.kind===0){b.y-=1.5;b.b+=1.5}units.push({e:{x:b.x,y:b.y,w:b.r-b.x,h:b.b-b.y},i,afterGap:ids.map(j=>explicitNativeGap(d,j)).find(v=>v!==null)??effective(d,i,p)})}return units
+ for(let {e,i} of fixed){if(seen.has(i))continue;let v=intent(d,i),ids=e.group>0?fixed.filter(q=>q.e.page===e.page&&q.e.group===e.group).map(q=>q.i):[i];for(let j of ids)seen.add(j);let b=bounds(d,ids);if(rule(e)&&v.kind===0){b.y-=1.5;b.b+=1.5}units.push({e:{x:b.x,y:b.y,w:b.r-b.x,h:b.b-b.y},i,afterGap:ids.length===1||v.kind>0&&ids.every(j=>intent(d,j).kind===v.kind)?(ids.map(j=>explicitNativeGap(d,j)).find(v=>v!==null)??effective(d,i,p)):Math.max(1.5,...ids.map(j=>effective(d,j,p)))})}return units
 }
 
 function bounds(d,ids){let a=ids.map(i=>d.items[i]);return{x:Math.min(...a.map(e=>e.x)),y:Math.min(...a.map(e=>e.y)),r:Math.max(...a.map(e=>e.x+e.w)),b:Math.max(...a.map(e=>e.y+e.h))}}

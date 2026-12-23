@@ -227,7 +227,7 @@ inline void axisBottom(Scene& s,Frame f,const Bounds& b,Range xr,std::wstring la
   s.line({x,b.b},{x,b.b+(a.put?.8:.47)},axis,a.put?.42:.35);
   if(a.put)s.text({a.x,b.b+1.2,a.w,3.75},names[j],a.pt,muted,1);
  }
- axisCaption(s,std::move(label),0.,b.b+5.3,f.w,pt,2);
+ axisCaption(s,std::move(label),1.5,b.b+5.3,f.w-3.,pt,2);
 }
 inline Num yValues(Range yr,bool count){
  if(yr.lo==0.&&yr.hi>0.&&yr.hi!=100.){

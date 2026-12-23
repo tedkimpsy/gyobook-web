@@ -22,12 +22,12 @@ export function wrapMetrics(el){
 }
 function canonicalStyle(el,physicalWidthMm){
  const st=getComputedStyle(el),r=el.getBoundingClientRect(),width=r.width-parseFloat(st.borderLeftWidth||0)-parseFloat(st.borderRightWidth||0)-parseFloat(st.paddingLeft||0)-parseFloat(st.paddingRight||0),canon=physicalWidthMm>0?physicalWidthMm*96/25.4:width,ratio=width/canon||1;
- return {position:'fixed',left:'-10000px',top:'0',visibility:'hidden',width:canon+'px',fontFamily:st.fontFamily,fontWeight:st.fontWeight,fontStyle:st.fontStyle,fontSize:parseFloat(st.fontSize)/ratio+'px',lineHeight:st.lineHeight==='normal'?'normal':parseFloat(st.lineHeight)/ratio+'px',letterSpacing:st.letterSpacing==='normal'?'normal':parseFloat(st.letterSpacing)/ratio+'px',whiteSpace:'pre-wrap',overflowWrap:'anywhere',lineBreak:'strict',wordBreak:'keep-all',textAlign:'left',border:0,padding:0,boxSizing:'border-box'};
+ return {position:'fixed',left:'-10000px',top:'0',visibility:'hidden',width:canon+'px',fontFamily:st.fontFamily,fontWeight:st.fontWeight,fontStyle:st.fontStyle,textRendering:st.textRendering,fontSize:parseFloat(st.fontSize)/ratio+'px',lineHeight:st.lineHeight==='normal'?'normal':parseFloat(st.lineHeight)/ratio+'px',letterSpacing:st.letterSpacing==='normal'?'normal':parseFloat(st.letterSpacing)/ratio+'px',whiteSpace:'pre-wrap',overflowWrap:'anywhere',lineBreak:'strict',wordBreak:'keep-all',textAlign:'left',border:0,padding:0,boxSizing:'border-box'};
 }
 function canonicalProbe(style,source){let q=document.createElement('div');q.lang='ko';Object.assign(q.style,style);q.textContent=source;document.body.append(q);return q}
 export function chooseWrapPolicy(el,source=el.textContent,physicalWidthMm=null,mode='auto'){
  if(mode==='keep'||typeof source!=='string'||source.length<15||source.length>8192||!/[가-힣]/u.test(source))return 'keep-all';
- const style=canonicalStyle(el,physicalWidthMm),key=JSON.stringify([source,style.width,style.fontFamily,style.fontSize,style.fontWeight,style.fontStyle,style.lineHeight,style.letterSpacing,mode]);if(cache.has(key))return cache.get(key);const p=canonicalProbe(style,source);try{
+ const style=canonicalStyle(el,physicalWidthMm),key=JSON.stringify([source,style.width,style.fontFamily,style.fontSize,style.fontWeight,style.fontStyle,style.lineHeight,style.letterSpacing,style.textRendering,mode]);if(cache.has(key))return cache.get(key);const p=canonicalProbe(style,source);try{
   let a=wrapMetrics(p);if(a.meanGap<.07&&!a.huge)return remember(key,'keep-all');p.style.wordBreak='normal';let b=wrapMetrics(p);
   // Keep the source intact. Relax only when visual gain exceeds added split cost, never
   // knowingly add suffix-only lines or illegal punctuation, and avoid additional lines.

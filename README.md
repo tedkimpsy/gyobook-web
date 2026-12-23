@@ -1,8 +1,24 @@
-# Gyobook Web / 교재공방 Web R0.4.33
+# Gyobook Web / 교재공방 Web R0.4.34.1
 
-Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.33 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.34.1 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
 ## 최신 검토판 / Current stable review
+
+**Web R0.4.34.1** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.34.1). 기존 950 GYO + 72 자산(1,022개) 및 native128, special14, counselling11 원본 SHA 보존. 임상 교정 파생22 중 세 파일514/907/913의 62개 텍스트 y 위치만 별도 갱신; 원본 GYO 및 다른 파생 유지.
+
+- **본문 출력 안전성 핫픽스:** R0.4.34는 독립 Linux 검증에서 저장 원고 일부가 PDF에서 누락되어 공개하지 않았습니다. .34.1은 실제 글꼴·정밀도·행 기준선 및 native GDI 행 모델의 높이 중 큰 값으로 재배치하고 마지막 적합 판정을 검증합니다. 기존 잘못 배치된 GYO를 자동 수정하지 않으며 실제 PDF 직접 API에서 문제가 있는 쪽을 안내하고 차단합니다. 사용자가 전체 일반 본문 재배치를 선택하면 원래 문자열 보존을 직접 검증 후 Undo 가능한 단일 거래로 적용합니다. 복합 보호·참고/각주 투영도 임의 수정하지 않고 안전 검증을 거칩니다.
+- 실제 Windows native strict 재검증: 고유번호 240문장 세로1/2/3단·가로2단 17p, 24,960 비공백 문자 순서 정확, strict4/4; 일반/역할 스타일/좁은 3단 긴 문서 148p, 199,742 비공백 문자 순서 정확, strict3/3. 원본과 Web 줄바꿈/기준점까지 완전 동일하다는 뜻은 아닙니다 (일반 23/23, 스타일19/88, 좁은 다단0/242 원본 줄 배열 동일). X22 정확한 화면/PDF 공유 좌표는 .35 별도 작업입니다.
+- 신규 도해 9축 선분의 미세 기울기 제거, 기존 의도적 대각선과 사용자 GYO 보존. 표 GRID680 실제 optical baseline 편차 개선(-0.955~-1.225mm → -0.193~+0.146mm); 화면/PDF 잔차 최대 .043mm는 아직 검증 및 개선 중입니다. 0 오차를 주장하지 않으며 안티앨리어싱과 실제 좌표를 구분합니다.
+- K02 좁은 폭/긴 레이블 및 K14–19 축 제목 여백과 V17 눈금 배치 개선. 실제 Windows C++ 42/42 실행, 36 SVG 기존과 byte exact. 기존 프로젝트 소유 Windows chart_cli.exe만 두 변경 헤더의 새 빌드로 교체, chart-engine-provenance-34.json 소스/실행 SHA 기록.
+- Native 103/104 연결 표와 반복 머리말, 후행 본문 재흐름, 혼합 영역 140문장 5쪽/15 슬롯, 원본 이미지+도형 상대 위치 보존. 안전한 일반 본문 rich modal, 명령356 이전 상태 복원/UndoRedo/PDF 실검증. 미지원 복합/보호 조건은 차단합니다.
+- 일반 워크북 새 문서/검증된 일반 문서에서 원본16종 문항 추가, 문항별 정답·해설 배치/교사용 쪽 설정, 실제 5개 선택지 편집 시 ①–⑤ 번호 보존. Windows native 및 Web 학생18/문서21/뒤쪽 정답·해설21쪽, native marker 위치 및 페이지 수 60p 일치. 실제 사용자 브라우저 별도 11p + 선택지1p, 합계72p 검증, 학생 private marker0, 원본 bytes 보존. 현재 문항별 독립 쪽; 같은 쪽 연속 배치는 후속 판에서 검증 중입니다.
+- 379 원본 명령 정적 인벤토리: host233, template139, navigation5, 미연결2(6 편집 가능한 Typst 원고, 85 native OS Typst 서식 폴더). 115개 모든 조건/조합의 완전 동등성, 실제 Mac/물리 DPI/프린터 출력이 완료되었다고 주장하지 않습니다.
+
+Reproduce the authored 16-type role gate with `python qa/workbook34-smoke.py`; the synthetic `qa/workbook34/ordinary16.gyo` and expected marker-page JSON retain actual native comparison results. Existing raw question and ordinary/exam bypass remain blocked. The optional native-compatible Typst source ZIP and screen/PDF coordinate hardening are later candidates, not part of this public release.
+
+**Independent Linux gate (exact sealed R0.4.34.1):** 895 archive member hashes verified, original bank 1,022 plus source native128/special14/counselling11, clinical22 derived and all 22 originals verified. Common C++ and Hunspell build inputs identical to the freshly rebuilt .34 Linux sources; chart diagnostic 42 statuses passed. Actual 124 PDF pages rendered at 300 DPI: baseline4 cases/10p; slash 1p (276 found, 272 enabled); 356 restored repeat3p/4,420 nonspace characters exact; numbered portrait1/2/3 and landscape2 cases28p/37,024 nonspace characters exact, invalid imported source HTTP400, explicit repair GUI3p + direct3p with full 4,420 characters and cancel/UndoRedo; unsafe mixed source HTTP400 without automatic repair, valid note/rich GUI+direct 16p; authored16 workbook student18/document21/key21p native marker/page match (60p), private markers absent from student PDFs, raw and ordinary/exam bypass blocked. Windows independently verified native strict17p (4 cases) and 148p (3 long cases, 199,742 nonspace) as above; staged current source body-clipping guard invalid source denied, repaired3p 1,768/1,768/884 nonspace exact, source bytes unchanged. The exact Windows staged current source also passed baseline4/10p and authored16 workbook student18/document21/key21p, 73 total actual output pages across those and the clipping repair. The public QA scripts include `python qa/body-clip341-smoke.py` and `python qa/workbook34-smoke.py`. Native/Web row breaks are not claimed identical. No actual paper printing.
+
+## R0.4.33 release verification (historical)
 
 **Web R0.4.33** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.33). 기존 원본 950 GYO + 72자산(1,022개), 이전 native128, 임상 파생22의 SHA를 보존했습니다. 특수 도해용 원본 생성 GYO14개와 원본 개인 상담 JPEG11개는 별도 출처 및 SHA 매니페스트로 추가했습니다.
 

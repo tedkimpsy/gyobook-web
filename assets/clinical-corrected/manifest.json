@@ -14,7 +14,10 @@
       "originalPath": "templates/514.gyo",
       "originalSha256": "079c6a5baeff42e499b6eb0cfa3920fdd6a6ab5e64f1b6787035127674f4b384",
       "correctedPath": "assets/clinical-corrected/514.gyo",
-      "correctedSha256": "435a2e7e83cc5c17fd607c6422cda81e102ab17bed8875850979dcac8324c41c"
+      "correctedSha256": "18729746dac3d2fca568b229bdcffbba4a588b06a38a20cdb3f687c4e078e524",
+      "previousCorrectedSha256": "435a2e7e83cc5c17fd607c6422cda81e102ab17bed8875850979dcac8324c41c",
+      "opticalRefinementRevision": "R0.4.34",
+      "opticalTextYChanges": 20
     },
     "520": {
       "code": "T58",
@@ -39,7 +42,10 @@
       "originalPath": "templates/907.gyo",
       "originalSha256": "01fa0f0696825aedd3bda91538bcbf455326176016aae581481f8906a702fc45",
       "correctedPath": "assets/clinical-corrected/907.gyo",
-      "correctedSha256": "5740e25dd2886bc7cf56227ca0fe633109fcd9f502a8f9ad7ed3e7bf237bf0be"
+      "correctedSha256": "ddeab49dea5afbc7cf0cbae0dcb14dc4410a8e06864a16528057e29757ab90b0",
+      "previousCorrectedSha256": "5740e25dd2886bc7cf56227ca0fe633109fcd9f502a8f9ad7ed3e7bf237bf0be",
+      "opticalRefinementRevision": "R0.4.34",
+      "opticalTextYChanges": 26
     },
     "913": {
       "code": "TB58",
@@ -47,10 +53,13 @@
       "originalSha256": "13bdd984c9952d2fb7825ca2b1605f32035ac48e24e98e2d37caae8858e442f4",
       "priorVariantSha256": "6ae8bab9d70f7eb6b4607ff4771405a401abe8c17993d03a94399ba46d19688b",
       "correctedPath": "assets/clinical-corrected/913.gyo",
-      "correctedSha256": "60c040ce191005408a769ec2259b265ca3f25a981cae182b83006d05f8f172ee",
+      "correctedSha256": "d3d920233847cd9daa6f11ff13e7dcd533cb9aaa15e2d6dfdfff6eb4b5a2b169",
       "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
       "changedFieldCount": 50,
-      "previousRevision": "R0.4.30 table label alignment retained"
+      "previousRevision": "R0.4.30 table label alignment retained",
+      "previousCorrectedSha256": "60c040ce191005408a769ec2259b265ca3f25a981cae182b83006d05f8f172ee",
+      "opticalRefinementRevision": "R0.4.34",
+      "opticalTextYChanges": 16
     },
     "507": {
       "code": "T45",
@@ -215,5 +224,5 @@
       "changedFieldCount": 53
     }
   },
-  "revision": "R0.4.31"
+  "revision": "R0.4.34"
 }

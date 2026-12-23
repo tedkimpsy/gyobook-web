@@ -160,7 +160,7 @@ inline bool basic(const Spec&s,Frame f,Scene&d,Issue&e){
   }))return fail(e,L"그릴 값이 없습니다. 숫자가 있는 행을 한 줄 이상 입력해 주세요.");
  if(verticalMode(s))return vertical(s,f,d,e,shortData,lt,lg,lo,hi,missing);
  const bool canLabels=labelMode(s)!=L"none";
- double nameW=std::clamp(maxLabel(keys,8.85)+1.2,12.0,std::max(12.,std::min(f.w*.25,42.)));
+ double nameW=std::clamp(maxLabel(keys,8.85)+2.0,12.0,std::max(12.,std::min(f.w*.25,42.)));
  // Preserve a full label rail when this document explicitly provides one.
  if(const auto rail=parseNumber(option(s,L"name_rail_mm"));rail&&rail.value>0.)
   nameW=std::clamp(std::max(nameW,rail.value),12.,std::max(12.,std::min(f.w*.25,42.)));

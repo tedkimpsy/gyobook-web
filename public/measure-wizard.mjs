@@ -15,7 +15,30 @@ export function mergeMeasure(doc,info,changed){ensure(changed.pages===1&&!change
  for(let r of changed.meta.rows){if(!indexed.has(r.k))continue;let hit=remapPattern(r.k).exec(r.line);ensure(hit&&+hit[2]<changed.items.length,'도해 변경 참조 오류');tail.push(r.line.replace(remapPattern(r.k),(_,pre)=>pre+(start+Number(hit[2]))))}
  d.items=out;d.tail='\n'+tail.join('');return{doc:openGyo(serializeGyo(d)),selection:start}
 }
-export async function generateMeasure(doc,info,q,width=info.width,colors={}){let j={title:q.title,meta:encode(q),subject:q.subject??'',width,colors};let patch=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(j))));let r=await fetch('/api/native-measure?group='+info.group,{method:'POST',headers:{'X-GYO-Measure-Patch':patch},body:isolate(doc,info)});if(!r.ok)throw Error(await r.text());return openGyo(await r.arrayBuffer())}
+// V17 ink-style ruler endpoint labels: source text centered on unchanged tick.
+export function centerMeasureRuler(d,q){
+ if(q.kind!=='V17'||!q.inkStyle||q.mode===1)return d;
+ const title=d.items[0];if(!title||!Number.isFinite(title.x)||!Number.isFinite(title.w))return d;
+ const tick=/^(?:M (\d+) 0 L \1 (?:400|1000)\s*)+$/;
+ for(let i=1;i<d.items.length-3;i++){
+  let t=d.items[i],r=d.items[i-1];if(t.kind!==8||r.kind!==8||r.text.trim()!=='M 0 0 L 1000 0 L 1000 1000 L 0 1000 Z'||!tick.test(t.text.trim())||Math.abs(t.x-r.x)>.0001||Math.abs(t.w-r.w)>.0001||Math.abs(t.y-r.y)>.0001)continue;
+  let first=d.items[i+1];if(first.kind!==0||first.align!==0||!/^[-+]?\d+(?:\.\d+)?$/.test(first.text))continue;
+  let end=i+1;while(end+1<d.items.length){let n=d.items[end+1];if(n.kind!==0||Math.abs(n.y-first.y)>.0001||!/^[-+]?\d+(?:\.\d+)?$/.test(n.text))break;end++}
+  let last=d.items[end];if(end===i+1||last.align!==2)continue;
+  let h=Math.max(t.h+.55,first.y-r.y-1.25);if(first.y-r.y-h<.60||h>=r.h)continue;
+  // Put the lower border above the aligned number row; ticks and physical scale remain exact.
+  r.h=h;
+  for(let [e,cx] of [[first,r.x],[last,r.x+r.w]]){
+   let half=Math.min(e.w/2,cx-title.x,title.x+title.w-cx),estimate=e.pt*.3528*(e.text.length*.67)+.5;
+   if(half<=0||half*2<estimate)continue;
+   e.x=cx-half;e.w=half*2;e.align=1;
+  }
+  break;
+ }
+ return d;
+}
+
+export async function generateMeasure(doc,info,q,width=info.width,colors={}){let j={title:q.title,meta:encode(q),subject:q.subject??'',width,colors};let patch=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(j))));let r=await fetch('/api/native-measure?group='+info.group,{method:'POST',headers:{'X-GYO-Measure-Patch':patch},body:isolate(doc,info)});if(!r.ok)throw Error(await r.text());return centerMeasureRuler(openGyo(await r.arrayBuffer()),q)}
 export function mountMeasure(host,{doc,info,width=info.width,preview,commit,newBlock,confirmButton}){let q={...info.spec,width100:Math.round(width*100)},widthTouched=false,colors={},last=null,rev=0,timer=null,pending=null,paletteReady=false;const d=host.ownerDocument,mk=(tag,t,p,cls)=>{let e=d.createElement(tag);if(cls)e.className=cls;if(t)e.textContent=t;if(p)p.append(e);return e};let body=mk('div','',host,'question-edit-grid'),form=mk('section','',body),right=mk('section','',body);form.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-content:start;max-height:560px;overflow:auto;padding:4px 8px 12px 2px';mk('h3','미리보기',right);let pane=mk('div','',right,'visual-preview');let msg=mk('p','',right,'hint');msg.role='status';let controls=new Map();
  const button=(s,p)=>{let b=mk('button',s,p);b.type='button';return b};const fld=(label,k,{number=false,scale=1,min,max,step=1}={})=>{let l=mk('label',label,form,'field'),e=mk('input','',l);l.style.cssText='margin:0;gap:5px;display:grid;grid-column:'+(['title','prompt','caption','subject'].includes(k)?'1 / -1':'auto');e.style.cssText='height:34px;box-sizing:border-box;min-width:0';e.type=number?'number':'text';e.setAttribute('aria-label',label);e.value=number?q[k]/scale:q[k]??'';if(number){if(min!==undefined)e.min=min;if(max!==undefined)e.max=max;e.step=step}e.oninput=()=>{q[k]=number?Math.round(Number(e.value)*scale):e.value;if(k==='width100')widthTouched=true;refresh()};controls.set(k,e)};
  fld('제목','title');fld('너비 (mm)','width100',{number:true,scale:100,min:38,max:297,step:.5});if(q.kind==='V17'){let modes=mk('div','',form,'table-controls');modes.style.gridColumn='1 / -1';for(let [i,t]of ['눈금자','온도계','둘 다'].entries()){let b=button(t,modes);b.classList.toggle('active',q.mode===i);b.style.background=q.mode===i?'#e0f0e9':'';b.onclick=()=>{q.mode=i;for(let [j,x]of [...modes.children].entries()){x.classList.toggle('active',i===j);x.style.background=i===j?'#e0f0e9':''}refresh()}}
