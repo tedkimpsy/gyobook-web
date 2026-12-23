@@ -36,17 +36,18 @@ export function mountCover({wide=false,initial=null,onReady,onBusy,portable=fals
  let chosen=initial?.palette??0,revision=0,timer=null,url=null,current=null,disposed=false,changed=false;
  sel.value=String(initial?.design??81);
  const inputs=fields.map((k,i)=>{let l=put('label','cover-field',labels[i]),x=put(i===1||i===3?'textarea':'input');x.maxLength=500;x.rows=i===3?3:2;x.setAttribute('aria-label',labels[i]);l.append(x);controls.append(l);x.oninput=()=>{changed=true;schedule()};return x});
+ function setFieldsLocked(value){for(const x of inputs){x.readOnly=value;x.setAttribute('aria-busy',String(value))}}
  function thumbs(){palette.replaceChildren();for(let [j,n] of palettes.entries()){let b=put('button','cover-palette');b.type='button';b.title=n;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',String(chosen===j));let im=put('img');im.alt='';im.src='/api/native-cover-thumb?design='+sel.value+'&palette='+j;b.append(im,put('span','',n));b.onclick=()=>{chosen=j;thumbs();schedule()};palette.append(b)}}
  sel.onchange=()=>{thumbs();schedule()};thumbs();
  async function render(){const rev=++revision;current=null;onBusy?.(true);status.textContent='조판 미리보기 생성 중';try{
  let payload={design:+sel.value,palette:chosen,wide,fields:changed?inputs.map(x=>x.value):undefined};
  let bytes;if(portable){let prefix='/api/portable-cover-snapshot?design='+payload.design+'&palette='+payload.palette+'&wide='+Number(payload.wide),a=await fetch(prefix);if(!a.ok)throw Error(await a.text());let raw=new Uint8Array(await a.arrayBuffer());if(!payload.fields)bytes=raw;else{let n=await fetch(prefix+'&nominal=1');if(!n.ok)throw Error(await n.text());let nominal=new Uint8Array(await n.arrayBuffer());let fields=payload.fields.map(t=>t.replaceAll('\r\n','\n').replaceAll('\n','\r\n'));bytes=await portableCover(raw,nominal,fields,f=>measureTextBatch(f,{fontBase:new URL('/fonts/',location.href)}),{design:payload.design,wide:payload.wide})}}else{let r=await fetch('/api/native-cover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw Error(await r.text());bytes=await r.arrayBuffer()}if(disposed||rev!==revision)return;
- const d=openGyo(bytes);if(!changed)coverFields(d).forEach((s,i)=>inputs[i].value=s.replaceAll('\r\n','\n'));
+ const d=openGyo(bytes);if(!changed)coverFields(d).forEach((s,i)=>inputs[i].value=s.replaceAll('\r\n','\n'));setFieldsLocked(false);
  let p=await fetch(portable?'/api/template-preview':'/api/native-cover-preview',{method:'POST',body:bytes});if(!p.ok)throw Error(await p.text());
  const blob=await p.blob();if(disposed||rev!==revision)return;
  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);image.src=url;current=d;status.textContent='';onBusy?.(false);onReady?.(d);
- }catch(e){if(!disposed&&rev===revision){status.textContent=e.message;current=null;onBusy?.(true)}}}
- function schedule(){revision++;current=null;onBusy?.(true);clearTimeout(timer);timer=setTimeout(render,260)}
+ }catch(e){if(!disposed&&rev===revision){status.textContent=e.message;current=null;setFieldsLocked(false);onBusy?.(true)}}}
+ function schedule(){revision++;current=null;if(!changed)setFieldsLocked(true);onBusy?.(true);clearTimeout(timer);timer=setTimeout(render,260)}
  if(initial?.fields){initial.fields.forEach((s,i)=>inputs[i].value=s);changed=true}
  schedule();return {body,get:()=>{if(!current)throw Error('표지 미리보기 완료 후 삽입하세요.');return current},dispose(){disposed=true;revision++;clearTimeout(timer);if(url)URL.revokeObjectURL(url)}}
 }

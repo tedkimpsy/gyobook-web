@@ -169,10 +169,23 @@ export function decodeCounsel(parts){
  }return validate(m);
 }
 export function validate(m){
- if(!m||typeof m.title!=='string'||m.title.length>96||typeof m.explanation!=='string'||m.explanation.length>320||!['shared','rows'].includes(m.arrangement)||!Array.isArray(m.people)||m.people.length<2||m.people.length>6)throw Error('invalid counseling scene');
- for(let i=0;i<m.people.length;i++){let p=m.people[i];if(!p||!Number.isInteger(p.art)||p.art<0||p.art>11||!Number.isInteger(p.face)||p.face<0||p.face>2||!p.role||p.role.length>48||typeof p.speech!=='string'||p.speech.length>300||typeof p.thought!=='string'||p.thought.length>300)throw Error('invalid participant '+i);}
+ if(!m)throw Error('상담 장면 정보가 없습니다.');
+ if(typeof m.title!=='string'||m.title.length>96)throw Error('장면 제목은 96자 이내로 입력하세요.');
+ if(typeof m.explanation!=='string'||m.explanation.length>320)throw Error('해설은 320자 이내로 입력하세요.');
+ if(!['shared','rows'].includes(m.arrangement))throw Error('장면 배치 방식을 선택하세요.');
+ if(!Array.isArray(m.people)||m.people.length<2||m.people.length>6)throw Error('상담 인물을 2~6명 선택하세요.');
+ for(let i=0;i<m.people.length;i++){let p=m.people[i],n=(i+1)+'번 인물';
+  if(!p)throw Error(n+' 정보가 없습니다.');
+  if(!Number.isInteger(p.art)||p.art<0||p.art>11)throw Error(n+' 그림을 선택하세요.');
+  if(!Number.isInteger(p.face)||p.face<0||p.face>2)throw Error(n+' 방향을 선택하세요.');
+  if(!p.role)throw Error(n+' 이름을 입력하세요.');
+  if(p.role.length>48)throw Error(n+' 이름은 48자 이내로 입력하세요.');
+  if(typeof p.speech!=='string'||p.speech.length>300)throw Error(n+' 발화는 300자 이내로 입력하세요.');
+  if(typeof p.thought!=='string'||p.thought.length>300)throw Error(n+' 생각은 300자 이내로 입력하세요.');
+ }
  return m;
 }
+
 export function patchTSV(m){
  validate(m);const hex=s=>Array.from(new TextEncoder().encode(s),b=>b.toString(16).padStart(2,'0')).join('');
  return ['title_hex\t'+hex(m.title||'상담 장면')+'\t','arrangement\t'+m.arrangement,'count\t'+m.people.length,'explanation_hex\t'+hex(m.explanation)+'\t',...m.people.flatMap((p,i)=>['art','face','role','speech','thought'].map(k=>['art','face'].includes(k)?k+'\t'+i+'\t'+p[k]:k+'_hex\t'+i+'\t'+hex(p[k])))].join('\n')+'\n';

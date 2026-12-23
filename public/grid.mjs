@@ -2,6 +2,8 @@
 // Physical millimeters; preview always copies prior layout; mutation on apply only.
 import {frames,validateLayout,readDocumentMeta,serializeDocumentMeta} from './document-meta.mjs';
 import {indexNotes,printableText,projectNotes} from './notes.mjs';
+import {canMixedFlow} from './mixed-flow.mjs';
+const gridStoryId=e=>e?.kind===0&&/^webflow:v1:[0-9a-f-]{36}$/.test(e.data)?e.data:null;
 import {indexedRecordPattern,remapIndexedRecord,openGyo,serializeGyo,itemBlock,makeItem} from './gyo.mjs';
 const clone=x=>structuredClone(x),bad=m=>{throw Error(m)},assert=(ok,m)=>{if(!ok)bad(m)};
 const dims=p=>p.landscape?{w:297,h:210}:{w:210,h:297};
@@ -75,7 +77,7 @@ function sameNotes(before,after){assert(JSON.stringify(before)===JSON.stringify(
 // Reserve enough for short notes, or a bounded room for footnotes and continuation label for long notes.
 export function noteFloor(doc,m,page,layout,wrap){let refs=indexNotes(doc,m).order.filter(r=>r.page===page&&!r.end);if(!refs.length)return Infinity;assert(typeof wrap==='function','각주 실측 줄배치 필요');let W=dims(layout).w,H=dims(layout).h,w=W-layout.left-layout.right,bottom=Math.min(H-layout.bottom,m.folio?H-16.5:Infinity)-2;let measure=(text,pt=9)=>{let e=makeItem({page,x:layout.left,y:0,w,pt,step:1.42,text}),rows=wrap(e,-1,doc);assert(Array.isArray(rows)&&rows.join('')===text.replace(/[\r\n]/g,''),'각주 줄배치 원문 불일치');return (1.1+Math.max(0,rows.length-1)*e.step)*pt*25.4/72+.3};let total=refs.reduce((a,r)=>a+measure(r.number+'.  '+r.body),0)+1.8*Math.max(0,refs.length-1),cap=Math.max(22,(bottom-layout.top)*.28),hint=measure('각주가 문서 끝에서 이어집니다.',8)+1.8;let reserve=Math.min(total,cap);if(total>cap)reserve=Math.max(hint+4.1,reserve);return bottom-4.1-reserve-8;}
 function validatePinnedNotes(doc,wrap){if(!doc.meta.keyMap.has('GYO_NOTE'))return;let p=projectNotes(doc,{wrap});assert(p.clash<0,'각주 영역과 고정 개체가 겹칩니다. 원본 위치를 유지하므로 구획을 조정하세요.');assert(!p.limit,'각주 출력 페이지 한도');}
-export function applyGrid(source,page,layout,{wrap,isFlow,measurePair}={}){
+export function applyGrid(source,page,layout,{wrap,isFlow,measurePair,reflow}={}){
  const gen=populatedMixed(source,page);if(gen&&typeof measurePair==='function'){const f=frames(layout),rr=regions(layout),same=rr.length===gen.rows.length&&rr.every((r,j)=>r.weights.length===gen.rows[j].cells.length);let rows=gen.rows;if(!same){rows=rr.map(r=>({cells:r.weights.map(()=>[]),weights:r.weights.slice(),gutter:r.gutter,want:0}));let k=0,y=f[0].y;for(let i of gen.rows.flatMap(r=>r.cells.flat())){while(k<f.length){let q=f[k],u=gen.units.get(i),h=u.body?measurePair({...source.items[i],w:q.w}):Math.max(.25,u.box.h);if((u.body||u.box.w+.5<=q.w)&&Number.isFinite(h)&&h>0&&y+h<=q.b-.3){rows[q.r].cells[q.c].push(i);y+=h+layout.gap;break}k++;if(k<f.length)y=f[k].y}assert(k<f.length,'원래 크기를 유지하며 새 구역에 배치할 공간이 부족합니다.')}}return layoutPopulatedMixed(source,page,gen,rows,clone(layout),measurePair,false)}
  const mix=mixedSideInfo(source,page);if(mix&&mix.mode==='pair'&&typeof measurePair==='function')return layoutMixed(source,page,mix,clone(layout),mix.bodyFirst,frames(layout).length===1,measurePair,false);
   const populated=multiRows(source,page);if(populated&&typeof measurePair==='function'){const f=frames(layout),rr=regions(layout),same=rr.length===populated.rows.length&&rr.every((r,j)=>r.weights.length===populated.rows[j].cells.length);let rows=populated.rows;if(!same){rows=rr.map(r=>({cells:r.weights.map(()=>[]),weights:r.weights.slice(),gutter:r.gutter,want:0}));let k=0,y=f[0].y;for(let i of populated.rows.flatMap(r=>r.cells.flat())){while(k<f.length){let q=f[k],h=measurePair({...source.items[i],w:q.w});assert(Number.isFinite(h)&&h>0,'본문 높이 측정이 필요합니다.');if(y+h<=q.b-.3){rows[q.r].cells[q.c].push(i);y+=h+layout.gap;break}k++;if(k<f.length)y=f[k].y}assert(k<f.length,'본문 전체를 새 단에 배치할 공간이 부족합니다. 구역 크기를 조정하세요.')}}return layoutMulti(source,page,populated,rows,clone(layout),measurePair,false)}
@@ -89,6 +91,7 @@ export function applyGrid(source,page,layout,{wrap,isFlow,measurePair}={}){
  const old=m.sheets[page]??m.layout,nextFrames=frames(layout),noteRefs=indexNotes(d,m),hasLocalNotes=anchored.some(n=>n.page===page);if(hasLocalNotes)assert(['landscape','left','right','top','bottom'].every(k=>old[k]===layout[k]),'각주가 연결된 쪽의 용지와 여백은 그대로 유지합니다.');const anchorItems=new Set(noteRefs.order.filter(n=>n.page===page).map(n=>n.index)),anchorGroups=new Set([...anchorItems].map(i=>d.items[i].group).filter(Boolean)),floor=noteFloor(d,m,page,layout,wrap);const baseFlow=isFlow??((e,i)=>!e.kind&&!e.type&&(e.idx===-3||e.data.startsWith('flow:')||itemBlock(d,i)===1));const flow=(e,i)=>!anchorItems.has(i)&&!anchorGroups.has(e.group)&&baseFlow(e,i);
  const selected=d.items.map((e,i)=>({e,i})).filter(({e})=>e.page===page);
  const moving=selected.filter(({e,i})=>flow(e,i));
+ const webStories=new Map();for(let {e}of moving){let id=gridStoryId(e);if(!id||webStories.has(id))continue;assert(canMixedFlow(d,id,gridStoryId),'이 본문은 안전한 연속 구역 편집을 지원하지 않습니다.');webStories.set(id,d.items.filter(x=>gridStoryId(x)===id).map(x=>x.text).join(''))}
  assert(!moving.some(({e})=>e.group&&d.items.some(f=>f.group===e.group&&f.page!==page)),'페이지를 가로지르는 연결 개체는 단독 배치하지 않습니다.');
  assert(!anchored.length||!selected.some(({e})=>e.data?.startsWith('webflow:v1:')),'연속 본문은 기존 연결 구조를 보존해야 합니다. 현재는 독립 문단의 단 편집을 지원합니다.');
  assert(!moving.some(({e})=>e.group&&selected.some(({e:f})=>f.group===e.group&&(f.kind||f.type))),'복합 블록 재조립이 필요합니다.');
@@ -103,6 +106,14 @@ export function applyGrid(source,page,layout,{wrap,isFlow,measurePair}={}){
  }
  let col=0,y=nextFrames[0].y;const pinned=selected.filter(({e,i})=>!flow(e,i)).map(({e})=>e);
  assert(pinned.every(e=>e.x>=0&&e.y>=0&&e.x+e.w<=dims(layout).w+.01&&e.y+e.h<=dims(layout).h+.01),'자유배치 객체가 새 페이지 바깥으로 나갑니다.');
+ if(webStories.size===1&&moving.every(({e})=>!!gridStoryId(e))&&typeof reflow==='function'){
+   const [id,text]=webStories.entries().next().value,other=d.items.filter(e=>gridStoryId(e)!==id);
+   m.sheets[page]=clone(layout);d.tail=serializeDocumentMeta(d,m);
+   const candidate=openGyo(serializeGyo(d)),result=reflow(candidate,id,text);
+   const output=openGyo(serializeGyo(result));assert(canMixedFlow(output,id,gridStoryId)&&output.items.filter(e=>gridStoryId(e)===id).map(e=>e.text).join('')===text,'연속 본문의 원문 또는 편집 상태가 달라져 취소했습니다.');
+   assert(JSON.stringify(output.items.filter(e=>gridStoryId(e)!==id))===JSON.stringify(other),'구역 변경 중 고정 개체가 달라져 취소했습니다.');
+   sameNotes(anchored,separateGridNotes(output));validatePinnedNotes(output,wrap);return output;
+ }
  if(order.length)assert(typeof wrap==='function','실측 줄배치 함수 필요');
  const oldFrames=frames(old),oldRegions=regions(old),newRegions=regions(layout);
  const sameCells=oldRegions.length===newRegions.length&&oldRegions.every((q,i)=>q.weights.length===newRegions[i].weights.length)&&newRegions.length>1;
@@ -134,7 +145,7 @@ export function applyGrid(source,page,layout,{wrap,isFlow,measurePair}={}){
  for(let {e,i} of order){
    
    if(sameCells){let prior=cellAt(old,e.x+.01,e.y+.01),desired=oldFrames.findIndex(f=>f.r===prior.r&&f.c===prior.c);while(col<desired)assert(next(),'현재 내용이 구획에 들어가지 않습니다.')}
-   let original=e.text.replaceAll('\r',''),pos=0,emitted=false,out=[],group=e.group||++maxGroup;
+   let original=e.text.replaceAll('\r',''),pos=0,emitted=false,out=[],story=gridStoryId(e),group=story?0:e.group||++maxGroup;
    const first=Math.max(2,1.1*e.pt*25.4/72+.25),step=e.step*e.pt*25.4/72;
    do{
      let space=spaceFor(first);assert(space,'현재 내용이 이 쪽에 들어가지 않습니다. 구획 높이 또는 너비를 조정하세요.');
@@ -146,7 +157,7 @@ export function applyGrid(source,page,layout,{wrap,isFlow,measurePair}={}){
      let count=Math.min(rows.length,available),start=pos;
      for(let k=0;k<count;k++){assert(original.slice(pos,pos+rows[k].length)===rows[k],'줄배치 문자 순서 변경');pos+=rows[k].length;if(original[pos]==='\n')pos++}
      assert(pos>start||!original.length,'줄배치 진행 실패');
-     let data=emitted?'flow:continued':e.data==='flow:click'?'':e.data;
+     let data=story?story:emitted?'flow:continued':e.data==='flow:click'?'':e.data;
      out.push({...box,text:original.slice(start,pos),h:Math.max(2,(1.1+(count-1)*e.step)*e.pt*25.4/72+.25),data,group});
      emitted=true;y=pos<original.length?bottom:y+out.at(-1).h+gapFor(i);
    }while(pos<original.length)
@@ -158,9 +169,9 @@ export function applyGrid(source,page,layout,{wrap,isFlow,measurePair}={}){
  for(let i=0;i<d.items.length;i++){let a=merged.has(i)?[]:parts.get(i)??[d.items[i]];remap.set(i,a.map((_,j)=>items.length+j));items.push(...a)}
  assert(items.length<=100000,'개체 한도 초과');
  const indexed=new Set(['GYO_FONT','GYO_BLOCK','GYO_KWORD','GYO_GAP','GYO_TYPO','GYO_SIZED','GYO_FILL_COLUMN','GYO_COLUMN_END','GYO_CELL','GYO_GENOGRAM','GYO_QORD','GYO_QANSWER','GYO_ROLE','GYO_BOOKREF','GYO_TEXT','GYO_TEXT2','GYO_SPARK_CELL']);
- m.other=m.other.flatMap(line=>{let k=line.trimStart().split(/\s+/,1)[0];if(!indexed.has(k))return [line];let match=indexedRecordPattern(k).exec(line);if(!match)return [line];let a=remap.get(Number(match[2]));assert(a,'잘못된 원본 개체 메타데이터');if(!a.length)return [];if(a.length>1&&!['GYO_FONT','GYO_BLOCK','GYO_KWORD','GYO_GAP','GYO_TYPO','GYO_SIZED'].includes(k))bad('분할할 블록의 추가 메타데이터는 원본 엔진 처리가 필요합니다.');return a.map(i=>remapIndexedRecord(line,i))});
+ m.other=m.other.flatMap(line=>{let k=line.trimStart().split(/\s+/,1)[0];if(!indexed.has(k))return [line];let match=indexedRecordPattern(k).exec(line);if(!match)return [line];let a=remap.get(Number(match[2]));assert(a,'잘못된 원본 개체 메타데이터');if(!a.length)return [];if(a.length>1&&!['GYO_FONT','GYO_BLOCK','GYO_KWORD','GYO_GAP','GYO_TYPO','GYO_SIZED'].includes(k))bad('분할할 블록의 추가 메타데이터는 원본 엔진 처리가 필요합니다.');return (k==='GYO_GAP'&&gridStoryId(d.items[Number(match[2])])?[a.at(-1)]:a).map(i=>remapIndexedRecord(line,i))});
  d.items=items;
- m.sheets[page]=clone(layout);d.tail=serializeDocumentMeta(d,m);let output=openGyo(serializeGyo(d));sameNotes(anchored,separateGridNotes(output));validatePinnedNotes(output,wrap);return output
+ m.sheets[page]=clone(layout);d.tail=serializeDocumentMeta(d,m);let output=openGyo(serializeGyo(d));sameNotes(anchored,separateGridNotes(output));validatePinnedNotes(output,wrap);for(let [id,text]of webStories){assert(canMixedFlow(output,id,gridStoryId)&&output.items.filter(e=>gridStoryId(e)===id).map(e=>e.text).join('')===text,'연속 본문의 원문 또는 편집 상태가 달라져 취소했습니다.')}return output
 }
 export function insertLowerText(source,page,text,{wrap,pt=11.5}={}){
  const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d),layout=m.sheets[page]??m.layout,frame=lowerFrame(layout),anchored=separateGridNotes(d,page);

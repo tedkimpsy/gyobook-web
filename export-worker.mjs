@@ -1,3 +1,4 @@
+import {legacyChartPaint,legacyThemePlan,legacyThemeHatchAttributes} from './public/legacy-chart-theme.mjs';
 import {selectivePlainModel} from './public/gyo.mjs';
 import {chartGlyphPrintScript,chartPhysicalMarkup} from './public/chart-glyph-plan.mjs';
 import {physicalFrame,nativeVectorGeometry} from './public/physical-geometry.mjs';
@@ -63,8 +64,9 @@ function runNativeCounsel(bytes,mode,preset,width,group,patch){if(!nativeCounsel
 const typst=process.env.GYO_TYPST||'typst';
 const mm=n=>Number(n.toFixed(5))+'mm',q=JSON.stringify;
 const svgEsc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-function primitive(e,doc=null,index=-1){let special=reportVector(e,{pad:2});if(special)return special;let g=nativeVectorGeometry(e),w=g.w,h=g.h,style=' stroke="'+hex(e.fg)+'" stroke-width="'+e.stroke*25.4/72+'" fill="'+hex(e.bg)+'"',shape='';
+function primitive(e,doc=null,index=-1){let paint=doc&&index>=0&&index<doc.items.length?legacyChartPaint(doc,index):{base:e,decorations:[]};e=paint.base;let special=reportVector(e,{pad:2});if(special)return special;let g=nativeVectorGeometry(e),w=g.w,h=g.h,style=' stroke="'+hex(e.fg)+'" stroke-width="'+e.stroke*25.4/72+'" fill="'+hex(e.bg)+'"',shape='';
  for(const q of g.shapes){let attrs=Object.entries(q.attrs).map(([k,v])=>' '+k+'="'+svgEsc(String(v))+'"').join('');shape+='<'+q.tag+attrs+style+(e.kind===8?' fill-opacity="'+nativePathFillOpacity(e)/100+'"'+(e.data.startsWith('basic-shape:')?' stroke-linecap="round" stroke-linejoin="round"':''):'')+'/>'}
+ for(let d of paint.decorations){let attrs=Object.entries(legacyThemeHatchAttributes(e,d)).map(([k,v])=>' '+k+'="'+svgEsc(String(v))+'"').join('');shape+='<line'+attrs+'/>'}
  let v=doc&&checkVector(doc,index);if(v){let side=Math.min(w,h),q=side/1000;shape+='<path d="'+v.path+'" transform="translate('+((w-side)/2)+' '+((h-side)/2)+') scale('+q+')" fill="none" stroke="#096a60" stroke-width="'+(v.stroke*25.4/72/q)+'" stroke-linecap="round" stroke-linejoin="round"/>'}
 return '<svg xmlns="http://www.w3.org/2000/svg" width="'+(w+4)+'mm" height="'+(h+4)+'mm" viewBox="-2 -2 '+(w+4)+' '+(h+4)+'" overflow="visible">'+shape+'</svg>'}
 const chrome=discoverBrowser(root);if(chrome&&!process.env.GYO_CHROME)process.env.GYO_CHROME=chrome;
@@ -78,7 +80,7 @@ function renderHtml(bytes,questions=null,trustedProjection=false,wrapMode='auto'
  if(physical)style=style.replace('@page key{size:A4;margin:25mm 20mm 23mm}','@page key{size:210.5mm 297.5mm;margin:25mm 20.5mm 23.5mm 20mm}');let body='',chartRenderCache=new Map(),chartRenderBytes=0,chartSvgId=0,formulaSvgCount=0;
  if(d)for(let pg=0;pg<d.pages;pg++){
   let dim=dimensions(d,pg),shift=physical?.margin||0;if(physical)dim={...dim,w:dim.w+2*shift+.5,h:dim.h+2*shift+.5};style+='@page p'+pg+'{size:'+mm(dim.w)+' '+mm(dim.h)+';margin:0}.p'+pg+'{page:p'+pg+';width:'+mm(dim.w)+';height:'+mm(dim.h)+'}';body+='<section class="sheet p'+pg+'" aria-label="페이지 '+(pg+1)+'">';
-  let items=trustedProjection?d.items:[...d.items,...runningElements(d,pg)];for(let i=0;i<items.length;i++){let e=items[i];if(i<d.items.length&&d.meta.keyMap.has('GYO_DESIGN'))e={...e,fg:headingInk(d,e,i)};if(e.page!==pg||!(e.w>0&&(e.h>0||e.kind===3||e.kind===4)||((e.kind===3||e.kind===4)&&e.h>0)))continue;
+  let items=trustedProjection?d.items:[...d.items,...runningElements(d,pg)],themePlan=legacyThemePlan(d);for(let i=0;i<items.length;i++){let e=i<d.items.length?legacyChartPaint(d,i,themePlan).base:items[i];if(i<d.items.length&&d.meta.keyMap.has('GYO_DESIGN'))e={...e,fg:headingInk(d,e,i)};if(e.page!==pg||!(e.w>0&&(e.h>0||e.kind===3||e.kind===4)||((e.kind===3||e.kind===4)&&e.h>0)))continue;
    // Chromium snaps normal CSS image rectangles to whole paint pixels. Keep the
    // raster at a fixed integer CSS size and apply the exact physical affine transform.
    // This preserves source pixels, alpha, ordering and physical image aspect; genogram
@@ -119,9 +121,9 @@ function securePdf(bytes,opts){
  let dir=fs.mkdtempSync(path.join((process.env.GYO_JOB_TEMP||os.tmpdir()),'gyobook-pdf-options-'));try{let src=path.join(dir,'input.pdf'),dst=path.join(dir,'output.pdf');fs.writeFileSync(src,bytes);let py=process.env.GYO_PYTHON|| (process.platform==='win32'?'python':'python3');let r=spawnSync(py,[path.join(root,'pdf-tools.py'),src,dst],{input:JSON.stringify(opts),encoding:'utf8',timeout:45000,maxBuffer:2e6,windowsHide:true});if(r.status!==0||!fs.existsSync(dst))throw Error('PDF 후처리 실패. 로컬 Python/PyMuPDF 설치 및 출력 옵션을 확인하세요.');return fs.readFileSync(dst)}finally{try{fs.rmSync(dir,{recursive:true,force:true})}catch{}}}
 function printJob(req,j){
  if(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)throw Error('Local origin required');
- if(!j||typeof j.gyo!=='string'||!j.options||!['ordinary','student','teacher','key'].includes(j.edition)||!['auto','keep','adaptive'].includes(j.wrap))throw Error('인쇄 옵션의 형식이 올바르지 않습니다.');
+ if(!j||typeof j.gyo!=='string'||!j.options||!['ordinary','student','teacher','key','workbook-document','workbook-student','workbook-key'].includes(j.edition)||!['auto','keep','adaptive'].includes(j.wrap))throw Error('인쇄 옵션의 형식이 올바르지 않습니다.');
  const opts={...j.options},allowed=['mode','dpi','pages','bleed','crop_marks','watermark','opacity','restrict_copy','restrict_print','distribution','password','profile','watermark_font'];if(Object.keys(opts).some(k=>!allowed.includes(k)))throw Error('지원하지 않는 인쇄 옵션');
- let bytes=Buffer.from(j.gyo,'base64');if(bytes.length>48e6)throw Error('GYO 크기 초과');let source;if(j.edition==='ordinary')source=ordinarySource(bytes,j.wrap,opts.bleed?3:0);else{if(opts.bleed)throw Error('시험지 도련은 별도 검증이 필요합니다.');source={pdf:editionPdf(bytes,j.edition,j.wrap),manifest:null}}if(source.manifest&&opts.mode&&opts.mode!=='live')throw Error('참조 링크가 있는 문서의 래스터/외곽선 출력은 지원하지 않습니다.');let pdf=source.pdf;
+ let bytes=Buffer.from(j.gyo,'base64');if(bytes.length>48e6)throw Error('GYO 크기 초과');let source;if(j.edition==='ordinary')source=ordinarySource(bytes,j.wrap,opts.bleed?3:0);else{if(opts.bleed)throw Error('시험지·워크북 도련은 별도 검증이 필요합니다.');source=j.edition.startsWith('workbook-')?ordinarySource(workbookRun(bytes,j.edition.slice(9)),j.wrap,0):{pdf:editionPdf(bytes,j.edition,j.wrap),manifest:null}}if(source.manifest&&opts.mode&&opts.mode!=='live')throw Error('참조 링크가 있는 문서의 래스터/외곽선 출력은 지원하지 않습니다.');let pdf=source.pdf;
  let dir=fs.mkdtempSync(path.join((process.env.GYO_JOB_TEMP||os.tmpdir()),'gyo-print-job-'));try{
   let src=path.join(dir,'input.pdf'),dst=path.join(dir,'output.pdf');fs.writeFileSync(src,pdf);
   for(let [key,file,suffix,max] of [['profile',j.profile,'.icc',16*1024*1024],['watermark_font',j.font,'.ttf',20*1024*1024]]){if(!opts[key])continue;if(typeof file!=='string')throw Error('선택한 파일 없음');let b=Buffer.from(file,'base64');if(b.length>max||!b.length)throw Error('첨부 파일 크기 오류');if(key==='watermark_font'&&typeof j.fontExt==='string'&&['.ttf','.otf','.ttc'].includes(j.fontExt))suffix=j.fontExt;let f=path.join(dir,key+suffix);fs.writeFileSync(f,b);opts[key]=f}

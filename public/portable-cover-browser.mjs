@@ -1,9 +1,9 @@
 import {openGyo,serializeGyo,nativeTypo} from './gyo.mjs';
 export const COVER_FIELDS=['series','title','subtitle','lead','author','institution','date'];
-const labels=['분류','제목','부제','도입문','글쓴이','발행 기관','날짜'];const mm=25.4/72,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const labels=['시리즈','제목','부제목','소개 문구','글쓴이','발행 기관','발행일'];const mm=25.4/72,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function sizes(base,floor,step){let s=[base];while(base>floor){base=Math.max(floor,base-step);s.push(base)}return s}
 export async function portableCover(raw,nominal,fields,measure,{design,wide=false}={}){
- if(fields==null)return raw;if(!Array.isArray(fields)||fields.length!==7||fields.some(x=>typeof x!=='string'||x.length>500||x.includes('\0'))||!fields[1].trim())throw Error('제목과 표지 입력 형식을 확인하세요.');
+ if(fields==null)return raw;if(!Array.isArray(fields)||fields.length!==7||fields.some(x=>typeof x!=='string'||x.length>500||x.includes('\0')))throw Error('표지 입력 형식을 확인하세요.');if(!fields[1].trim())throw Error('제목을 입력하세요.');
  const d=openGyo(raw),n=openGyo(nominal),work=[],queries=[],makeQ=(id,e,text,pt,w=e.w)=>{let i=d.items.indexOf(e),t=nativeTypo(d,i,e);return{id,text,widthMM:w,pt,step:e.step,font:'Pretendard',weight:Number(t.weight),tracking:parseFloat(t.tracking)||0,align:['left','center','right'][e.align]||'left',wrapMode:'legacy'}};
  for(let [i,k] of COVER_FIELDS.entries()){let e=d.items.find(e=>e.data==='cover:'+k&&e.kind===0),base=n.items.find(e=>e.data==='cover:'+k&&e.kind===0);if(!e||!base)throw Error('표지 텍스트 필드 누락');let text=fields[i];if(design===91&&i===1){work.push({e,base,text,i,special:true});continue}
  let floor=design===91?Math.min(base.pt,i===2?14:i===3?10.75:8.5):Math.min(base.pt,i===1?23:i===3?10.5:i===2?10:8.5),steps=sizes(base.pt,floor,design===91?.25:.5);if(design!==91&&i===1&&steps.at(-1)>18)steps.push(...sizes(steps.at(-1),18,.5).slice(1));let ids=[];for(let j=0;j<steps.length;j++){let id=k+'-'+j;ids.push(id);queries.push(makeQ(id,e,text,steps[j]))}work.push({e,base,text,sizes:steps,ids,i})}

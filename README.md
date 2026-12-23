@@ -1,8 +1,21 @@
-# Gyobook Web / 교재공방 Web R0.4.38.2
+# Gyobook Web / 교재공방 Web R0.4.39
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.39** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.39). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각각 22개 유지. 기존 원본 Windows R54.5와 사용자 GYO는 변경하지 않습니다.
+- **편집/레이아웃:** Rich 본문 상하/페이지 경계 이동, 단일·맞쪽 확대50/100/200%, Home/End 및 선택 서식·원본 복원. GRID680 직접 Ctrl+V, 역방향 Shift 선택, 빈 셀 포함 TSV 행·열 증대, 병합 오류·취소·Undo/Redo·재열기/native PDF. 1·2·3단 구역 변경 시 기존 story 및 고정 요소 유지, 실제 5쪽 170절·18조각/고정개체32와 native strict50개. 그룹 문맥 메뉴 우클릭/Shift+F10, 정렬/복제/삭제/앞뒤, 모바일390px 경계. 보고서 전체 문맥 메뉴와 모든 복합 story는 후속 범위입니다.
+- **표지/차트/상담:** 표지11×5=55 조합의 실제 일곱 필드 저장·native/Web PDF 각각55쪽. TB24–33 색·흑백 테마 10종, 원본475 레코드/2,375 paint/200 hatch, TB30 데이터/행 편집. 상담 preset12 한국어 문구·원본 모델, 대화 120턴 제한 및 실제11쪽 native/Web 텍스트 일치.
+- **고급 PDF:** 일반/시험지12 실제 역할×출력 방식 UI 조합 + 4 DRM 권한 조합 + mixed 이미지 CMYK/AES, 워크북 문서/학생/정답 각 live/outline/raster9개. 전체26개 PDF35쪽, 20개 잘못된 요청 거절. 300DPI 14개 독립적으로 역할 분리된 PDF의 재변환 비교 121,846,872픽셀 차이0. 256-bit AES, 틀린 암호 거절, 복사·인쇄 권한 및 워터마크, ICC bytes 일치/OutputIntent, 실제 3mm bleed와 재단선. 시험지·워크북 bleed는 별도 검증 전 차단합니다. PDF의 권한 제한은 뷰어 준수에 의존하며 화면 캡처를 완전히 막지는 못합니다.
+- **Windows PDF 작업 안전:** 파이썬 표준 ctypes와 Windows SDK Job Object의 원자적 할당(STARTUPINFOEX JOB_LIST), private inherited handle, kill-on-close; 별도 native helper EXE 필요 없음. 기존의 Windows PID 열거/경합 경로를 대체하며 Linux 경로는 동일합니다. 실제 18건 3-way 동시 실행23쪽은 이전/새 엔진 300DPI 200,177,004픽셀 차이0. 정상/취소/응급 중단 후 분리된 child 제거, 기존 PDF 보존, 두 동시 저장 중 한 성공/한 거절, 잘못된 저장위치와 취소 임시 파일0. 일시적 기존 AccessDenied는 당시 보고된 재현이며 별도 동일 표본에서 재현하지 못했습니다. 새 경로가 그 PID 추적 작업 자체를 제거합니다.
+- 실제 추가 검수: 기호4,133개/17분류, 그림16개 드래그·두 테마, 그룹2/5/10, 달력6, 가계도61 벡터 PDF 및 민감표식14 가시성. 115개 인수 기준 상태는 33 verified / 21 verified_limited / 61 partial. 기능 구현율이 아니며 [functional-spec-web-115.csv](functional-spec-web-115.csv) 참조. 실제 Mac, 물리 모니터/IME, 종이 인쇄는 완료되지 않았고 인쇄 시험은 별도입니다.
+
+**Independent Linux final gate:** 916/916 sealed source SHA and canonical1,022 bank, baseline10p, clipping recovery3p, workbook60p, chart42, editing restore7 actual; grid5p and numeric boundaries, context commands, workbook advanced9/16p and six denied, rapid template selection7 PDFs plus invalid9, legacy chart theme10/TB30 data edits, dialogue1/4/120 and counselor12 actual passed. Windows staged smoke10p + clipping3p also passed.
+
+Run the existing Windows or Linux launcher following the installation and Hunspell build instructions below. Optional Typst source/formula features retain their separate requirements; ordinary PDF output does not require Typst. The public repository contains QA review source, not an Electron runtime or a live deployment.
+
+## 이전 버전 / Previous stable review (R0.4.38.2)
 
 **Web R0.4.38.2** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.38.2). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각각 22개 유지. .38은 독립 Linux 좁은 52mm 3단 본문에서 고립된 줄을 발견하여 공개하지 않았습니다. .38.1은 원문 개행을 추가하지 않고 제한된 선택적 줄바꿈 재시도를 보완했으나 편집 취소 복원 오류로 공개하지 않았습니다. .38.2는 선택적 글줄 편집 DIV와 textarea가 동일 최초 원문을 유지하고 Escape로 정확히 복원하도록 수정합니다.
 - **편집 취소:** 실제 한국어 문단90조건 각각 Enter→Backspace→Escape·저장 원문 바이트 정확. 직접 7개 시험에서 356 최근 미확정 입력 복구·Undo·명시적 Save·그룹 Undo/Redo와 첫 줄/스크롤 유지. Windows 1,070 및 Linux 1,065 rAF 표본이며 물리 화면 60FPS/IME 후보창 실측을 의미하지 않습니다.
