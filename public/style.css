@@ -218,3 +218,26 @@ footer .page-view-controls{display:flex;align-items:center;gap:8px}footer .page-
 .native-chart-editor [aria-invalid=true]{border-color:#b94739;box-shadow:0 0 0 2px #b9473930}.rail-bg-toggle[hidden]{display:none!important}.rail-bg-toggle small{font-size:11px;color:#68776d;line-height:1.4}
 
 .geno-draft-status{font-size:13px;line-height:1.4;color:#426356;background:#f0f6f2;border:1px solid #dbe8df;border-radius:6px;padding:8px 10px;margin:10px 0 0}.geno-draft-status[hidden]{display:none}.geno-right input[aria-invalid=true]{border-color:#ad3838;outline:1px solid #ad3838}
+
+.page-transfer-ghost{position:fixed;z-index:110;pointer-events:none;border:1.5px dashed var(--accent);border-radius:2px;background:#35685a16;box-sizing:border-box}.page-transfer-ghost.invalid{border-color:#b34b3e;background:#b34b3e12}
+
+/* Writing uses a caret and short visual guide instead of a free-layout box. */
+.element.text.selected:not(.free):not(.table-range-selected){outline:none;box-shadow:-2px 0 0 #c4d1c8}
+.element.check-item.selected:not(.free){outline:none}
+.element.check-item:not(.free):focus-visible{outline:1px solid #79a18b;outline-offset:2px}
+#workspace:focus{outline:none}
+#workspace:focus-visible{box-shadow:inset 0 0 0 1px #c4d1c8}
+
+.element.text.checkbox-edit-label.selected:has(textarea:focus){outline:none}
+
+.clinical-score-scroll [aria-invalid="true"]{border-color:#b74040!important;outline:1px solid #b74040}.clinical-page-edit{white-space:normal;text-align:left}
+
+.score-shell [aria-invalid="true"]{border-color:#b74040!important;outline:1px solid #b74040}
+
+.slash-native-variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px;padding:8px}.slash-native-variant{display:flex;flex-direction:column;gap:10px;align-items:center;padding:12px;border:1px solid #c5cfcb;border-radius:8px;background:#fff;min-width:0;overflow:auto;max-height:60vh}.slash-native-variant[aria-pressed=true]{border:2px solid #287d60}.slash-native-variant .template-paper{flex:none;pointer-events:none}
+
+.slash-label-dialog{display:grid;gap:12px;justify-items:center}.slash-label-dialog>input{width:min(100%,420px)}.slash-label-dialog .template-paper{position:relative}.slash-label-marker{position:absolute;z-index:4;background:rgba(255,255,255,.9);border:1px dashed #347c64;color:#233731;pointer-events:none;font-size:12px;line-height:1.3;overflow:hidden;display:flex;align-items:center;padding:1px;box-sizing:border-box}
+\n.tracking-placement{display:grid;gap:7px;padding:12px;border:1px solid #dbe8df;border-radius:8px;background:#f8faf9;margin:6px 0 10px}.tracking-placement .placement-notice{margin:0;font-size:13px;line-height:1.5;color:#35554b}.tracking-placement .placement-notice[data-valid="false"]{color:#a44831}.tracking-placement select{min-width:12rem}\n
+.diagram-background-layout{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr);gap:26px;align-items:start}.diagram-background-controls{display:grid;gap:10px;align-content:start}.diagram-background-controls h3{margin:0 0 4px;font-size:14px}.diagram-background-controls button[aria-pressed=true]{background:#e8f3ef;border-color:#89b5a3;color:#155e4d;font-weight:600}.diagram-background-controls input[type=color]{width:100%;height:36px}.diagram-background-controls .hint{line-height:1.55}.diagram-background-layout .visual-preview{overflow:auto;min-height:180px}@media(max-width:740px){.diagram-background-layout{grid-template-columns:1fr;gap:18px}}
+
+.diagram-background-controls input[type=color]{appearance:none;-webkit-appearance:none;padding:5px;border:1px solid #d4dfda;border-radius:8px;background:#fff;cursor:pointer}.diagram-background-controls input[type=color]::-webkit-color-swatch-wrapper{padding:0}.diagram-background-controls input[type=color]::-webkit-color-swatch{border:0;border-radius:4px}.diagram-background-controls input[type=color]::-moz-color-swatch{border:0;border-radius:4px}

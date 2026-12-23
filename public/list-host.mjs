@@ -3,6 +3,16 @@ import {listToken} from './rich-core.mjs';
 import {storyId,newStory,storyItems,canFlow} from './flow-body.mjs';
 import {readDocumentMeta,frames} from './document-meta.mjs';
 import {pageSlots,replaceStory} from './mixed-flow.mjs';
+const checkMetricCache=new Map();
+/** Actual optical center of a representative Hangul first-line glyph, in mm.
+ * alignNativeBaseline draws at baseline = .12em + Latin cap height, both GUI/PDF.
+ * Use stable Hangul glyph metrics rather than the paragraph height or actual string.
+ */
+export function checkOptical(e,text=e.text||'',width=e.w||172){let pt=e.pt||11.5,weight=e.bold?'700':'400',size=pt*96/72,first='가나다라마바사아자차카타파하값첫문장둘째',key=[pt,weight].join('|');
+ if(checkMetricCache.has(key))return checkMetricCache.get(key);let side=pt*25.4/72*.94,center=pt*25.4/72*.48;
+ if(typeof document!=='undefined'){let c=document.createElement('canvas').getContext('2d');c.font=weight+' '+size+'px Pretendard';let h=c.measureText('H'),line=first,max=10000;if(c.measureText(line).width>max){let a='';for(let x of new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(line)){if(c.measureText(a+x.segment).width>max&&a)break;a+=x.segment}line=a||line}let g=c.measureText(line),factor=300/96,cv=document.createElement('canvas'),high=size*factor;cv.width=Math.min(6000,Math.ceil(g.width*factor+high*2));cv.height=Math.ceil(high*3);let cc=cv.getContext('2d',{willReadFrequently:true});cc.font=weight+' '+high+'px Pretendard';cc.textBaseline='alphabetic';let base=high*1.5;cc.fillText(line,high,base);let pixels=cc.getImageData(0,0,cv.width,cv.height).data,sum=0,ys=0;for(let y=0;y<cv.height;y++)for(let k=(y*cv.width)*4+3;k<((y+1)*cv.width)*4;k+=4){let a=pixels[k];sum+=a;ys+=a*(y+.5)}let opt=sum?(ys/sum-base)/factor:-(g.actualBoundingBoxAscent-g.actualBoundingBoxDescent)/2;let x=(.12*size+h.actualBoundingBoxAscent+opt)*25.4/96;if(Number.isFinite(x)&&x>0)center=x;}
+ side=Math.max(1.8,Math.min(6.5,side,center*2+.05));let v={side,dy:center-side/2};if(checkMetricCache.size>512)checkMetricCache.clear();checkMetricCache.set(key,v);return v;
+}
 const fail=m=>{throw Error(m)},clone=d=>openGyo(serializeGyo(d)),seg=new Intl.Segmenter('ko',{granularity:'grapheme'});
 const prefix=t=>/^(?:\u2022|\d{1,6}\.)  /.exec(t)?.[0]??'';
 export const prefixLength=e=>prefix(e?.text??'').length;
@@ -21,7 +31,7 @@ function pack(doc,old,units,measure,target,caret=0,end=caret){
   if(pg>=d.pages&&!meta.sheets[pg]&&meta.sheets[pg-1])meta.sheets[pg]=structuredClone(meta.sheets[pg-1]);
   for(let slot of pageSlots(d,meta,pg,(_,i)=>ids.has(i))){if(pg===anchor.page&&slot.frame<first)continue;let y=pg===anchor.page&&slot.frame===first?Math.max(anchor.y,slot.y):slot.y;
    while(current<units.length&&y<slot.b-.01){let u=units[current],e=u.e,level=u.level??0,x=slot.x+level*6,w=slot.w-level*6;if(w<15)break;let h=measure(remaining,w,e.pt,e.step,e.bold),part=remaining,consumed=remaining.length;
-    if(u.kind==='check'){let labelW=w-8.5;if(labelW<12)break;h=Math.max(7,measure(remaining,labelW,e.pt,e.step,e.bold));if(y+h>slot.b+.001)break;let g=u.group,firstIndex=result.length;result.push(makeItem({...e,page:pg,x,y:y+(h-5.5)/2,w:5.5,h:5.5,kind:1,fg:0x096a60,bg:0xffffff,group:g,idx:0,data:'',text:'',align:0}),makeItem({...e,page:pg,x:x+8.5,y,w:labelW,h,kind:0,bg:-1,group:g,idx:0,data:'',text:remaining}));checkRows.push(firstIndex,firstIndex+1);if(current===target)targetOutput=firstIndex;
+    if(u.kind==='check'){let labelW=w-8.5;if(labelW<12)break;h=Math.max(7,measure(remaining,labelW,e.pt,e.step,e.bold));if(y+h>slot.b+.001)break;let g=u.group,firstIndex=result.length,m=checkOptical(e,remaining,labelW);result.push(makeItem({...e,page:pg,x,y:y+m.dy,w:m.side,h:m.side,kind:1,fg:0x096a60,bg:0xffffff,group:g,idx:0,data:'',text:'',align:0}),makeItem({...e,page:pg,x:x+8.5,y,w:labelW,h,kind:0,bg:-1,group:g,idx:0,data:'',text:remaining}));checkRows.push(firstIndex,firstIndex+1);if(current===target)targetOutput=firstIndex;
     }else{
      if(y+h>slot.b+.001){if(u.kind!=='body')break;let ends=Array.from(seg.segment(remaining),q=>q.index+q.segment.length);let lo=0,hi=ends.length;while(lo<hi){let mid=Math.ceil((lo+hi)/2);if(measure(remaining.slice(0,ends[mid-1]),w,e.pt,e.step,e.bold)<=slot.b-y-.25)lo=mid;else hi=mid-1}if(!lo)break;consumed=ends[lo-1];if(consumed<remaining.length&&!/\s/.test(remaining[consumed])&&!/\s/.test(remaining[consumed-1])){let prev=remaining.slice(0,consumed).search(/\s\S*$/);if(prev>=0&&consumed-prev<25)consumed=prev+1}part=remaining.slice(0,consumed);h=measure(part,w,e.pt,e.step,e.bold)}
      if(!Number.isFinite(h)||h<=0||y+h>slot.b+.001)break;let k=result.length;result.push(makeItem({...e,page:pg,x,y,w,h,text:part}));if(current===target&&targetOutput<0){let off=u.text.length-remaining.length;if(caret<=off+consumed){targetOutput=k;caret=Math.max(0,caret-off);end=Math.max(caret,Math.min(part.length,end-off))}}
@@ -46,7 +56,7 @@ export function listKey(doc,i,value,a,b,key,shift,measure){if(!plainList(doc.ite
  else if(key==='Backspace'&&a===b&&a<=len){if(u.level>0){u.level--;caret=end=len}else if(j>0&&r.units[j-1].kind==='list'&&listToken(r.units[j-1].e)===t){let prev=r.units[j-1];caret=end=prev.text.length;prev.text+=value.slice(len);prev.e.text=prev.text;r.units.splice(j,1);renumber(r.units,j,t,n+1,-1);j--}else{r.units[j]=body(u.e,value.slice(len));caret=end=0}}
  else return null;return pack(d,r.old,r.units,measure,j,caret,end)}
 export function relayoutList(doc,i,measure){if(!plainList(doc.items[i])||!plain(doc,i))return doc;let r=run(doc,i);return pack(doc,r.old,r.units,measure,r.current,prefixLength(doc.items[i])).doc}
-export function makeCheckbox(doc,pos,group){let i=doc.items.length,side=5.5;let d={...doc,items:[...doc.items,makeItem({...pos,kind:1,w:side,h:side,fg:0x096a60,bg:0xffffff,group,idx:0}),makeItem({...pos,x:pos.x+side+3,w:pos.w-side-3,h:Math.max(7,side),text:'확인할 내용',group,idx:0})]};d.tail+='\nGYO_BLOCK '+i+' 108 0 100 -1\nGYO_BLOCK '+(i+1)+' 108 0 100 -1\n';d.meta=tailInfo(d.tail);return{doc:clone(d),index:i}}
+export function makeCheckbox(doc,pos,group){let i=doc.items.length,m=checkOptical(makeItem(pos),'확인할 내용',pos.w-8.5),side=m.side;let d={...doc,items:[...doc.items,makeItem({...pos,y:pos.y+m.dy,kind:1,w:side,h:side,fg:0x096a60,bg:0xffffff,group,idx:0}),makeItem({...pos,x:pos.x+side+3,w:pos.w-side-3,h:Math.max(7,side),text:'확인할 내용',group,idx:0})]};d.tail+='\nGYO_BLOCK '+i+' 108 0 100 -1\nGYO_BLOCK '+(i+1)+' 108 0 100 -1\n';d.meta=tailInfo(d.tail);return{doc:clone(d),index:i}}
 
 /** Native GYO_BLOCK 108: one rectangle and one ordinary label, same group. */
 export function checkboxPair(d,i){
@@ -80,7 +90,7 @@ function checkUnits(d,pairs,tail,units,target,caret,measure){
     if(!Number.isFinite(h)||h<=0)fail('체크박스 높이를 계산할 수 없습니다.');if(y+h>slot.b+.001)break;
     if(later&&(pg>later.page||pg===later.page&&y+h>later.y+.001))fail('다음 개체와 순서를 유지하려면 체크박스 아래 공간을 먼저 확보하세요.');
     let k=result.length,g=u.group??p.label.group;
-    result.push(makeItem({...p.shape,page:pg,x,y:y+(h-p.shape.h)/2,group:g,align:u.align??p.shape.align,raw:undefined,original:undefined}),makeItem({...p.label,page:pg,x:x+p.shape.w+gap,y,w,h,group:g,text:u.text,raw:undefined,original:undefined}));
+    let m=checkOptical(p.label,u.text,w);result.push(makeItem({...p.shape,page:pg,x,y:y+m.dy,w:m.side,h:m.side,group:g,align:u.align??p.shape.align,raw:undefined,original:undefined}),makeItem({...p.label,page:pg,x:x+p.shape.w+gap,y,w,h,group:g,text:u.text,raw:undefined,original:undefined}));
     metadata.push([k,p.lines[0]],[k+1,p.lines[1]]);if(at===target)targetOutput=k+1;at++;y+=h+1;
    }
    if(at>=units.length)break;

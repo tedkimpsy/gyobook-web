@@ -65,6 +65,16 @@ function moveBy(d,ss,dx,dy){for(const i of ss){d.items[i].x+=dx;d.items[i].y+=dy
 export function moveSelection(d,ids,page,dx,dy){
  const ss=selection(d,ids,page);safe(d,ss);const b=bounds(d,ss),p=dimensions(d,page),x=clone(d);moveBy(x,ss,Math.max(-b.l,Math.min(p.w-b.r,dx)),Math.max(-b.t,Math.min(p.h-b.b,dy)));return result(x,ss);
 }
+// Transfer preserves source indices, native group identity and unanchored metadata.
+export function transferSelection(d,ids,from,to,x,y){
+ const ss=selection(d,ids,from);safe(d,ss);
+ if(!Number.isInteger(to)||to<0||to>=d.pages||to===from)fail('이동할 다른 쪽을 선택하세요.');
+ if(['GYO_NOTE','GYO_BOOKREF','GYO_EXAM','GYO_TEACHER_PAGE','GYO_GRID','GYO_MASTER','GYO_FOOTER'].some(k=>d.meta.keyMap.has(k)))fail('연결된 문서 구조에서는 쪽 간 개체 이동을 지원하지 않습니다.');
+ if(rows(d).some(r=>!indexed.has(r.k)&&!global.has(r.k)))fail('알 수 없는 문서 정보가 있어 쪽 간 이동을 제한합니다.');
+ if(ss.some(i=>{const e=d.items[i];return e.kind===5||e.kind>8||e.data&&!e.data.startsWith('basic-shape:')||itemBlock(d,i)>0||(!e.kind&&itemBlock(d,i)!==-1)||itemRows(d,i).has('GYO_GAP')}))fail('일반 자유 배치 도형 또는 분리된 텍스트 상자만 다른 쪽으로 이동할 수 있습니다.');
+ const b=bounds(d,ss),p=dimensions(d,to);if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||x+b.w>p.w+.001||y+b.h>p.h+.001)fail('개체 전체가 대상 쪽 안에 들어가도록 놓으세요.');
+ const o=clone(d);for(const i of ss){const e=o.items[i];e.page=to;e.x=x+(e.x-b.l);e.y=y+(e.y-b.t);checkGeometry(o,e)}return result(o,ss);
+}
 export function alignSelection(d,ids,page,mode){
  const ss=selection(d,ids,page);safe(d,ss);const us=units(d,ss);if(us.length<2)fail('서로 다른 두 개 이상의 개체/그룹 선택');const a=bounds(d,ss),x=clone(d);
  for(const u of us){let b=bounds(d,u),dx=0,dy=0;if(mode==='left')dx=a.l-b.l;else if(mode==='hcenter')dx=(a.l+a.r-b.l-b.r)/2;else if(mode==='right')dx=a.r-b.r;else if(mode==='top')dy=a.t-b.t;else if(mode==='vcenter')dy=(a.t+a.b-b.t-b.b)/2;else if(mode==='bottom')dy=a.b-b.b;else fail('지원하지 않는 정렬');moveBy(x,u,dx,dy);}return result(x,ss);

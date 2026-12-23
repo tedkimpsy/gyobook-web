@@ -1,0 +1,277 @@
+id,label,route,found,enabledBlank,test
+28510,T41 구판용 사본 저장,host,True,False,rendered menu/capability only
+824,도해,cascade,True,True,rendered menu/capability only
+806,데이터 차트,cascade,True,True,rendered menu/capability only
+28503,검사·척도,cascade,True,True,rendered menu/capability only
+102,본문,host,True,True,rendered menu/capability only
+100,단원 제목,host,True,True,rendered menu/capability only
+101,소제목,host,True,True,rendered menu/capability only
+904,작은 제목,host,True,True,rendered menu/capability only
+905,세부 제목,host,True,True,rendered menu/capability only
+807,제목과 내용,,True,True,rendered menu/capability only
+900,글머리 기호 목록,host,True,True,rendered menu/capability only
+901,번호 매기기 목록,host,True,True,rendered menu/capability only
+108,체크 항목,host,True,True,rendered menu/capability only
+109,실선 삽입,host,True,True,rendered menu/capability only
+902,이모지,host,True,True,rendered menu/capability only
+916,단 나누기,host,True,True,rendered menu/capability only
+914,그림 캡션,host,True,True,rendered menu/capability only
+915,표 캡션,host,True,True,rendered menu/capability only
+936,수식 넣기,host,True,True,rendered menu/capability only
+941,그림·표 참조,host,True,True,rendered menu/capability only
+942,각주 추가,host,True,True,rendered menu/capability only
+943,미주 추가,host,True,True,rendered menu/capability only
+944,주석 편집,host,True,True,rendered menu/capability only
+938,장 추가 · 원고 합치기,host,True,True,rendered menu/capability only
+939,이 장을 앞으로,host,True,True,rendered menu/capability only
+940,이 장을 뒤로,host,True,True,rendered menu/capability only
+906,링크,host,True,True,rendered menu/capability only
+907,웹 카드,host,True,True,rendered menu/capability only
+908,목차,host,True,True,rendered menu/capability only
+31,그림 삽입,host,True,True,rendered menu/capability only
+33,쪽 설정,host,True,True,rendered menu/capability only
+796,작은 제목 + 본문,host,True,True,rendered menu/capability only
+797,작은 제목 + 글머리 목록,host,True,True,rendered menu/capability only
+798,세부 제목 + 본문,host,True,True,rendered menu/capability only
+799,세부 제목 + 글머리 목록,host,True,True,rendered menu/capability only
+393,보기 도구,host,True,True,rendered menu/capability only
+394,눈금자 켜기·끄기,host,True,True,rendered menu/capability only
+395,점선 격자 켜기·끄기,host,True,True,rendered menu/capability only
+396,중앙 안내선 켜기·끄기,host,True,True,rendered menu/capability only
+397,여백 안내선 켜기·끄기,host,True,True,rendered menu/capability only
+398,눈금 원점 변경,host,True,True,rendered menu/capability only
+379,머리말·꼬리말 설정,host,True,True,rendered menu/capability only
+80,쪽 서식 · 표지,host,True,True,rendered menu/capability only
+28030,표 만들기,host,True,True,rendered menu/capability only
+28031,표 디자인,host,True,False,rendered menu/capability only
+28040,가계도 마법사,host,True,True,rendered menu/capability only
+28020,맞쪽 보기,host,True,True,rendered menu/capability only
+28021,문서 한눈에 보기,host,True,True,rendered menu/capability only
+28800,그룹 묶기,host,True,False,rendered menu/capability only
+28801,그룹 풀기,host,True,False,rendered menu/capability only
+28050,잡지형 배치,host,True,True,rendered menu/capability only
+28051,하단 전폭에 넣기,host,True,True,rendered menu/capability only
+28060,페이지 서식,host,True,True,rendered menu/capability only
+88,블록 활용 예제,host,True,True,rendered menu/capability only
+4319,기본 도형,cascade,True,True,rendered menu/capability only
+110,사각형,template,True,True,rendered menu/capability only
+111,원·타원,template,True,True,rendered menu/capability only
+4320,둥근 사각형,template,True,True,rendered menu/capability only
+4321,삼각형,template,True,True,rendered menu/capability only
+4322,직각삼각형,template,True,True,rendered menu/capability only
+4323,마름모,template,True,True,rendered menu/capability only
+4324,평행사변형,template,True,True,rendered menu/capability only
+4325,육각형,template,True,True,rendered menu/capability only
+4326,오각형,template,True,True,rendered menu/capability only
+4327,별,template,True,True,rendered menu/capability only
+4328,십자,template,True,True,rendered menu/capability only
+4329,말풍선,template,True,True,rendered menu/capability only
+4330,직선,template,True,True,rendered menu/capability only
+4331,한쪽 화살표,template,True,True,rendered menu/capability only
+4332,양방향 화살표,template,True,True,rendered menu/capability only
+4333,텍스트 상자,template,True,True,rendered menu/capability only
+969,차트 마법사,host,True,True,rendered menu/capability only
+1601,막대,host,True,True,rendered menu/capability only
+1602,그룹형 막대,host,True,True,rendered menu/capability only
+1603,누적 막대,host,True,True,rendered menu/capability only
+1604,롤리팝,host,True,True,rendered menu/capability only
+1605,덤벨·갭,host,True,True,rendered menu/capability only
+1606,불릿,host,True,True,rendered menu/capability only
+1607,레이더,host,True,True,rendered menu/capability only
+1608,선,host,True,True,rendered menu/capability only
+1609,영역,host,True,True,rendered menu/capability only
+1610,누적 영역,host,True,True,rendered menu/capability only
+1611,슬로프,host,True,True,rendered menu/capability only
+1612,스파크라인,host,True,True,rendered menu/capability only
+1613,스트림,host,True,True,rendered menu/capability only
+1614,히스토그램,host,True,True,rendered menu/capability only
+1615,커널 밀도 (KDE),host,True,True,rendered menu/capability only
+1616,박스,host,True,True,rendered menu/capability only
+1617,바이올린,host,True,True,rendered menu/capability only
+1618,리지라인,host,True,True,rendered menu/capability only
+1619,로렌츠,host,True,True,rendered menu/capability only
+1620,산점도,host,True,True,rendered menu/capability only
+1621,버블,host,True,True,rendered menu/capability only
+1622,히트맵,host,True,True,rendered menu/capability only
+1623,페어 플롯,host,True,True,rendered menu/capability only
+1624,파이,host,True,True,rendered menu/capability only
+1625,도넛,host,True,True,rendered menu/capability only
+1626,트리맵,host,True,True,rendered menu/capability only
+1627,와플,host,True,True,rendered menu/capability only
+1628,발산형 리커트,host,True,True,rendered menu/capability only
+1629,생키,host,True,True,rendered menu/capability only
+1630,네트워크,host,True,True,rendered menu/capability only
+1631,코드 (Chord),host,True,True,rendered menu/capability only
+1632,워드 클라우드,host,True,True,rendered menu/capability only
+1634,경로,host,True,True,rendered menu/capability only
+1635,단계구분도,host,True,True,rendered menu/capability only
+1636,카토그램,host,True,True,rendered menu/capability only
+1637,점 밀도 지도,host,True,True,rendered menu/capability only
+1638,NPS 미터,host,True,True,rendered menu/capability only
+1639,통증 시각상사척도 (VAS),host,True,True,rendered menu/capability only
+1640,얼굴 통증 척도 · DVPRS 원본(영문),host,True,True,rendered menu/capability only
+1641,리커트 설문 문항,host,True,True,rendered menu/capability only
+1642,PHQ-9 · GAD-7 치료 경과,host,True,True,rendered menu/capability only
+818,교재 블록 미리보기,host,True,True,rendered menu/capability only
+630,주장과 근거 · 여백 주석,template,True,True,rendered menu/capability only
+631,관찰과 해석,template,True,True,rendered menu/capability only
+632,단계별 풀이,template,True,True,rendered menu/capability only
+633,대화와 해설,template,True,True,rendered menu/capability only
+634,개념과 반례,template,True,True,rendered menu/capability only
+635,과정 시간선,template,True,True,rendered menu/capability only
+825,도해 갤러리,host,True,True,rendered menu/capability only
+86,마인드맵,host,True,True,rendered menu/capability only
+28044,간편 가계도,host,True,True,rendered menu/capability only
+28779,상담 장면 만들기,host,True,True,rendered menu/capability only
+1633,의사결정 나무 마법사,host,True,True,rendered menu/capability only
+636,여정 지도 · 가로,template,True,True,rendered menu/capability only
+637,여정 지도 · 세로,template,True,True,rendered menu/capability only
+638,필터 · 직선,template,True,True,rendered menu/capability only
+639,빙산 · 관찰과 질문,template,True,True,rendered menu/capability only
+640,도약,template,True,True,rendered menu/capability only
+641,오르막,template,True,True,rendered menu/capability only
+642,전환점,template,True,True,rendered menu/capability only
+643,징검다리,template,True,True,rendered menu/capability only
+644,눈덩이 효과,template,True,True,rendered menu/capability only
+645,맞물리는 블록,template,True,True,rendered menu/capability only
+646,퍼즐,template,True,True,rendered menu/capability only
+647,피라미드,template,True,True,rendered menu/capability only
+648,굽어지는 경로,template,True,True,rendered menu/capability only
+649,진자,template,True,True,rendered menu/capability only
+650,프리즘,template,True,True,rendered menu/capability only
+651,양파 층위,template,True,True,rendered menu/capability only
+652,측정 눈금,template,True,True,rendered menu/capability only
+653,저글링,template,True,True,rendered menu/capability only
+654,두 고리,template,True,True,rendered menu/capability only
+655,구덩이,template,True,True,rendered menu/capability only
+656,엮인 가닥,template,True,True,rendered menu/capability only
+657,카운트다운,template,True,True,rendered menu/capability only
+658,원형 순환,template,True,True,rendered menu/capability only
+659,병목,template,True,True,rendered menu/capability only
+660,건축 구조,template,True,True,rendered menu/capability only
+661,성장,template,True,True,rendered menu/capability only
+662,맞교환 저울,template,True,True,rendered menu/capability only
+663,부담과 이득,template,True,True,rendered menu/capability only
+664,풍경 여정,template,True,True,rendered menu/capability only
+665,지지적–표현적 치료 연속선,template,True,True,rendered menu/capability only
+666,치료 틀,template,True,True,rendered menu/capability only
+667,변화의 층위,template,True,True,rendered menu/capability only
+668,임상 자료와 복수의 정신역동적 가설,template,True,True,rendered menu/capability only
+669,갈등의 삼각형과 사람의 삼각형,template,True,True,rendered menu/capability only
+670,갈등과 결핍,template,True,True,rendered menu/capability only
+671,개입 선택의 차원,template,True,True,rendered menu/capability only
+672,해석의 확장,template,True,True,rendered menu/capability only
+673,한 회기 안의 치료 과정,template,True,True,rendered menu/capability only
+674,치료적 이자관계,template,True,True,rendered menu/capability only
+675,역동적 초점의 형성,template,True,True,rendered menu/capability only
+676,훈습의 반복 과정,template,True,True,rendered menu/capability only
+677,치료동맹의 균열과 회복,template,True,True,rendered menu/capability only
+678,반복되는 관계 순환,template,True,True,rendered menu/capability only
+679,치료자의 내적 작업과 대화,template,True,True,rendered menu/capability only
+681,거시적·미시적 치료 과정,template,True,True,rendered menu/capability only
+682,50분 회기 세부 시간선,template,True,True,rendered menu/capability only
+683,대상관계와 자기심리학,template,True,True,rendered menu/capability only
+684,상연의 순환,template,True,True,rendered menu/capability only
+685,성격 유형과 성격 조직,template,True,True,rendered menu/capability only
+686,관계적 정신분석의 분석 단위,template,True,True,rendered menu/capability only
+687,통합적 치료의 세 차원,template,True,True,rendered menu/capability only
+688,중첩된 치료 과정,template,True,True,rendered menu/capability only
+689,안아주기와 담아내기,template,True,True,rendered menu/capability only
+690,치료동맹의 변화 곡선 · 점 편집,template,True,True,rendered menu/capability only
+691,마주 앉은 상담 대화,template,True,True,rendered menu/capability only
+692,대화와 해설 · 상담 삽화,template,True,True,rendered menu/capability only
+693,대화와 생각,template,True,True,rendered menu/capability only
+694,집단상담 대화,template,True,True,rendered menu/capability only
+695,부부상담 대화,template,True,True,rendered menu/capability only
+696,가족상담 대화,template,True,True,rendered menu/capability only
+103,용어와 설명,host,True,True,rendered menu/capability only
+104,비교표,host,True,True,rendered menu/capability only
+105,사례와 요약,host,True,True,rendered menu/capability only
+106,회색 참고란,host,True,True,rendered menu/capability only
+71,상태 선택,host,True,True,rendered menu/capability only
+72,지표별 점수표,host,True,True,rendered menu/capability only
+73,주요 특징,host,True,True,rendered menu/capability only
+74,보고서 머리말,host,True,True,rendered menu/capability only
+75,단계별 설명,host,True,True,rendered menu/capability only
+76,인용구,host,True,True,rendered menu/capability only
+77,유형 요약,host,True,True,rendered menu/capability only
+78,콜아웃,host,True,True,rendered menu/capability only
+794,콜아웃 설정,host,True,True,rendered menu/capability only
+951,정답·해설 배치,host,True,False,rendered menu/capability only
+41,5지선다형,template,True,True,rendered menu/capability only
+42,OX형,template,True,True,rendered menu/capability only
+43,빈칸 채우기,template,True,True,rendered menu/capability only
+44,단답형,template,True,True,rendered menu/capability only
+45,서술형,template,True,True,rendered menu/capability only
+46,문제와 답안선,template,True,True,rendered menu/capability only
+130,제시문 5지선다,template,True,True,rendered menu/capability only
+131,ㄱ·ㄴ·ㄷ 조합형,template,True,True,rendered menu/capability only
+132,복수 정답,template,True,True,rendered menu/capability only
+133,짝 연결하기,template,True,True,rendered menu/capability only
+134,순서 배열,template,True,True,rendered menu/capability only
+135,자료 읽기 단답형,template,True,True,rendered menu/capability only
+136,항목 분류,template,True,True,rendered menu/capability only
+137,내용 일치 판단,template,True,True,rendered menu/capability only
+138,문장 삽입,template,True,True,rendered menu/capability only
+139,오류 바로잡기,template,True,True,rendered menu/capability only
+1001,장 제목과 부제,template,True,True,rendered menu/capability only
+1002,장 목차,template,True,True,rendered menu/capability only
+1003,정의와 범위,template,True,True,rendered menu/capability only
+1004,항목과 설명,template,True,True,rendered menu/capability only
+1006,수치와 해석,template,True,True,rendered menu/capability only
+1012,체크리스트,template,True,True,rendered menu/capability only
+1034,인용구 전용,template,True,True,rendered menu/capability only
+1039,두 개조식 카드와 요점,template,True,True,rendered menu/capability only
+1040,세 개조식 카드와 요점,template,True,True,rendered menu/capability only
+1007,사례 문단,template,True,True,rendered menu/capability only
+1008,자료 대조표,template,True,True,rendered menu/capability only
+1020,그림 주석,template,True,True,rendered menu/capability only
+1042,구조화 사례 문단,template,True,True,rendered menu/capability only
+1043,사례와 관찰 · 7:3 변형,template,True,True,rendered menu/capability only
+1044,사례 문단 · 2단,template,True,True,rendered menu/capability only
+1005,공통 기준 비교표,template,True,True,rendered menu/capability only
+1023,공통 조건과 차이 비교표,template,True,True,rendered menu/capability only
+1014,공통과 고유,template,True,True,rendered menu/capability only
+1041,왼쪽 이전 → 오른쪽 이후,template,True,True,rendered menu/capability only
+1047,2×2 매트릭스,template,True,True,rendered menu/capability only
+1048,3×3 매트릭스,template,True,True,rendered menu/capability only
+1009,직선 시간선,template,True,True,rendered menu/capability only
+1010,세로 직선 시간선,template,True,True,rendered menu/capability only
+1017,조건 분기,template,True,True,rendered menu/capability only
+1022,작업 순서도,template,True,True,rendered menu/capability only
+1035,기록 확인 시간선,template,True,True,rendered menu/capability only
+1036,상황·제약·결정,template,True,True,rendered menu/capability only
+1011,관계 도식,template,True,True,rendered menu/capability only
+1013,분류 위계,template,True,True,rendered menu/capability only
+1015,교차 좌표,template,True,True,rendered menu/capability only
+1016,되먹임,template,True,True,rendered menu/capability only
+1018,두 근거의 종합,template,True,True,rendered menu/capability only
+1019,포함 관계,template,True,True,rendered menu/capability only
+1021,결합형 · A + B = AB,template,True,True,rendered menu/capability only
+1037,사각 순환도,template,True,True,rendered menu/capability only
+1038,목적·방법·결과물,template,True,True,rendered menu/capability only
+1024,묶음 막대,template,True,True,rendered menu/capability only
+1025,전후 연결점,template,True,True,rendered menu/capability only
+1026,꺾은선,template,True,True,rendered menu/capability only
+1027,히스토그램,template,True,True,rendered menu/capability only
+1028,산점도,template,True,True,rendered menu/capability only
+1029,상자그림과 개별 점,template,True,True,rendered menu/capability only
+1030,점·신뢰구간,template,True,True,rendered menu/capability only
+1031,열지도,template,True,True,rendered menu/capability only
+1032,100% 누적 막대,template,True,True,rendered menu/capability only
+1033,작은 여러 그래프,template,True,True,rendered menu/capability only
+1045,MMPI-2 타당도·임상 프로파일,template,True,True,rendered menu/capability only
+1052,MMPI-2 프로파일 · 버건디,template,True,True,rendered menu/capability only
+1058,MMPI-2 전체 결과,template,True,True,rendered menu/capability only
+1049,MMPI-A 타당도·임상 프로파일,template,True,True,rendered menu/capability only
+1059,MMPI-A 전체 결과,template,True,True,rendered menu/capability only
+1060,MMPI-A-RF 상위차원·재구성 임상 프로파일,template,True,True,rendered menu/capability only
+1061,MMPI-A-RF 전체 결과,template,True,True,rendered menu/capability only
+1050,MMPI-3 상위차원·재구성 임상,template,True,True,rendered menu/capability only
+1051,MMPI-3 영역별 점수표,template,True,True,rendered menu/capability only
+1056,MMPI-3 상위차원·재구성 임상 프로파일,template,True,True,rendered menu/capability only
+1057,MMPI-3 전체 결과,template,True,True,rendered menu/capability only
+1046,TCI-RS 기질·성격 프로파일,template,True,True,rendered menu/capability only
+1053,K-WISC-V 소검사 점수표·프로파일,template,True,True,rendered menu/capability only
+1054,K-WISC-V 지표점수표·프로파일,template,True,True,rendered menu/capability only
+1055,부모양육태도 검사 프로파일,template,True,True,rendered menu/capability only

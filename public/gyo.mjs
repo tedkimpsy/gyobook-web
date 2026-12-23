@@ -92,10 +92,31 @@ export function parseSocial(text){const sc=new Scanner(text);if(sc.token()!=='SO
 export function encodeSocial(s){let keys=Object.keys(s.options).sort();return ['SOCIAL1 '+s.kind+' '+s.mode+' '+quote(s.title)+' '+quote(s.xLabel)+' '+quote(s.yLabel)+' '+keys.length+' '+s.rows.length,...keys.map(k=>quote(k)+' '+quote(s.options[k])),...s.rows.map(row=>row.length+' '+row.map(quote).join(' '))].join('\n')+'\n'}
 export function addImage(doc,b,mime,w,h,pg,x,y){const n=doc.images.length;doc.images.push({bytes:b,mime});return appendItem(doc,makeItem({page:pg,kind:5,x,y,w,h,data:String(n+1)}))}
 export function hex(c){return c<0?'transparent':'#'+Math.round(c).toString(16).padStart(6,'0').slice(-6)}
+// Append-only placement cannot shift an existing destination object or image ID.
+// Admit only the two native indexed records whose ownership is checked here;
+// keep source, reference, exam, note, role and unknown-metadata guards unchanged.
+function validatePlacementDestExtras(dest){
+ const seen=new Set();
+ for(const row of tailInfo(dest.tail).rows){
+  if(row.k!=='GYO_SIZED'&&row.k!=='GYO_GENOGRAM')continue;
+  const invalid=()=>{throw Error('기존 개체의 크기 또는 가계도 정보가 손상되어 삽입할 수 없습니다. 원본 문서를 확인하세요.')};
+  const pattern=indexedRecordPattern(row.k),match=pattern.exec(row.line);
+  if(!match)invalid();const id=Number(match[2]),key=row.k+':'+id;
+  if(!Number.isSafeInteger(id)||id<0||id>=dest.items.length||seen.has(key))invalid();seen.add(key);
+  const sc=new Scanner(row.line);sc.token();sc.number();
+  if(row.k==='GYO_GENOGRAM'){
+   const item=dest.items[id],image=Number(item.data);let model;
+   try{model=sc.q()}catch{invalid()}
+   if(item.kind!==5||!Number.isSafeInteger(image)||image<1||image>dest.images.length||!/^GYOGEN\t1(?:\r?\n|$)/.test(model))invalid();
+  }
+  sc.skip();if(sc.p!==row.line.length)invalid();
+ }
+}
 export function insertTemplatePage(dest,src,blockPage=null,{forceNew=false}={}){
  if(dest.meta.keyMap.has('GYO_GRID')&&(src.meta.keyMap.has('GYO_TEXT')||src.meta.keyMap.has('GYO_TEXT2')))throw Error('다단 그리드의 부분 글자 서식은 안전하게 출력할 수 없습니다.');
  if((blockPage!==null&&src.pages!==1)||src.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H'].includes(r.k)))throw Error('페이지 삽입을 지원하지 않는 원본입니다.');
- if(dest.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID'].includes(r.k)))throw Error('현재 문서의 고급 조판 속성을 보존하기 위해 새 문서에서 서식을 여세요.');
+ if(dest.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_SIZED','GYO_GENOGRAM'].includes(r.k)))throw Error('현재 문서의 고급 조판 속성을 보존하기 위해 새 문서에서 서식을 여세요.');
+ validatePlacementDestExtras(dest);
  const d=openGyo(serializeGyo(dest));const off=d.items.length,g0=Math.max(0,...d.items.map(e=>e.group)),pg=blockPage===null?(d.items.length||forceNew?d.pages:0):blockPage,io=d.images.length;let dx=0,dy=0;if(blockPage!==null){if(pg<0||pg>=d.pages)throw Error("잘못된 페이지");let l=layout(d,pg),dim=dimensions(d,pg),visible=src.items.filter(e=>e.w>0||e.h>0);let left=Math.min(...visible.map(e=>e.x)),top=Math.min(...visible.map(e=>e.y)),right=Math.max(...visible.map(e=>e.x+e.w)),bottom=Math.max(...visible.map(e=>e.y+e.h)),y=Math.max(l.top,...d.items.filter(e=>e.page===pg&&(e.w>0||e.h>0)).map(e=>e.y+e.h+l.gap));if(right-left>dim.w-l.left-l.right+.01||y+bottom-top>dim.h-l.bottom+.01)throw Error("현재 쪽의 여백이 부족합니다. 페이지 삽입을 선택하세요.");dx=l.left-left;dy=y-top;}if(blockPage===null)d.pages=Math.max(d.pages,pg+src.pages);
  for(let im of src.images)d.images.push(im);
  for(let e of src.items)d.items.push({...e,page:pg+e.page,x:e.x+dx,y:e.y+dy,group:e.group?e.group+g0:0,data:e.kind===5?String(Number(e.data)+io):e.data,raw:undefined,original:undefined});

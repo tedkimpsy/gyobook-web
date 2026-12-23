@@ -1,0 +1,4577 @@
+{
+  "schema": 1,
+  "widthMM": 172,
+  "native": "R54.5",
+  "records": [
+    {
+      "file": "public/slash-native-100.gyo",
+      "nativeId": 100,
+      "variant": "native",
+      "sha256": "c1cf727e6277d1f15fc5eabae8340575f6a227a9616239497fc4449351ff999d",
+      "pages": 1,
+      "items": 3,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 46,
+        "width": 172,
+        "height": 21
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-101.gyo",
+      "nativeId": 101,
+      "variant": "native",
+      "sha256": "5dd979fb454bb4fcc35c061e5aafd47e20f7c8854154cc803906d340d1653021",
+      "pages": 1,
+      "items": 1,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 31.070833333333333,
+        "width": 172,
+        "height": 6.070833333333333
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-102.gyo",
+      "nativeId": 102,
+      "variant": "native",
+      "sha256": "99a987f2775d2744d02c9296e6875b4d3f9a31f1913a40099177e19e53fe70fb",
+      "pages": 1,
+      "items": 1,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 29.71263888888889,
+        "width": 172,
+        "height": 4.71263888888889
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-103.gyo",
+      "nativeId": 103,
+      "variant": "native",
+      "sha256": "d44773a78030f52894c5650a1a8de52e9f7201367a42a9090cdb0a19c284334e",
+      "pages": 1,
+      "items": 8,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 28,
+        "xmax": 191,
+        "ymax": 60,
+        "width": 172,
+        "height": 32
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-104.gyo",
+      "nativeId": 104,
+      "variant": "native",
+      "sha256": "91c97c4c081e19b54681e2973278cd5bc48a6f043b3d1492e9fe6e7a8d51a4e4",
+      "pages": 1,
+      "items": 17,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 77,
+        "width": 172,
+        "height": 52
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-105.gyo",
+      "nativeId": 105,
+      "variant": "native",
+      "sha256": "f3065454be4f92ed07f4b96cce5241d0d179c54adc26c325c936d42527b21901",
+      "pages": 1,
+      "items": 4,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 44.94916666666667,
+        "width": 172,
+        "height": 19.94916666666667
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-106.gyo",
+      "nativeId": 106,
+      "variant": "native",
+      "sha256": "6a8c431debc20ff7189a321f767f090231fbfe8cbfa7d30ae29f6cbb70e7004b",
+      "pages": 1,
+      "items": 3,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 43.75513888888889,
+        "width": 172,
+        "height": 18.755138888888887
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-108.gyo",
+      "nativeId": 108,
+      "variant": "native",
+      "sha256": "c1731204759c421c9323e1366e03af3bcf620711fc9349e22a8075bf3cdebbb2",
+      "pages": 1,
+      "items": 2,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 29.71263888888889,
+        "width": 172,
+        "height": 4.71263888888889
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-109.gyo",
+      "nativeId": 109,
+      "variant": "native",
+      "sha256": "ff55c58691472ed5a272e9d3449c615e192506476a270ca6adc8b4c66121f3f3",
+      "pages": 1,
+      "items": 1,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 25,
+        "width": 172,
+        "height": 0
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-28030.gyo",
+      "nativeId": 28030,
+      "variant": "native",
+      "sha256": "ea8593b535c1c6f04e2dc5333f5a6817976251c0a10ce771c76197cfbea32ea7",
+      "pages": 1,
+      "items": 23,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 60.6,
+        "width": 172,
+        "height": 35.6
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-71.gyo",
+      "nativeId": 71,
+      "variant": "native",
+      "sha256": "aad6c35e0dc3f1a1159f489066144d617e3178d42d0c5d97efef75b68bca6b94",
+      "pages": 1,
+      "items": 28,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 49.4,
+        "width": 172,
+        "height": 24.4
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-72.gyo",
+      "nativeId": 72,
+      "variant": "native",
+      "sha256": "f4ca6619de6fa6bd6d0ba69cc16ea195b1a6c04ab21aeb3d41a21d2a8fb0842c",
+      "pages": 1,
+      "items": 41,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 90,
+        "width": 172,
+        "height": 65
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-73.gyo",
+      "nativeId": 73,
+      "variant": "native",
+      "sha256": "0aa052e99f2f07a5a2a7d5e88ecf4b7d8a24f47393ccb1a41fdaf1e6f82c8bb2",
+      "pages": 1,
+      "items": 12,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 82.923,
+        "width": 172,
+        "height": 57.923
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-74.gyo",
+      "nativeId": 74,
+      "variant": "native",
+      "sha256": "c75b65fbe18ba18e71d4d4e24c1b9495b70789afabe7b7a04b511468a3f59e8f",
+      "pages": 1,
+      "items": 13,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 71.95211111111112,
+        "width": 172,
+        "height": 46.95211111111112
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-75.gyo",
+      "nativeId": 75,
+      "variant": "native",
+      "sha256": "8224a0546cf480a197df03e134e4e4ef652575bff307fac31a0f8df7cae64f31",
+      "pages": 1,
+      "items": 13,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25.4,
+        "xmax": 191,
+        "ymax": 76.92767777777779,
+        "width": 172,
+        "height": 51.52767777777779
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-76.gyo",
+      "nativeId": 76,
+      "variant": "native",
+      "sha256": "338664617fe96e35b527a18af5ad52d034755d0bf8d30da6db5955989b8d1073",
+      "pages": 1,
+      "items": 4,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 55.645805555555555,
+        "width": 172,
+        "height": 30.645805555555555
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-77.gyo",
+      "nativeId": 77,
+      "variant": "native",
+      "sha256": "177b179a7a8c5e06ab142b9d2e85b7c10930db31d8802ce23aee6d44f9a7bfcb",
+      "pages": 1,
+      "items": 21,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 97.18906666666666,
+        "width": 172,
+        "height": 72.18906666666666
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-78.gyo",
+      "nativeId": 78,
+      "variant": "native",
+      "sha256": "25f8ae9a93557a35218c02c6da6002a00daab6ff628ea5332ecc56e6764bd30e",
+      "pages": 1,
+      "items": 5,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 49.468944444444446,
+        "width": 172,
+        "height": 24.468944444444446
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-796.gyo",
+      "nativeId": 796,
+      "variant": "native",
+      "sha256": "5da16a177366b47094155dc4502a6dcddf2b836c45957f11f0c3cfa7f9e1cdee",
+      "pages": 1,
+      "items": 2,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 37.451388888888886,
+        "width": 172,
+        "height": 12.451388888888886
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-797.gyo",
+      "nativeId": 797,
+      "variant": "native",
+      "sha256": "947b14f48f76c8948e20689be3ad781a49453208f47ae45e48ebf6cdd07cf323",
+      "pages": 1,
+      "items": 3,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 43.26402777777778,
+        "width": 172,
+        "height": 18.264027777777777
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-798.gyo",
+      "nativeId": 798,
+      "variant": "native",
+      "sha256": "b3b4085e0ed58de75b98457248311d8987354be2b8796b1e8da78998affe5d90",
+      "pages": 1,
+      "items": 2,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 36.869305555555556,
+        "width": 172,
+        "height": 11.869305555555556
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-native-799.gyo",
+      "nativeId": 799,
+      "variant": "native",
+      "sha256": "610785ae4c1ec4b89573e2d766346fad82b20cceb9a4fb73422d3324891f2dbd",
+      "pages": 1,
+      "items": 3,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 42.68194444444444,
+        "width": 172,
+        "height": 17.68194444444444
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-636-live.gyo",
+      "nativeId": 636,
+      "variant": "live",
+      "code": "V01-live",
+      "canonicalId": "343",
+      "sha256": "825dcd967697f9fd8c3329d40f3b54e257077ff9d04fc0d8c87b2bf0259731c1",
+      "pages": 1,
+      "items": 32,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 22.12727272727273,
+        "ymin": 34.80087272727273,
+        "xmax": 187.87272727272727,
+        "ymax": 118.03636363636365,
+        "width": 165.74545454545455,
+        "height": 83.23549090909091
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-636-old.gyo",
+      "nativeId": 636,
+      "variant": "old",
+      "code": "V01-old",
+      "canonicalId": "344",
+      "sha256": "408d542adbd2c40d987faebf9eb3ecc3f04f080635175ca907a1551122013a03",
+      "pages": 1,
+      "items": 32,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 131.85742444444446,
+        "width": 172,
+        "height": 106.85742444444446
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-637-live.gyo",
+      "nativeId": 637,
+      "variant": "live",
+      "code": "V02-live",
+      "canonicalId": "345",
+      "sha256": "e4df71c1dfe2ab4a097f6a09890fc258df1221372c11e532cb98b3886a586658",
+      "pages": 1,
+      "items": 39,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 26.985981308411212,
+        "ymin": 34.22626168224299,
+        "xmax": 191,
+        "ymax": 218.56308411214954,
+        "width": 164.01401869158877,
+        "height": 184.33682242990653
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-637-old.gyo",
+      "nativeId": 637,
+      "variant": "old",
+      "code": "V02-old",
+      "canonicalId": "346",
+      "sha256": "ccb9ba9b7712f7bb2a650d62beec212a4b3e912599557310c3af561bc0603451",
+      "pages": 1,
+      "items": 38,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 175.07194444444445,
+        "width": 172,
+        "height": 150.07194444444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-638-live.gyo",
+      "nativeId": 638,
+      "variant": "live",
+      "code": "V03-live",
+      "canonicalId": "347",
+      "sha256": "713d5d566b7b21a029dee4acb1911e00bd42b29fac9292154cb58245ae8d3149",
+      "pages": 1,
+      "items": 57,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 34.05658181818182,
+        "xmax": 188.20814982212121,
+        "ymax": 110.03255757575758,
+        "width": 169.20814982212121,
+        "height": 75.97597575757575
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-638-old.gyo",
+      "nativeId": 638,
+      "variant": "old",
+      "code": "V03-old",
+      "canonicalId": "348",
+      "sha256": "ecd2dcf4d1433fa2beee711ac8d5292249f8b7df70628b2b2acf8603d8b16ef4",
+      "pages": 1,
+      "items": 40,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 128.33606,
+        "width": 172,
+        "height": 103.33606
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-639-live.gyo",
+      "nativeId": 639,
+      "variant": "live",
+      "code": "V04-live",
+      "canonicalId": "349",
+      "sha256": "c49e3d812f14d54ddddb9fc821c27ffac6b278ac126ec4d0a11dc0275ae8ca6e",
+      "pages": 1,
+      "items": 20,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 22.12727272727273,
+        "ymin": 35.09900606060606,
+        "xmax": 187.87272727272727,
+        "ymax": 109.17575757575757,
+        "width": 165.74545454545455,
+        "height": 74.07675151515151
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-639-old.gyo",
+      "nativeId": 639,
+      "variant": "old",
+      "code": "V04-old",
+      "canonicalId": "350",
+      "sha256": "4efb4c9d4e1b07e72a1070ed267220d12740792e4e4240d05d5e645af82ccda3",
+      "pages": 1,
+      "items": 34,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 134.76078444444445,
+        "width": 172,
+        "height": 109.76078444444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-640-live.gyo",
+      "nativeId": 640,
+      "variant": "live",
+      "code": "V05-live",
+      "canonicalId": "351",
+      "sha256": "d1067edc7b5e39efb6cbfbd6d5a544bb59559aeda95fbff1158162e9b578f835",
+      "pages": 1,
+      "items": 26,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 22.12727272727273,
+        "ymin": 31.775757575757577,
+        "xmax": 187.87272727272727,
+        "ymax": 116.21212121212122,
+        "width": 165.74545454545455,
+        "height": 84.43636363636364
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-640-old.gyo",
+      "nativeId": 640,
+      "variant": "old",
+      "code": "V05-old",
+      "canonicalId": "352",
+      "sha256": "5c8dfeba19dd2c25cb7ce87686fbd7dd253a54084de94deb9e2cc7f12fd5346e",
+      "pages": 1,
+      "items": 26,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 131.66478444444445,
+        "width": 172,
+        "height": 106.66478444444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-641-live.gyo",
+      "nativeId": 641,
+      "variant": "live",
+      "code": "V06-live",
+      "canonicalId": "353",
+      "sha256": "cddaf0700d76c216ff960872ad3a362a07cdc5d5308d0a36d6fe9f3a0718843e",
+      "pages": 1,
+      "items": 28,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 22.64848484848485,
+        "ymin": 37.96567272727273,
+        "xmax": 187.35151515151517,
+        "ymax": 110.73939393939395,
+        "width": 164.70303030303032,
+        "height": 72.77372121212122
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-641-old.gyo",
+      "nativeId": 641,
+      "variant": "old",
+      "code": "V06-old",
+      "canonicalId": "354",
+      "sha256": "cb6db57eaa5b036579d95087123215dd168bdd49c743aed8f1107858f0de967f",
+      "pages": 1,
+      "items": 40,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 132.14638444444444,
+        "width": 172,
+        "height": 107.14638444444444
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-642-live.gyo",
+      "nativeId": 642,
+      "variant": "live",
+      "code": "V07-live",
+      "canonicalId": "355",
+      "sha256": "13f504ab6b3751d2373af876239ff0c029a5305a5a019efc093c8ef69786c715",
+      "pages": 1,
+      "items": 18,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 22.387878787878787,
+        "ymin": 32.674327272727275,
+        "xmax": 187.6121212121212,
+        "ymax": 109.95757575757577,
+        "width": 165.22424242424242,
+        "height": 77.28324848484849
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-642-old.gyo",
+      "nativeId": 642,
+      "variant": "old",
+      "code": "V07-old",
+      "canonicalId": "356",
+      "sha256": "3c470720927f5225fc34a443d8e9c568f6218660223c357736b8c81520c6a2ff",
+      "pages": 1,
+      "items": 22,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 131.95374444444445,
+        "width": 172,
+        "height": 106.95374444444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-643-live.gyo",
+      "nativeId": 643,
+      "variant": "live",
+      "code": "V08-live",
+      "canonicalId": "357",
+      "sha256": "a434535d2238792ec65fb8af98f5600adb17d33a2773c17ac86de0eb0cfd41da",
+      "pages": 1,
+      "items": 21,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 20.563636363636363,
+        "ymin": 34.54026666666667,
+        "xmax": 189.04545454545453,
+        "ymax": 118.55757575757576,
+        "width": 168.48181818181817,
+        "height": 84.0173090909091
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-643-old.gyo",
+      "nativeId": 643,
+      "variant": "old",
+      "code": "V08-old",
+      "canonicalId": "358",
+      "sha256": "5c224d09add36d1625d37a47b13d9644df85c31b51e2ab6b422bf3b7b0edf265",
+      "pages": 1,
+      "items": 36,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 131.76110444444444,
+        "width": 172,
+        "height": 106.76110444444444
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-644-live.gyo",
+      "nativeId": 644,
+      "variant": "live",
+      "code": "V09-live",
+      "canonicalId": "359",
+      "sha256": "b222e083dd663f8e6b1d7876027a06358703e00ea19d87cff3d4d3fab187898b",
+      "pages": 1,
+      "items": 21,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 22.12727272727273,
+        "ymin": 34.54026666666667,
+        "xmax": 187.87272727272727,
+        "ymax": 110.47878787878788,
+        "width": 165.74545454545455,
+        "height": 75.93852121212122
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-644-old.gyo",
+      "nativeId": 644,
+      "variant": "old",
+      "code": "V09-old",
+      "canonicalId": "360",
+      "sha256": "eabe13121f25b205a5fc33abdf41ccfe45e22277ee74d4a8760d41a0a5058040",
+      "pages": 1,
+      "items": 17,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 116.40493584444445,
+        "width": 172,
+        "height": 91.40493584444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-645-live.gyo",
+      "nativeId": 645,
+      "variant": "live",
+      "code": "V10-live",
+      "canonicalId": "361",
+      "sha256": "a6408f41758e4da9449aedbc5fa79fc76d78456412c3a7338cc3c81a916a45ae",
+      "pages": 1,
+      "items": 12,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 29.163636363636364,
+        "ymin": 35.465939393939394,
+        "xmax": 167.2848484848485,
+        "ymax": 109.43636363636364,
+        "width": 138.12121212121215,
+        "height": 73.97042424242424
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-645-old.gyo",
+      "nativeId": 645,
+      "variant": "old",
+      "code": "V10-old",
+      "canonicalId": "362",
+      "sha256": "96bb36c5412b51cbe523d2fb44dfc37c99c1d9cbb45348bc600f8fbf35266f93",
+      "pages": 1,
+      "items": 28,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 122.59699260444445,
+        "width": 172,
+        "height": 97.59699260444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-646-live.gyo",
+      "nativeId": 646,
+      "variant": "live",
+      "code": "V11-live",
+      "canonicalId": "363",
+      "sha256": "0e3ba2c552fddb2b20d59e2e6c10a7857ce6472933584894f0be1a1b9e6a4a1f",
+      "pages": 1,
+      "items": 21,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 21.866666666666667,
+        "ymin": 34.8384,
+        "xmax": 185.1850941230303,
+        "ymax": 117.51515151515153,
+        "width": 163.31842745636362,
+        "height": 82.67675151515152
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-646-old.gyo",
+      "nativeId": 646,
+      "variant": "old",
+      "code": "V11-old",
+      "canonicalId": "364",
+      "sha256": "f918d6ada11eef695fd242b1be968d95f8244c2a8b235eca62716c07718e987c",
+      "pages": 1,
+      "items": 23,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 126.03698744444446,
+        "width": 172,
+        "height": 101.03698744444446
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-647-live.gyo",
+      "nativeId": 647,
+      "variant": "live",
+      "code": "V12-live",
+      "canonicalId": "365",
+      "sha256": "efe53df62cae35677cb6cfe657262112e72e646ccbf2b6f448bb3a808c72e450",
+      "pages": 1,
+      "items": 17,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 22.387878787878787,
+        "ymin": 36.66264242424242,
+        "xmax": 187.6121212121212,
+        "ymax": 105.26666666666668,
+        "width": 165.22424242424242,
+        "height": 68.60402424242426
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-647-old.gyo",
+      "nativeId": 647,
+      "variant": "old",
+      "code": "V12-old",
+      "canonicalId": "366",
+      "sha256": "e67a9ce257dfe19d326c56bd1f4fdc47d840d8eaba4c50458b8242204dbc1646",
+      "pages": 1,
+      "items": 22,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 116.57697798444445,
+        "width": 172,
+        "height": 91.57697798444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-648-live.gyo",
+      "nativeId": 648,
+      "variant": "live",
+      "code": "V13-live",
+      "canonicalId": "367",
+      "sha256": "6b1d27326eb0a7cc946550e377ceed750761774265664ae3c83c274f6a4aeedb",
+      "pages": 1,
+      "items": 29,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 26.03636363636364,
+        "ymin": 31.306666666666665,
+        "xmax": 177.44848484848487,
+        "ymax": 107.35151515151517,
+        "width": 151.41212121212124,
+        "height": 76.0448484848485
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-648-old.gyo",
+      "nativeId": 648,
+      "variant": "old",
+      "code": "V13-old",
+      "canonicalId": "368",
+      "sha256": "8a012bca2d7b4c90d36e22be95691c756440a9123fda561c662b9539e93539e6",
+      "pages": 1,
+      "items": 48,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 128.10089628444445,
+        "width": 172,
+        "height": 103.10089628444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-649-live.gyo",
+      "nativeId": 649,
+      "variant": "live",
+      "code": "V14-live",
+      "canonicalId": "369",
+      "sha256": "fbf9ea3fc743c7f831bbdd63798b03a7e0369ba35be25968112b133cbf695855",
+      "pages": 1,
+      "items": 14,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 28.381818181818183,
+        "ymin": 34.80087272727273,
+        "xmax": 182.34864913333334,
+        "ymax": 112.31442424242425,
+        "width": 153.96683095151516,
+        "height": 77.51355151515152
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-649-old.gyo",
+      "nativeId": 649,
+      "variant": "old",
+      "code": "V14-old",
+      "canonicalId": "370",
+      "sha256": "7602edb4ce8cb1a3e5e8076a107647b6b82371373314791324a3f2a14eb78fa0",
+      "pages": 1,
+      "items": 15,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 121.81222910222222,
+        "width": 172,
+        "height": 96.81222910222222
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-650-live.gyo",
+      "nativeId": 650,
+      "variant": "live",
+      "code": "V15-live",
+      "canonicalId": "371",
+      "sha256": "ddac02555261931942edc2c5ba5f976c152de075223084f89963abf86b042d72",
+      "pages": 1,
+      "items": 12,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 27.86060606060606,
+        "ymin": 35.32208484848485,
+        "xmax": 181.52286042242423,
+        "ymax": 107.35151515151514,
+        "width": 153.66225436181816,
+        "height": 72.0294303030303
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-650-old.gyo",
+      "nativeId": 650,
+      "variant": "old",
+      "code": "V15-old",
+      "canonicalId": "372",
+      "sha256": "50d59609b6d05216c158addf22b22034b57582eb8419bb902b191f3f1b405cd0",
+      "pages": 1,
+      "items": 45,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 118.37226522222223,
+        "width": 172,
+        "height": 93.37226522222223
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-651-live.gyo",
+      "nativeId": 651,
+      "variant": "live",
+      "code": "V16-live",
+      "canonicalId": "373",
+      "sha256": "0bfe03573aecb261b49fb9dfb1c14cf333f2b6659c016754e9cef81718109bc9",
+      "pages": 1,
+      "items": 25,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 30.206060606060607,
+        "ymin": 32.976630303030305,
+        "xmax": 189.5849787648485,
+        "ymax": 112.30303030303031,
+        "width": 159.37891815878788,
+        "height": 79.3264
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-651-old.gyo",
+      "nativeId": 651,
+      "variant": "old",
+      "code": "V16-old",
+      "canonicalId": "374",
+      "sha256": "2d3425614fe1e65feac1a188043bdd2a65eb50c041f6cf8f6ff722726356a71d",
+      "pages": 1,
+      "items": 28,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 129.73494444444444,
+        "width": 172,
+        "height": 104.73494444444444
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-652-live.gyo",
+      "nativeId": 652,
+      "variant": "live",
+      "code": "V17-live",
+      "canonicalId": "375",
+      "sha256": "8e5f8d24e4a5657d5d68e64439b85555979ae85eab4d89c06b125cb37290615c",
+      "pages": 1,
+      "items": 26,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 34.903030303030306,
+        "xmax": 191,
+        "ymax": 110.0490909090909,
+        "width": 172,
+        "height": 75.1460606060606
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-652-old.gyo",
+      "nativeId": 652,
+      "variant": "old",
+      "code": "V17-old",
+      "canonicalId": "376",
+      "sha256": "5fde169ff42d63dd523c6be0a4d9c86f75f231c90fade56fb2af84968cc5030a",
+      "pages": 1,
+      "items": 40,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 88.14583333333334,
+        "width": 172,
+        "height": 63.14583333333334
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-653-live.gyo",
+      "nativeId": 653,
+      "variant": "live",
+      "code": "V18-live",
+      "canonicalId": "377",
+      "sha256": "25a06e0f5f53d0d4c73654cc01ba028f0104148d09577187b05265cd49b2372c",
+      "pages": 1,
+      "items": 24,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 21.606060606060606,
+        "ymin": 34.64659393939394,
+        "xmax": 188.3939393939394,
+        "ymax": 110.21818181818183,
+        "width": 166.7878787878788,
+        "height": 75.5715878787879
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-653-old.gyo",
+      "nativeId": 653,
+      "variant": "old",
+      "code": "V18-old",
+      "canonicalId": "378",
+      "sha256": "15cd16a56b6aef9d4f38f315e4b348468f8263298cbb1b64f36b0d773fb63e50",
+      "pages": 1,
+      "items": 41,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 134.42366444444443,
+        "width": 172,
+        "height": 109.42366444444443
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-654-live.gyo",
+      "nativeId": 654,
+      "variant": "live",
+      "code": "V19-live",
+      "canonicalId": "379",
+      "sha256": "c21c4c936cd6d24266aa6003dd0b6412f3d6f30308704e71f585ca2c11bcf05c",
+      "pages": 1,
+      "items": 7,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 26.55757575757576,
+        "ymin": 35.657745454545456,
+        "xmax": 182.92121212121214,
+        "ymax": 103.18181818181819,
+        "width": 156.36363636363637,
+        "height": 67.52407272727274
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-654-old.gyo",
+      "nativeId": 654,
+      "variant": "old",
+      "code": "V19-old",
+      "canonicalId": "380",
+      "sha256": "e740dd9fb7c0cc00606e52993420820f99de40a841b7f3046ddec983f1f57eb6",
+      "pages": 1,
+      "items": 11,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 112.41454444444445,
+        "width": 172,
+        "height": 87.41454444444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-655-live.gyo",
+      "nativeId": 655,
+      "variant": "live",
+      "code": "V20-live",
+      "canonicalId": "381",
+      "sha256": "ca038fe8125563f0bcf839a55a7d95b35190be30c0d79d8d2bfa35e7d09f1620",
+      "pages": 1,
+      "items": 13,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 22.12727272727273,
+        "ymin": 35.284557575757574,
+        "xmax": 187.87272727272727,
+        "ymax": 108.65454545454546,
+        "width": 165.74545454545455,
+        "height": 73.36998787878788
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-655-old.gyo",
+      "nativeId": 655,
+      "variant": "old",
+      "code": "V20-old",
+      "canonicalId": "382",
+      "sha256": "e06e06e439d2f8a8c3ec21767a904dc1f79dbe637c11864415c580244096afa2",
+      "pages": 1,
+      "items": 35,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 132.38202444444443,
+        "width": 172,
+        "height": 107.38202444444443
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-656-live.gyo",
+      "nativeId": 656,
+      "variant": "live",
+      "code": "V21-live",
+      "canonicalId": "383",
+      "sha256": "8fee3b5865f23d336e698fa144afabe1f8ee2821fa59aa348ae0d841f3d9541c",
+      "pages": 1,
+      "items": 10,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 25.542140151515152,
+        "ymin": 37.74259393939394,
+        "xmax": 188.67539393939393,
+        "ymax": 109.5041212121212,
+        "width": 163.13325378787877,
+        "height": 71.76152727272726
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-656-old.gyo",
+      "nativeId": 656,
+      "variant": "old",
+      "code": "V21-old",
+      "canonicalId": "384",
+      "sha256": "2a7f70f632674e2692b7ad8b9c811e7270bb25166b9856f033798f15ef277d88",
+      "pages": 1,
+      "items": 28,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 100.25081366444445,
+        "width": 172,
+        "height": 75.25081366444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-657-live.gyo",
+      "nativeId": 657,
+      "variant": "live",
+      "code": "V22-live",
+      "canonicalId": "385",
+      "sha256": "9c522e6ceecfb9d3bae8a25aa7041005a91874459d8f6163822d269bbef2d961",
+      "pages": 1,
+      "items": 26,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 108.936,
+        "width": 172,
+        "height": 83.936
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-657-old.gyo",
+      "nativeId": 657,
+      "variant": "old",
+      "code": "V22-old",
+      "canonicalId": "386",
+      "sha256": "df6b984e8f9e3814089664cf4c75aa6960039bbc8d1e55ba140e62c22032b589",
+      "pages": 1,
+      "items": 37,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 133.84574444444445,
+        "width": 172,
+        "height": 108.84574444444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-658-live.gyo",
+      "nativeId": 658,
+      "variant": "live",
+      "code": "V23-live",
+      "canonicalId": "387",
+      "sha256": "490aabff8828c559a99c5c1f62d45211ecd6c1d48967ea3a9e21a3ce42ac7159",
+      "pages": 1,
+      "items": 20,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 28.12121212121212,
+        "ymin": 34.77272727272727,
+        "xmax": 169.0860528581818,
+        "ymax": 110.0878787878788,
+        "width": 140.96484073696968,
+        "height": 75.31515151515151
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-658-old.gyo",
+      "nativeId": 658,
+      "variant": "old",
+      "code": "V23-old",
+      "canonicalId": "388",
+      "sha256": "dc322228f44fef320d36e4bb2a0647d0d71820e81b41629b8316fe86156fdd88",
+      "pages": 1,
+      "items": 30,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 143.80724484444445,
+        "width": 172,
+        "height": 118.80724484444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-659-live.gyo",
+      "nativeId": 659,
+      "variant": "live",
+      "code": "V24-live",
+      "canonicalId": "389",
+      "sha256": "85f9e083a09632c99493292182545c118aab2c38b8937dddd0f7a965b7eabfe0",
+      "pages": 1,
+      "items": 54,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 23.16969696969697,
+        "ymin": 35.657745454545456,
+        "xmax": 186.830303030303,
+        "ymax": 110.47878787878788,
+        "width": 163.66060606060603,
+        "height": 74.82104242424242
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-659-old.gyo",
+      "nativeId": 659,
+      "variant": "old",
+      "code": "V24-old",
+      "canonicalId": "390",
+      "sha256": "c7b4d7059552fdb3766e9148846ca3931ed3d9f4043323e5291522bb35fa1f82",
+      "pages": 1,
+      "items": 40,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 117.9077,
+        "width": 172,
+        "height": 92.9077
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-660-live.gyo",
+      "nativeId": 660,
+      "variant": "live",
+      "code": "V25-live",
+      "canonicalId": "391",
+      "sha256": "8c395eb56eedf1222e706a97aee445cd975472fa6075f95120269caa62c8e655",
+      "pages": 1,
+      "items": 21,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 28.903030303030306,
+        "ymin": 35.62021818181819,
+        "xmax": 178.7059481175758,
+        "ymax": 108.65454545454546,
+        "width": 149.80291781454548,
+        "height": 73.03432727272727
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-660-old.gyo",
+      "nativeId": 660,
+      "variant": "old",
+      "code": "V25-old",
+      "canonicalId": "392",
+      "sha256": "ef2219ebb9671f5093b4014e9788cb008f032d6eacc2630fed923fcfa9df1357",
+      "pages": 1,
+      "items": 41,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 128.26950444444444,
+        "width": 172,
+        "height": 103.26950444444444
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-661-live.gyo",
+      "nativeId": 661,
+      "variant": "live",
+      "code": "V26-live",
+      "canonicalId": "393",
+      "sha256": "af950dac522a87dd14b825be437e9039c1f4aff8fc4199f1816704d43a5a238f",
+      "pages": 1,
+      "items": 52,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 23.16969696969697,
+        "ymin": 32.81818181818182,
+        "xmax": 186.830303030303,
+        "ymax": 113.09624242424243,
+        "width": 163.66060606060603,
+        "height": 80.27806060606062
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-661-old.gyo",
+      "nativeId": 661,
+      "variant": "old",
+      "code": "V26-old",
+      "canonicalId": "394",
+      "sha256": "50495a393b5b375d52cdfcbfad1a94132546564a1398d8d7bd657aae4b84382e",
+      "pages": 1,
+      "items": 47,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 134.66274444444446,
+        "width": 172,
+        "height": 109.66274444444446
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-662-live.gyo",
+      "nativeId": 662,
+      "variant": "live",
+      "code": "V27-live",
+      "canonicalId": "395",
+      "sha256": "680318fd768f5e1d44c0478c7360b580e3bd5731b4497524952580a16a2e68eb",
+      "pages": 1,
+      "items": 11,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 24.21212121212121,
+        "ymin": 35.88082424242424,
+        "xmax": 185.7878787878788,
+        "ymax": 109.95757575757577,
+        "width": 161.5757575757576,
+        "height": 74.07675151515153
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-662-old.gyo",
+      "nativeId": 662,
+      "variant": "old",
+      "code": "V27-old",
+      "canonicalId": "396",
+      "sha256": "1ec489e2caee8161a12d9a92f034e9f24db772682d520d51c923429e63ce7fe2",
+      "pages": 1,
+      "items": 19,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 124.18622444444443,
+        "width": 172,
+        "height": 99.18622444444443
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-663-live.gyo",
+      "nativeId": 663,
+      "variant": "live",
+      "code": "V28-live",
+      "canonicalId": "397",
+      "sha256": "002bdc9e18d473a9800f73d5eaf98b3763b6fb64ac5dddbb6b1ca74687b10696",
+      "pages": 1,
+      "items": 20,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 33.07272727272728,
+        "ymin": 35.32208484848485,
+        "xmax": 175.62424242424242,
+        "ymax": 115.63871515151516,
+        "width": 142.55151515151516,
+        "height": 80.31663030303031
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-663-old.gyo",
+      "nativeId": 663,
+      "variant": "old",
+      "code": "V28-old",
+      "canonicalId": "398",
+      "sha256": "00bb2c8b052485bcc1ac54e10288a6de4dba6fc8146c574b3116a56a64f824b3",
+      "pages": 1,
+      "items": 29,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 121.07422,
+        "width": 172,
+        "height": 96.07422
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-664-live.gyo",
+      "nativeId": 664,
+      "variant": "live",
+      "code": "V29-live",
+      "canonicalId": "399",
+      "sha256": "166073a0159086180c168c961f20e92426209b2999e0cf27cd001554038c10ba",
+      "pages": 1,
+      "items": 28,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 22.90909090909091,
+        "ymin": 36.96077575757576,
+        "xmax": 189.43636363636364,
+        "ymax": 116.21212121212122,
+        "width": 166.52727272727273,
+        "height": 79.25134545454546
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-664-old.gyo",
+      "nativeId": 664,
+      "variant": "old",
+      "code": "V29-old",
+      "canonicalId": "400",
+      "sha256": "cc5ff66afd81a148b2489bb52a3e069ce969be2d9f1f53e03f7ec823c0deb015",
+      "pages": 1,
+      "items": 110,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 130.85294444444446,
+        "width": 172,
+        "height": 105.85294444444446
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-665-live.gyo",
+      "nativeId": 665,
+      "variant": "live",
+      "code": "V30-live",
+      "canonicalId": "401",
+      "sha256": "9e7fb30fd4fd1a3d1338c47183a08215fcb540f8c47df3e4e4cbd42023929608",
+      "pages": 1,
+      "items": 61,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 117.23951388888891,
+        "width": 172,
+        "height": 92.23951388888891
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-665-old.gyo",
+      "nativeId": 665,
+      "variant": "old",
+      "code": "V30-old",
+      "canonicalId": "402",
+      "sha256": "7dee2fda83497f7f91f4f3f367eb6a10b379ae68f6eb7cb4574d7ca674b14130",
+      "pages": 1,
+      "items": 59,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 116.94847222222224,
+        "width": 172,
+        "height": 91.94847222222224
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-666-live.gyo",
+      "nativeId": 666,
+      "variant": "live",
+      "code": "V31-live",
+      "canonicalId": "403",
+      "sha256": "387bfcac5de56e6fa668901e56033352b07337cf1aa894cc91b5189753fcb416",
+      "pages": 1,
+      "items": 20,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 151.76283333333333,
+        "width": 172,
+        "height": 126.76283333333333
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-666-old.gyo",
+      "nativeId": 666,
+      "variant": "old",
+      "code": "V31-old",
+      "canonicalId": "404",
+      "sha256": "387bfcac5de56e6fa668901e56033352b07337cf1aa894cc91b5189753fcb416",
+      "pages": 1,
+      "items": 20,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 151.76283333333333,
+        "width": 172,
+        "height": 126.76283333333333
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-667-live.gyo",
+      "nativeId": 667,
+      "variant": "live",
+      "code": "V32-live",
+      "canonicalId": "405",
+      "sha256": "1603f424e8e20f53d1fd7be2dcbe57466df35889008bec67b180793c750e7146",
+      "pages": 1,
+      "items": 18,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 178.51484722222222,
+        "width": 172,
+        "height": 153.51484722222222
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-667-old.gyo",
+      "nativeId": 667,
+      "variant": "old",
+      "code": "V32-old",
+      "canonicalId": "406",
+      "sha256": "46301e13c84ea8b4056d3dd9bc2f61523aeb89763a1e330d67ba16b099004ec4",
+      "pages": 1,
+      "items": 18,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 178.51484722222222,
+        "width": 172,
+        "height": 153.51484722222222
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-668-live.gyo",
+      "nativeId": 668,
+      "variant": "live",
+      "code": "V33-live",
+      "canonicalId": "407",
+      "sha256": "de465dd54f4b3c18c0f8722e32d968b095affb678a20c35c40980e2351b13b14",
+      "pages": 1,
+      "items": 20,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 119.78201388888888,
+        "width": 172,
+        "height": 94.78201388888888
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-668-old.gyo",
+      "nativeId": 668,
+      "variant": "old",
+      "code": "V33-old",
+      "canonicalId": "408",
+      "sha256": "de465dd54f4b3c18c0f8722e32d968b095affb678a20c35c40980e2351b13b14",
+      "pages": 1,
+      "items": 20,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 119.78201388888888,
+        "width": 172,
+        "height": 94.78201388888888
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-669-live.gyo",
+      "nativeId": 669,
+      "variant": "live",
+      "code": "V34-live",
+      "canonicalId": "409",
+      "sha256": "7cf8af43f8c77f0cb9e5bc469aa051f74be055d96c9a67ad72daf32a532f3aba",
+      "pages": 1,
+      "items": 33,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 159.08168181567117,
+        "width": 172,
+        "height": 134.08168181567117
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-669-old.gyo",
+      "nativeId": 669,
+      "variant": "old",
+      "code": "V34-old",
+      "canonicalId": "410",
+      "sha256": "e66253eb44d1e829fea46f96b23a384a31397ca9f825511282623022dd271643",
+      "pages": 1,
+      "items": 33,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 159.08168181567117,
+        "width": 172,
+        "height": 134.08168181567117
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-670-live.gyo",
+      "nativeId": 670,
+      "variant": "live",
+      "code": "V35-live",
+      "canonicalId": "411",
+      "sha256": "8569f9f12e6bdcdca0100e9ac6dc9ba2fd1395beb5e6a97e59c109b8c9725f60",
+      "pages": 1,
+      "items": 25,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 108.10193095696853,
+        "width": 172,
+        "height": 83.10193095696853
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-670-old.gyo",
+      "nativeId": 670,
+      "variant": "old",
+      "code": "V35-old",
+      "canonicalId": "412",
+      "sha256": "8569f9f12e6bdcdca0100e9ac6dc9ba2fd1395beb5e6a97e59c109b8c9725f60",
+      "pages": 1,
+      "items": 25,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 108.10193095696853,
+        "width": 172,
+        "height": 83.10193095696853
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-671-live.gyo",
+      "nativeId": 671,
+      "variant": "live",
+      "code": "V36-live",
+      "canonicalId": "413",
+      "sha256": "486851f9db522c85ba3f5016ff71015ad399124ca7356b078a6bd1df74db3eaf",
+      "pages": 1,
+      "items": 52,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 145.3662361111111,
+        "width": 172,
+        "height": 120.3662361111111
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-671-old.gyo",
+      "nativeId": 671,
+      "variant": "old",
+      "code": "V36-old",
+      "canonicalId": "414",
+      "sha256": "fd85cb9dfb2b71f56fde070c2bb60db0ce17db7003b718239217ac9ca3c119d9",
+      "pages": 1,
+      "items": 45,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 147.6162361111111,
+        "width": 172,
+        "height": 122.6162361111111
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-672-live.gyo",
+      "nativeId": 672,
+      "variant": "live",
+      "code": "V37-live",
+      "canonicalId": "415",
+      "sha256": "4288ba3ca32d09b9dc13b84421ad412446d177314105f832077f2a3c7dd83853",
+      "pages": 1,
+      "items": 18,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 165.6148472222222,
+        "width": 172,
+        "height": 140.6148472222222
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-672-old.gyo",
+      "nativeId": 672,
+      "variant": "old",
+      "code": "V37-old",
+      "canonicalId": "416",
+      "sha256": "5b86d6ea6a0790ac88bc3b7b5aefb454cbbec23c80a87dbd60067c7c9a0a34a3",
+      "pages": 1,
+      "items": 18,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 165.6148472222222,
+        "width": 172,
+        "height": 140.6148472222222
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-673-live.gyo",
+      "nativeId": 673,
+      "variant": "live",
+      "code": "V38-live",
+      "canonicalId": "417",
+      "sha256": "20b271ef33116c45aec100c1953130c7fad0df537d322a723f9ee950e7b7b232",
+      "pages": 1,
+      "items": 36,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 146.21263888888888,
+        "width": 172,
+        "height": 121.21263888888888
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-673-old.gyo",
+      "nativeId": 673,
+      "variant": "old",
+      "code": "V38-old",
+      "canonicalId": "418",
+      "sha256": "3998a5111375fccf73af41fd59391741b722e34333e8e470f68d4f8fa8b6ee89",
+      "pages": 1,
+      "items": 30,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 146.21263888888888,
+        "width": 172,
+        "height": 121.21263888888888
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-674-live.gyo",
+      "nativeId": 674,
+      "variant": "live",
+      "code": "V39-live",
+      "canonicalId": "419",
+      "sha256": "eef7193e9f07bd5f2714697f8788ee89a0aaf1bfe5af5a2bcafb7293f03fb999",
+      "pages": 1,
+      "items": 27,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 166.15777777777777,
+        "width": 172,
+        "height": 141.15777777777777
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-674-old.gyo",
+      "nativeId": 674,
+      "variant": "old",
+      "code": "V39-old",
+      "canonicalId": "420",
+      "sha256": "eef7193e9f07bd5f2714697f8788ee89a0aaf1bfe5af5a2bcafb7293f03fb999",
+      "pages": 1,
+      "items": 27,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 166.15777777777777,
+        "width": 172,
+        "height": 141.15777777777777
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-675-live.gyo",
+      "nativeId": 675,
+      "variant": "live",
+      "code": "V40-live",
+      "canonicalId": "421",
+      "sha256": "ad34f264ac454d2bdd8042a74c637fb4fc0524ee190a5ef96f7d350cb694b0a4",
+      "pages": 1,
+      "items": 24,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 145.98055,
+        "width": 172,
+        "height": 120.98055
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-675-old.gyo",
+      "nativeId": 675,
+      "variant": "old",
+      "code": "V40-old",
+      "canonicalId": "422",
+      "sha256": "5c2830642cffa0aab1de00c9cb02fb7bd153b04366ee8d8994311b04d9d28042",
+      "pages": 1,
+      "items": 21,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 145.98055,
+        "width": 172,
+        "height": 120.98055
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-676-live.gyo",
+      "nativeId": 676,
+      "variant": "live",
+      "code": "V41-live",
+      "canonicalId": "423",
+      "sha256": "47b28608394683067f2a6c340ec0f17529145a096adf4982b41a735e3a8501bb",
+      "pages": 1,
+      "items": 32,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 183.26944444444445,
+        "width": 172,
+        "height": 158.26944444444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-676-old.gyo",
+      "nativeId": 676,
+      "variant": "old",
+      "code": "V41-old",
+      "canonicalId": "424",
+      "sha256": "fd5048efd475db8c2fb733dbf205fe6f0ff54247b1181aa72f105ed95c493ebf",
+      "pages": 1,
+      "items": 32,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 183.26944444444445,
+        "width": 172,
+        "height": 158.26944444444445
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-677-live.gyo",
+      "nativeId": 677,
+      "variant": "live",
+      "code": "V42-live",
+      "canonicalId": "425",
+      "sha256": "5305ebbc324b97b81c46f6698f87b1240cda71281262328493a4738f117f6b78",
+      "pages": 1,
+      "items": 17,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 142.10718455555556,
+        "width": 172,
+        "height": 117.10718455555556
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-677-old.gyo",
+      "nativeId": 677,
+      "variant": "old",
+      "code": "V42-old",
+      "canonicalId": "426",
+      "sha256": "bf2d7ce8b9c9959bc5650d390073edc99af7df2c1c77bff1cb12142ee9b5978a",
+      "pages": 1,
+      "items": 17,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 142.10718455555556,
+        "width": 172,
+        "height": 117.10718455555556
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-678-live.gyo",
+      "nativeId": 678,
+      "variant": "live",
+      "code": "V43-live",
+      "canonicalId": "427",
+      "sha256": "743f5dbe7068bad106e865295cb24a7cfd91e1a6ef3be967e2dd9da9c28659d3",
+      "pages": 1,
+      "items": 25,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 148.66204166666665,
+        "width": 172,
+        "height": 123.66204166666665
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-678-old.gyo",
+      "nativeId": 678,
+      "variant": "old",
+      "code": "V43-old",
+      "canonicalId": "428",
+      "sha256": "03843808e7d7ddfffd2b0a9b1e641874855736926e0745617421311265958206",
+      "pages": 1,
+      "items": 25,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 148.66204166666665,
+        "width": 172,
+        "height": 123.66204166666665
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-679-live.gyo",
+      "nativeId": 679,
+      "variant": "live",
+      "code": "V44-live",
+      "canonicalId": "429",
+      "sha256": "f8faf2c2cb702e860cef2026b81d8b026de002d4ec3660fd5385a4a0740d7a38",
+      "pages": 1,
+      "items": 11,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 104.62745,
+        "width": 172,
+        "height": 79.62745
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-679-old.gyo",
+      "nativeId": 679,
+      "variant": "old",
+      "code": "V44-old",
+      "canonicalId": "430",
+      "sha256": "f8faf2c2cb702e860cef2026b81d8b026de002d4ec3660fd5385a4a0740d7a38",
+      "pages": 1,
+      "items": 11,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 104.62745,
+        "width": 172,
+        "height": 79.62745
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-681-live.gyo",
+      "nativeId": 681,
+      "variant": "live",
+      "code": "V45-live",
+      "canonicalId": "431",
+      "sha256": "ea7dc076957c6419e4247ef794dc3695557bfa5b79bba504b5a2ace6abd7a5c8",
+      "pages": 1,
+      "items": 30,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 114.49469444444443,
+        "width": 172,
+        "height": 89.49469444444443
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-681-old.gyo",
+      "nativeId": 681,
+      "variant": "old",
+      "code": "V45-old",
+      "canonicalId": "432",
+      "sha256": "69737d8b1b2ea1cded330d9a01b6977428c02f01d11091ba13de4e6a7590f966",
+      "pages": 1,
+      "items": 29,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 114.16783333333333,
+        "width": 172,
+        "height": 89.16783333333333
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-682-live.gyo",
+      "nativeId": 682,
+      "variant": "live",
+      "code": "V46-live",
+      "canonicalId": "433",
+      "sha256": "eac6e34acdc4f7a04c7750ba774f21e78a9ebee8355f7599086bac613adc2ac4",
+      "pages": 1,
+      "items": 46,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 82.91095833333334,
+        "width": 172,
+        "height": 57.91095833333334
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-682-old.gyo",
+      "nativeId": 682,
+      "variant": "old",
+      "code": "V46-old",
+      "canonicalId": "434",
+      "sha256": "345ca92be21152bf5765237ce31814f2125d847b19811fbf8cc906742702818b",
+      "pages": 1,
+      "items": 33,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 82.91095833333334,
+        "width": 172,
+        "height": 57.91095833333334
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-683-live.gyo",
+      "nativeId": 683,
+      "variant": "live",
+      "code": "V47-live",
+      "canonicalId": "435",
+      "sha256": "c981e34460ca230b37e7fb28d9808201f1bceb57a9744257b0e15cead711bcfd",
+      "pages": 1,
+      "items": 21,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 111.51119073333332,
+        "width": 172,
+        "height": 86.51119073333332
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-683-old.gyo",
+      "nativeId": 683,
+      "variant": "old",
+      "code": "V47-old",
+      "canonicalId": "436",
+      "sha256": "9faf28519982b00199e3744649417b33f0bc514b1c4a0f8457cc015b7dfc42e5",
+      "pages": 1,
+      "items": 18,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 111.99626017777776,
+        "width": 172,
+        "height": 86.99626017777776
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-684-live.gyo",
+      "nativeId": 684,
+      "variant": "live",
+      "code": "V48-live",
+      "canonicalId": "437",
+      "sha256": "1c50a6ca49f7631b0e07d02e5780b591878c0450d806ec03d7482339cdf96e57",
+      "pages": 1,
+      "items": 24,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 127.2,
+        "width": 172,
+        "height": 102.2
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-684-old.gyo",
+      "nativeId": 684,
+      "variant": "old",
+      "code": "V48-old",
+      "canonicalId": "438",
+      "sha256": "1c50a6ca49f7631b0e07d02e5780b591878c0450d806ec03d7482339cdf96e57",
+      "pages": 1,
+      "items": 24,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 127.2,
+        "width": 172,
+        "height": 102.2
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-685-live.gyo",
+      "nativeId": 685,
+      "variant": "live",
+      "code": "V49-live",
+      "canonicalId": "439",
+      "sha256": "7e3ef9b8cda69bc37201180ccf56e84b88d59c691a9afacf97d3aa46239bc435",
+      "pages": 1,
+      "items": 62,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 134.41720833333332,
+        "width": 172,
+        "height": 109.41720833333332
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-685-old.gyo",
+      "nativeId": 685,
+      "variant": "old",
+      "code": "V49-old",
+      "canonicalId": "440",
+      "sha256": "7e3ef9b8cda69bc37201180ccf56e84b88d59c691a9afacf97d3aa46239bc435",
+      "pages": 1,
+      "items": 62,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 134.41720833333332,
+        "width": 172,
+        "height": 109.41720833333332
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-686-live.gyo",
+      "nativeId": 686,
+      "variant": "live",
+      "code": "V50-live",
+      "canonicalId": "441",
+      "sha256": "23c13bec84129379298c12a5a32626bb34c836c7c7a843bf16f0b1b8bce3c0e4",
+      "pages": 1,
+      "items": 18,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 150.07929166666668,
+        "width": 172,
+        "height": 125.07929166666668
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-686-old.gyo",
+      "nativeId": 686,
+      "variant": "old",
+      "code": "V50-old",
+      "canonicalId": "442",
+      "sha256": "23c13bec84129379298c12a5a32626bb34c836c7c7a843bf16f0b1b8bce3c0e4",
+      "pages": 1,
+      "items": 18,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 150.07929166666668,
+        "width": 172,
+        "height": 125.07929166666668
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-687-live.gyo",
+      "nativeId": 687,
+      "variant": "live",
+      "code": "V51-live",
+      "canonicalId": "443",
+      "sha256": "4b78a78699cf9bff62e37be8a432614d675aaf6c0aa1cf27e43d0179bc7ce10d",
+      "pages": 1,
+      "items": 20,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 188.55825000000002,
+        "width": 172,
+        "height": 163.55825000000002
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-687-old.gyo",
+      "nativeId": 687,
+      "variant": "old",
+      "code": "V51-old",
+      "canonicalId": "444",
+      "sha256": "113fd25310ce0465831dd28d7ac26cea49833efbc103637fb802c74bb11bd48b",
+      "pages": 1,
+      "items": 20,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 188.55825000000002,
+        "width": 172,
+        "height": 163.55825000000002
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-688-live.gyo",
+      "nativeId": 688,
+      "variant": "live",
+      "code": "V52-live",
+      "canonicalId": "445",
+      "sha256": "c105bb4d26fcb2400e77b3072a95c07323de0123cdc0369b0b6b5fb802b0ead9",
+      "pages": 1,
+      "items": 31,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 144.39005555555553,
+        "width": 172,
+        "height": 119.39005555555553
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-688-old.gyo",
+      "nativeId": 688,
+      "variant": "old",
+      "code": "V52-old",
+      "canonicalId": "446",
+      "sha256": "ba3bb0f132a32246258094288abab9165866d358f38ab44cf571318f86f3e622",
+      "pages": 1,
+      "items": 23,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 148.20869444444443,
+        "width": 172,
+        "height": 123.20869444444443
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-690-live.gyo",
+      "nativeId": 690,
+      "variant": "live",
+      "code": "V54-live",
+      "canonicalId": "449",
+      "sha256": "8bf47d69aa82e74904b4f971a1c73743962c0248e844989c27f664dbe964cde0",
+      "pages": 1,
+      "items": 16,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 137.97717944444446,
+        "width": 172,
+        "height": 112.97717944444446
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    },
+    {
+      "file": "public/slash-portrait-690-old.gyo",
+      "nativeId": 690,
+      "variant": "old",
+      "code": "V54-old",
+      "canonicalId": "450",
+      "sha256": "ea3359bceeaca8972353e2e3965626c355a45cc54890b053ab24f5dc3a6498fb",
+      "pages": 1,
+      "items": 15,
+      "images": 0,
+      "slotWidth": 172,
+      "layout": {
+        "left": 19,
+        "right": 19,
+        "top": 25,
+        "bottom": 25,
+        "gap": 4,
+        "gutter": 8,
+        "columns": 1,
+        "landscape": false
+      },
+      "dimensions": {
+        "w": 210,
+        "h": 297
+      },
+      "bounds": {
+        "xmin": 19,
+        "ymin": 25,
+        "xmax": 191,
+        "ymax": 137.97717944444446,
+        "width": 172,
+        "height": 112.97717944444446
+      },
+      "fits": true,
+      "source": "R54.5 Blocks::newContent actual target width (HeadingPair::content 796-799; CustomTable::build 28030)"
+    }
+  ],
+  "counts": {
+    "portrait": 106,
+    "other": 22,
+    "fit": 128,
+    "total": 128
+  }
+}
