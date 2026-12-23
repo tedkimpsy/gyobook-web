@@ -1,0 +1,1 @@
+Set GYO_OLD_GENOGRAM and GYO_NEW_GENOGRAM to same-OS binaries .39/.40 before and after rail patch. python verify.py compares 81 full non-twin JSON+SVG exact; 3 twin+third sibling rails start at actual apex; 3 twin-only unnecessary rail removed. All synthetic model fixtures. No private records.

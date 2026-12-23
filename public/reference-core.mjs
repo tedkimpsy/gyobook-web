@@ -1,5 +1,6 @@
 import {readDocumentMeta,frames,baseLayout,serializeDocumentMeta} from "./document-meta.mjs";
 import {duplicatePages,reorderPages,deletePages,exportPagePack,importPagePack} from "./page-ops.mjs";
+import {exportPagePack as exportNativeTemplatePack,importPagePack as importNativeTemplatePack} from './template-page-ops.mjs';
 const check=(v,m)=>{if(!v)throw Error(m)};const quote=s=>'"'+String(s).replaceAll("\\","\\\\").replaceAll('"','\\"')+'"';
 const safeKey=k=>Number.isInteger(k)&&k!==0&&Math.abs(k)<=1e9;
 const word=s=>String(s).trim().replace(/[\s\u3000\u00a0]+/g," ");
@@ -65,3 +66,6 @@ export function refreshToc(doc,page=0){
  while(true){let p=tocProjection(doc),last=p.sheets.at(-1);if(p.sheets.length<2||last.links.length||doc.items.some(e=>e.page===last.page&&!marker(e)))break;doc=deleteReferencePages(doc,[last.page]).doc}
  return {doc,toc:tocProjection(doc)}
 }
+
+export function exportReferenceTemplate(doc,pages){let r=protectedDoc(readReferences(doc));if(!r.refs.size)return exportNativeTemplatePack(doc,pages);return mappedResult(r,[{r,pages}],exportNativeTemplatePack(strip(doc),pages))}
+export function importReferenceTemplate(dest,src,afterPage){let d=protectedDoc(readReferences(dest)),s=protectedDoc(readReferences(src));if(!d.refs.size&&!s.refs.size)return importNativeTemplatePack(dest,src,afterPage,{nativeImport:true});let at=afterPage+1,a=seq(dest.pages),segments=[];if(at)segments.push({r:d,pages:a.slice(0,at)});segments.push({r:s,pages:seq(src.pages),copy:true});if(at<a.length)segments.push({r:d,pages:a.slice(at)});return mappedResult(d,segments,importNativeTemplatePack(strip(dest),strip(src),afterPage,{nativeImport:true}))}

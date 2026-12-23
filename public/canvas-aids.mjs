@@ -26,8 +26,8 @@ export function paintAids(paper,dim,l,s,state){
  for(let {mm:v}of multiples(h,oy,minor)){let rel=v-oy,m=Math.abs(rel/major-Math.round(rel/major))<.001,t=(m?6:3)/s;b.append(line(rw-t,v,rw,v,tick));if(m&&v>=5/s&&v<=h-5/s)b.append(label((rw-t)/2,v,Math.round(rel/10),s,Math.abs(rel)<.01))}
  a.append(line(0,rh,w,rh,edge));b.append(line(rw,0,rw,h,edge));c.append(line(0,rh,rw,rh,edge),line(rw,0,rw,rh,edge));
 }
-export function pageFitInputs(workspace,doc,page,viewMode,{dimensions,rulers=false}){
+export function pageFitInputs(workspace,doc,page,viewMode,{dimensions,rulers=false,cover=false}){
  const st=getComputedStyle(workspace),padX=parseFloat(st.paddingLeft)+parseFloat(st.paddingRight),padY=parseFloat(st.paddingTop)+parseFloat(st.paddingBottom);
- const pg=viewMode==='facing'?[page-page%2,...(page-page%2+1<doc.pages?[page-page%2+1]:[])]:[page],ds=pg.map(i=>dimensions(doc,i));
+ const first=cover?(page===0?0:1+2*Math.floor((page-1)/2)):page-page%2,pg=viewMode==='facing'&&doc.pages>1?[first,cover&&first===0?0:Math.min(doc.pages-1,first+1)]:[page],ds=pg.map(i=>dimensions(doc,i));
  return {clientWidth:workspace.clientWidth,clientHeight:workspace.clientHeight,paddingX:padX,paddingY:padY,pageWidths:ds.map(d=>d.w),pageHeights:ds.map(d=>d.h),gap:pg.length>1?(rulers?36:20):0,rulers,labels:viewMode==='single'?0:30};
 }

@@ -1,6 +1,6 @@
 import {classifyExport} from './export-policy.mjs';
 import {openGyo,serializeGyo} from './gyo.mjs';
-import {exportPagePack,importPagePack} from './template-page-ops.mjs';
+import {exportReferenceTemplate as exportPagePack,importReferenceTemplate as importPagePack} from './reference-core.mjs';
 const assert=(v,s)=>{if(!v)throw Error(s)};
 const label=(s,n)=>{s=String(s??'').trim().normalize('NFC');assert(s.length>0&&s.length<=n&&!/[\x00-\x1f\x7f]/.test(s),'이름 또는 분류가 올바르지 않습니다.');return s};
 const clone=x=>structuredClone(x);

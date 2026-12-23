@@ -1057,7 +1057,16 @@ void drawFamilies(const Document& d,Brush& b,map<Pair,Family>& fam,const map<int
         double next=1e9,low=f.join.x,high=f.join.x;
         for(auto* r:f.children){
             auto p=s.centers.at(r->b);
-            next=min(next,p.y);low=min(low,p.x);high=max(high,p.x);
+            next=min(next,p.y);
+            // A twin pair attaches to the sibling rail at its junction, not at
+            // either child's centre. Keep the parent stem in the rail extent.
+            double branchX=p.x;
+            if(auto tw=twinsOf(d,r->b)){
+                const int other=tw->first==r->b?tw->second:tw->first;
+                if(std::any_of(f.children.begin(),f.children.end(),[&](auto* q){return q->b==other;}))
+                    branchX=(p.x+s.centers.at(other).x)*.5;
+            }
+            low=min(low,branchX);high=max(high,branchX);
         }
         if(next-bottom<54)s.warnings.push_back(L"부모와 자녀 사이의 간격을 넓혀 주세요.");
         double bus=std::round((bottom+next-30)*.5);

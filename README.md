@@ -1,8 +1,22 @@
-# Gyobook Web / 교재공방 Web R0.4.39
+# Gyobook Web / 교재공방 Web R0.4.40
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.40** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.40). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각22개 유지. 원본 R54.5와 사용자 기존 GYO는 수정하지 않습니다.
+- **쪽 보기:** 표지 오른쪽 단독, 이후 2–3쪽 맞쪽 묶음, 마지막 여백, 별도 여러 쪽 보기/썸네일 키보드 이동, 실제 혼합 A4 10쪽·50/100/150/200% 12 caret/selection·크기 전환 및 scroll. 같은 엔진 화면 projection PDF10쪽87,033,480픽셀 차이0. 원본 native35개·10쪽 검사.
+- **페이지 묶음/서식:** 교재·워크북·보고서 3종 앞/뒤 삽입과 빈 쪽 재사용, 연결 그룹 절단 차단, 기존 note/ref/group/image 보존. 실제 혼합 문서 6회와 Undo/Redo·재열기/native/PDF. 사용자 서식의 내부 참조 재매핑, 3쪽 두 번 복제→9쪽, 저장된 라이브러리 미리보기/다운로드/이름변경/삭제취소/삽입→6쪽, teacher-only 보호. 독립 복제 고정 텍스트는 안전한 상자 내에서만 수정, 각주 앵커·참조·다른 그룹과 지나치게 긴 텍스트는 차단합니다.
+- **가계도:** 쌍생아/형제 순서 이동의 절대 index 오류 수정, 실제 3유형의 이동·취소·삭제·저장/재열기. C++ twin junction부터 연결선 rail이 시작되도록 수정. 일반81-model JSON/SVG byte exact; 3 twin+sibling에서 오직 rail 73단위 단축, 3 twin-only에서 불필요 rail1 제거, 다른 모델 데이터/표식 그대로. 기존 프로젝트 자체 빌드 [genogram-cli provenance](genogram-engine-provenance-40.json) 갱신. 87개 공개 합성 fixtures의 비교 스크립트 `qa/genogram40/verify.py` (환경변수 GYO_OLD_GENOGRAM/GYO_NEW_GENOGRAM). 간편 가계도 메모의 최종 적용/저장 시 누락 방지, 실제 두 인물 메모와 길이/좌표 오류/취소·UndoRedo·재열기 및 PDF.
+- **직접 편집:** Jamo·복합 emoji 2단2쪽 14개 마우스/7개 키보드·복사, PageUp/Down, single/facing/continuous 및 palette guard. 자석 정렬은 화면 물리6px threshold, 쪽·구역·이웃 요소·그룹과 gap, Alt bypass/Escape 원본 복원; 실제 DPR1/2 × 100/125/150/200% 브라우저. 색상 100/50/0% 겹친 형광펜 범위와 PDF alpha, native3쪽; 번호55개 2쪽 경계 및 번호 동기화/checkbox native59개.
+- **출력 검증:** 실제 12개 문서21쪽을 preflight 및 모든 페이지 proof/PDF @300DPI 비교하여 182,770,308픽셀 차이0, 원본 GYO byte exact. 600DPI 실제 raster4961×7016, 저해상도 이미지 경고1, 설치되지 않은 지정 글꼴 UI/3 API 차단 HTTP400. 실제 120쪽 출력의 시작·렌더 중·HTTP200 렌더 완료 후 느린 전송 중 취소3회, 다운로드/임시 파일 없음, 원본 보존 및 후속 정상 출력 성공. 물리 종이 인쇄는 하지 않았습니다.
+- 115개의 원래 인수 기준 상태는 42 verified / 21 verified_limited / 52 partial. 기능 구현율이 아님. [functional-spec-web-115.csv](functional-spec-web-115.csv) 참조. 물리 모니터/고주사율·IME 후보창, 실제 Mac 및 종이 인쇄와 모든 복합 편집 조합은 별도 검수 범위입니다.
+
+**Independent Linux final gate:** 920/920 sealed source SHA, fresh genogram engine compile, 81 non-twin exact/3 intended rail shortening/3 removal; actual twin3/simple memo, page-view12 caret and 10p 87,033,480pixels0; snap8 DPR and group/chart; native pack6, template9/fixed/ref guard; Jamo14 pointer/7 keyboard/3 view modes; baseline10p, clipping3p, workbook60p, chart42 and restore7. Actual A07 marker editing source/history passed and direct PDF3p preserved alpha100/.502/0 and text. **Known inherited limitation:** Linux GUI preflight may over-conservatively block the dense three-page marker fixture even though direct PDF fits; the same behavior exists in .39 and .40. That specific GUI PDF flow remains under correction, not claimed as passed. Windows staged smoke10p, clipping3p and actual old/new genogram87 cases passed.
+
+Run the existing Windows or Linux launcher using the installation and Hunspell build instructions below. Optional Typst source/formula features retain separate requirements; ordinary PDF output does not require Typst. This is public QA-review source, not the Electron runtime distribution.
+
+## 이전 버전 / Previous stable review (R0.4.39)
 
 **Web R0.4.39** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.39). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각각 22개 유지. 기존 원본 Windows R54.5와 사용자 GYO는 변경하지 않습니다.
 - **편집/레이아웃:** Rich 본문 상하/페이지 경계 이동, 단일·맞쪽 확대50/100/200%, Home/End 및 선택 서식·원본 복원. GRID680 직접 Ctrl+V, 역방향 Shift 선택, 빈 셀 포함 TSV 행·열 증대, 병합 오류·취소·Undo/Redo·재열기/native PDF. 1·2·3단 구역 변경 시 기존 story 및 고정 요소 유지, 실제 5쪽 170절·18조각/고정개체32와 native strict50개. 그룹 문맥 메뉴 우클릭/Shift+F10, 정렬/복제/삭제/앞뒤, 모바일390px 경계. 보고서 전체 문맥 메뉴와 모든 복합 story는 후속 범위입니다.

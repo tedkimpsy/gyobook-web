@@ -1,0 +1,23 @@
+{
+  "source": "R0.4.40 exact project-owned genogram source",
+  "compile": "cl /nologo /std:c++17 /utf-8 /EHsc /O2 /MT engine/genogram/cli.cpp engine/genogram/model.cpp engine/genogram/layout.cpp engine/genogram/svg.cpp /Fe:bin/genogram-cli.exe",
+  "sourceSHA256": {
+    "engine/genogram/cli.cpp": "ead6698723fce224e2bd017a90f1d30f077aedd32b21184c738cd90ff62229ce",
+    "engine/genogram/genogram.hpp": "73530628c874dd249edb2b449cd9ae6e7a454521eaabc7f312e45ff4014ca168",
+    "engine/genogram/layout.cpp": "f321a307d78f0fb210aeabaee37f8885f1ab4d04a99076575a288942240ab28c",
+    "engine/genogram/model.cpp": "c366c3951b9bd33d336e2efee540bc6e17d8ba071e54cf612aa2ef827452c07f",
+    "engine/genogram/svg.cpp": "f7580d3e6f3924ece6a052cadc7c100589588992753b4a344b0c3ee8d8ab93e0"
+  },
+  "binarySHA256": {
+    "bin/genogram-cli.exe": "d7793b35ff554474c77aad4d726a13c8b916c3935026994328ae24ceb3d4c615"
+  },
+  "changedSource": [
+    "engine/genogram/layout.cpp"
+  ],
+  "actualWindowsGate": {
+    "nonTwinJSONSVGExact": 81,
+    "twinAndOtherSiblingOnlyRailShortened": 3,
+    "twinOnlyRedundantRailRemoved": 3,
+    "integratedUIPDFNativeReopenExact": 3
+  }
+}
