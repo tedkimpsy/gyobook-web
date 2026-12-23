@@ -121,6 +121,15 @@ export function canonicalPlainLinePlan(el,meta){
  else{let start=row.start;const part=(a,b)=>{if(b<=a)return;range.setStart(node,a);range.setEnd(node,b);let q=range.getBoundingClientRect();plan.push({start:a,end:b,text:text.slice(a,b),idx,x:q.left-origin.left,y:target,baselineOffset:target-baseline})};
   for(let k=row.start;k<row.end;k++)if(text[k]==='\t'){part(start,k);range.setStart(node,k);range.setEnd(node,k+1);let q=range.getBoundingClientRect();tabs.push({start:k,end:k+1,idx,x1:q.left-origin.left,x2:q.right-origin.left,y:target});start=k+1}part(start,row.end);}
  at=row.end;last=idx}
- if(text.slice(at).trim()||!plan.length)return null;return {text,rows:plan,tabs,width,size,advance,baseline,requiredHeight}
+ if(text.slice(at).trim()||!plan.length)return null;
+ // Native fixed grouped boxes only: preserve native word preference when automatic
+ // CSS wrapping divides a Korean word at an otherwise avoidable boundary.
+ if(meta.nativeWordBox&&exact&&!tabs.length&&text.length<=200&&!/[\r\n\t]/.test(text)&&plainGraphemeSafe(text)&&['normal','0px'].includes(st.letterSpacing)&&st.textAlign==='left'&&plan.length>1&&plan.some(row=>row.end<text.length&&/[가-힣]/.test(text[row.end-1])&&/[가-힣]/.test(text[row.end]))){
+  const c400=document.createElement('canvas').getContext('2d');c400.font=[st.fontStyle,st.fontWeight,'400px',st.fontFamily].join(' ');c400.fontKerning='none';const limit=Math.max(1,Math.floor(meta.w*72/25.4*400/meta.pt)),nf=[],targetBase=size*(.12+1448/2048);let offset=0,need=0,valid=true;
+  while(offset<text.length){let tail=text.slice(offset),lo=1,hi=tail.length;while(lo<hi){let mid=Math.ceil((lo+hi)/2);if(Math.round(c400.measureText(tail.slice(0,mid)).width)<=limit)lo=mid;else hi=mid-1}let cut=nativeBoundary(tail,lo);if(cut<=0){valid=false;break}let line=tail.slice(0,cut),m=ctx.measureText(line.trimEnd()),y=nf.length*advance+targetBase;if(y+m.actualBoundingBoxDescent>meta.h*96/25.4+.1||m.width>width+.1){valid=false;break}need=Math.max(need,y+m.actualBoundingBoxDescent);nf.push({start:offset,end:offset+cut,text:line,idx:nf.length,x:0,y,baselineOffset:y-baseline});offset+=cut}
+  function breaks(rows){return rows.filter(row=>row.end<text.length&&/[가-힣]/.test(text[row.end-1])&&/[가-힣]/.test(text[row.end])).length}
+  if(valid&&offset===text.length&&nf.length===plan.length&&breaks(nf)<breaks(plan))return {text,rows:nf,tabs:[],width,size,advance,baseline,requiredHeight:need,nativeWordBox:true};
+ }
+ return {text,rows:plan,tabs,width,size,advance,baseline,requiredHeight}
  }finally{probe.remove();ref.remove()}
 }

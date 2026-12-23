@@ -48,6 +48,35 @@ function pureExamShadow(d,{draft=false}={}){
  return project(serializeGyo(out));
 }
 export function examShadow(d,{draft=false}={}){let b=splitExam(d),p=pureExamShadow(b.suffix,{draft});if(!b.extra)return p;let raw=openGyo(p.student),count=b.suffix.items.filter(e=>!teacher(e)&&e.idx!==620).length;return {...p,overlays:raw.items.slice(count).map(e=>({...e,page:e.page+b.opts.start}))}}
+// Existing independent ordinary paragraph before a verified exam section.
+// No page/column movement, no group/source-role mutation, no rich/note metadata.
+export function examPrefixTextTarget(d,i){
+ try{
+  let e=d.items[i],start=examOptions(d).start;
+  if(!start||!e||e.page>=start||!plainPrefix(e)||/^heading:/.test(e.data)||e.x<19-.001||e.y<25-.001||e.x+e.w>191+.001||e.y+e.h>272+.001)return null;
+  if(/^webflow:/.test(e.data)&&d.items.filter(x=>x.data===e.data).length!==1)return null;
+  examShadow(d);let limit=272-e.y;
+  for(let [j,f] of d.items.entries()){if(j===i||f.page!==e.page||f.x>=e.x+e.w-.001||f.x+f.w<=e.x+.001)continue;
+   if(f.y<e.y+e.h-.001&&f.y+f.h>e.y+.001)return null;
+   if(f.y>=e.y+e.h-.001)limit=Math.min(limit,Math.max(e.h,f.y-e.y-4));
+  }
+  return {i,e,limit}
+ }catch{return null}
+}
+export function measureExamPrefixEdit(target,value,measure){
+ let e=target.e,text=String(value).replace(/\r\n?/g,'\n');
+ if(text.length>8000||/[\x00-\x08\x0b-\x1f\x7f\uE001-\uF8FF]/.test(text)||Array.from(text).some(ch=>ch.length===1&&/[\uD800-\uDFFF]/.test(ch)))fail('일반 문단의 텍스트 형식을 확인하세요.');
+ let rows=measure({...e,text});if(!Array.isArray(rows)||rows.length<1)fail('일반 문단의 줄바꿈을 확인하세요.');
+ let need=(1.1+Math.max(0,rows.length-1)*e.step)*e.pt*25.4/72,h=need<=e.h+.001?e.h:need+.28;
+ if(!Number.isFinite(h)||h>target.limit+.001)fail('현재 일반 쪽의 독립 문단 안에 입력할 수 있는 높이를 넘었습니다.');
+ return {text,h}
+}
+export function replaceExamPrefixText(source,i,value,measure){
+ let t=examPrefixTextTarget(source,i);if(!t)fail('편집 가능한 독립 일반 문단을 선택하세요.');
+ let next=measureExamPrefixEdit(t,value,measure);if(next.text===t.e.text&&next.h===t.e.h)return {doc:source,index:i,changed:false};
+ let draft=openGyo(serializeGyo(source));Object.assign(draft.items[i],next);examShadow(draft);
+ return {doc:openGyo(serializeGyo(draft)),index:i,changed:true}
+}
 export function appendExamSource(dest,source){let incoming=questionTemplate(source,'Question'),d=openGyo(serializeGyo(dest)),off=d.items.length,groupOffset=Math.max(0,...d.items.map(e=>e.group)),pg=d.pages++;
  for(let e of incoming.items)d.items.push(makeItem({...e,page:pg,group:e.group+groupOffset,raw:undefined,original:undefined}));
  for(let r of incoming.meta.rows)if(['GYO_BLOCK','GYO_QANSWER'].includes(r.k))d.tail+='\n'+r.line.trim().replace(/^(\S+)\s+\d+/,'$1 '+(r.id+off))+'\n';

@@ -15,6 +15,7 @@ export function pageSlots(doc,meta,pg,exclude=()=>false){
   for(let [a,b]of clips){if(a>y+.01)slots.push({page:pg,frame,x:f.x,y,w:f.w,b:a});y=Math.max(y,b)}if(f.b>y+.01)slots.push({page:pg,frame,x:f.x,y,w:f.w,b:f.b});return slots
  });
 }
+export function bestClickSlot(doc,pg,point,h=7){let meta=readDocumentMeta(doc),slots=pageSlots(doc,meta,pg).filter(s=>s.b-s.y>=h);let best=null,score=Infinity;for(let s of slots){let y=Math.max(s.y,Math.min(point.y,s.b-h)),dx=Math.max(s.x-point.x,0,point.x-s.x-s.w),v=dx*dx+(y-point.y)**2;if(v<score-.0001||Math.abs(v-score)<=.0001&&y>(best?.y??-Infinity)){score=v;best={page:pg,x:s.x,y,w:s.w,h}}}return best}
 export function bestSlot(doc,pg,point,h=7){let meta=readDocumentMeta(doc),slots=pageSlots(doc,meta,pg).filter(s=>s.b-s.y>=h);if(!slots.length)return null;
  let score=s=>Math.hypot(Math.max(s.x-point.x,0,point.x-s.x-s.w),Math.max(s.y-point.y,0,point.y-s.b));let s=slots.reduce((a,b)=>score(a)<=score(b)?a:b);return{page:pg,x:s.x,y:s.y,w:s.w,h}
 }

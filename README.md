@@ -1,8 +1,24 @@
-# Gyobook Web / 교재공방 Web R0.4.47
+# Gyobook Web / 교재공방 Web R0.4.48
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.48** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.48). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 보존.
+- 쓰기 삽입점: 본문 위/사이/아래에서 native midpoint 규칙, 빈 쪽 임시 본문 Escape 원본 복구, 독립 개체 불변, 꽉 찬 쪽에서 숨은 새 쪽 추가 없음. 실제 UI/source/history/PDF와 native 3개 검증.
+- 수식: STIX glyph 실제 metrics, 191 symbol 쌍/26 guided 예제23쪽, 5 zoom 2,290 glyph 계획 exact, 최소 ink gap .14365mm. 종전 ∞2 겹침 수정.
+- 고정 그룹 한글 줄배치: archive232/244/247/257/275 다섯 실제 screen/print 공통 행 exact, 네이티브 행 내용·GYO exact. S02 이전 실제6 output exact, 12 대조48p 300DPI pixel0. 개행 포함256 조판은 추가 검증 중.
+- 시험지: 일반 prefix 직접 편집, 역할 보호, 이웃/overflow/Cancel/History 실제 확인. 모호 legacy18 ×21 API 경로378 모두400, PDF 없음.
+- 대형 문서: Windows 실제120/600p, 600p 이동 p50/p95 147/280ms, 편집169/267ms, Undo83/200ms; chart42 warm0 요청. 81p 중간 입력93/309ms, 부하 조건 최악7.56s 남아 있음. 실제 강제 종료 child7 정리. 물리 장비 측정 별도.
+- 초기 화면: chart/emoji 실제 로컬 글꼴 선로딩, 540 실제 계획 37,170 포인트 최대 .00119pt, 원본 exact. 동일 실험 환경 시작 비용 약249ms 증가(948→1197ms); 별도 최종 cold 중앙414ms. 초기화 상태30+native4, 글꼴 조건4 실제 재검증.
+- 379명령×4컨텍스트 실제 메뉴, nested40 actual selection/save/reopen/history/native, 실제 Web40 PDF, 일반24 native text exact. 벡터 차트84의 8,873 native vector paths, raster0/offpage0; RGBA600 alpha와 raster300/600 확인.
+- 1268/1268 실제 UI no-op 원본 GYO exact, 115개 엄격 수용 기준 75 verified / 35 verified_limited / 5 partial ([matrix](functional-spec-web-115.csv)). 구현률이 아닙니다. 실제 macOS/물리 모니터·IME·60fps/인쇄는 별도.
+
+**Independent Linux 검증:** 봉인본937 및 원본 bank1,022 SHA, 기본4 PDF10쪽, 기존 잘못 배치된 원고 HTTP400/명시적 복구3쪽 4,420자 정확, 워크북60쪽, 차트42, 출력 전 검사3쪽, 복원7을 통과했습니다. 실제 120/600쪽 문서의 수정을 반복해 출력한 총720쪽, 6,266,410,560 pixels @300DPI에서 차이0 및 전체 텍스트 exact. 시험지 prefix 및 legacy378 차단 검증. Windows 공개 staging에서도 4 PDF10쪽 및 복구3쪽4,420자 exact 통과.
+- **플랫폼별 남은 조판:** Windows의 초기 화면 540/540 속성·계획 exact. Linux에서 명시적 Noto font-map을 사용한 540개 실제 행 조건 중 360개 속성 exact(.47은357개); 기존 rich high-DPR 180개 localMax .75pt 오차는 동일하며 .48에서 새로 발생한 오차가 아닙니다. Cold chart 3건은 교정되었습니다. Windows의 native 한글5건 모두 수정, Linux 4/5; 275의 이전 분할은 그대로(4쪽 pixel exact, 원문 전체 유지). 256의 명시적 줄바꿈은 별도 개선 중. .49 후보의 실제 교정 증거는 .48 공개 코드에 포함되지 않습니다.
+- 선택형 Typst 원고는 제한된 일반 문장·기본 도형·사진이며, 추가 수식·차트 구조 지원과 고정 문장 원고 내보내기는 이후 별도 작업입니다.
+
+## 이전 버전 / Previous stable review (R0.4.47)
 
 **Web R0.4.47** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.47). 원본 GYO950/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본·교정본 각22. 기존 R54.5 및 사용자 원본 문서는 자동 변경하지 않습니다.
 - **시험지:** 일반 문서 prefix에 긴 Q41/Q45 문항, 1·2단 기존 문서 보존, 문제/정답/해설 global0/1/2×local0/1/2, 교사 prefix 표시/숨김 및 4 역할 PDF·해설 쪽번호. Native source strict와29개 비정상·보호 경로 차단. 순수 Q41 재검증, 학생/교사/정답 이전 픽셀 동일. 시험지 내부 교사 전용 쪽 보호.
