@@ -2,7 +2,7 @@ import {indexNotes,printableText} from './notes.mjs';
 import {readDocumentMeta} from './document-meta.mjs';
 const pua=/[\uE001-\uF8FF]/g;const markers=s=>Array.from(s.matchAll(pua),x=>x[0]);const key=c=>c.charCodeAt(0)-0xe000;
 const fail=()=>{throw Error('주석 표기는 그대로 유지하세요. 각주·미주의 추가 및 삭제는 관리 메뉴에서 처리합니다.')};
-export function noteStoryInfo(doc,old){
+export function noteStoryInfo(doc,old,{fixed=false}={}){
  if(!doc.meta.keyMap.has('GYO_NOTE'))return null;
  const m=readDocumentMeta(doc),index=indexNotes(doc,m),ids=new Set(old.map(x=>x.i)),text=old.map(x=>x.e.text).join(''),seq=markers(text);
  if(!seq.length)return null;
@@ -11,7 +11,7 @@ export function noteStoryInfo(doc,old){
  if(new Set(all).size!==all.length||all.some(c=>!index.byId.has(key(c)))||Object.keys(m.notes).length!==all.length||seq.some(c=>!ids.has(index.byId.get(key(c))?.index)))fail();
  let mapping=new Map(seq.map(c=>[c,printableText(c,index)]));if(new Set(mapping.values()).size!==mapping.size||[...mapping.values()].some(t=>text.includes(t)))fail();
  const feet=seq.filter(c=>!index.byId.get(key(c)).end);
- if(feet.length){
+ if(feet.length&&!fixed){
   // The bounded footnote case: one short footnote, no multi-column page,
   // no other fixed object on or after this story's first page.
   let first=Math.min(...old.map(x=>x.e.page));

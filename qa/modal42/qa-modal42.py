@@ -1,0 +1,72 @@
+from pathlib import Path
+import os,subprocess,socket,time,urllib.request,json,hashlib
+from playwright.sync_api import sync_playwright
+p=Path(__file__).parent;r=Path(os.environ['GYO_ROOT']);qa=p/'fixtures';o=Path(os.environ.get('GYO_OUTPUT',str(p/'matrix42')));o.mkdir(exist_ok=True)
+rows=json.loads((p/'discovery/result.json').read_text(encoding='utf8'))['cases'];seen=set();cases=[]
+for a in rows:
+ if 'title'in a and a['title']not in seen:seen.add(a['title']);cases.append(a)
+assert len(cases)==32
+srcs={'geo':'geometry.gyo','shape':'metadata-shape-origin.gyo','image':'ppi-small-image.gyo','geno':'metadata-genogram-origin.gyo','formula':'r0427-formula27.gyo','counsel':'counsel-lesbian.gyo','chart':'chart-korea.gyo','table':'portable21-table-merged.gyo','exam':'exam38/Q41-edited.gyo','workbook':'workbook33/default-1.gyo','note':'r0425-same-note-foot.gyo'}
+sample={28030,936,80,311,28041,968,825,1633}
+configs=[('normal',1440,900,1,cases),('compact',1093,614,1.25,cases),('mobile',390,844,2,[x for x in cases if x['id']in sample]),('dpr150',1366,768,1.5,[x for x in cases if x['id']in sample]),('dpr175',1366,768,1.75,[x for x in cases if x['id']in sample]),('dpr200',1366,768,2,[x for x in cases if x['id']in sample])]
+if os.environ.get('GYO_MODAL_SAMPLE')=='1': configs=[(c,w,h,d,[x for x in items if x['id'] in sample]) for c,w,h,d,items in configs if c in ('normal','compact','mobile')]
+with socket.socket()as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
+url=f'http://127.0.0.1:{port}';srv=subprocess.Popen(['node','server.mjs'],cwd=r,env={**os.environ,'PORT':str(port),'GYO_PORTABLE':'1','GYO_JOB_MODE':'portable','GYO_PORTABLE_LOCAL_BROWSER':'1'},creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+res=[]
+def ribbon_click(q,selector):
+ el=q.locator(selector)
+ if not el.is_visible():
+  panel=el.evaluate("(e)=>e.closest('.ribbon-overflow-panel')?.id||null")
+  if panel:q.locator('[aria-controls="'+panel+'"]').click(timeout=5000)
+ el.click(timeout=5000)
+def rectcheck(q):
+ return q.evaluate("""()=>{let m=document.querySelector('#modal'),b=document.querySelector('#modal-body'),r=m.getBoundingClientRect(),f=[...m.querySelectorAll('.dialog-foot button,#modal-close')].filter(x=>!x.hidden&&x.getClientRects().length).map(x=>{let z=x.getBoundingClientRect();return {id:x.id,x:z.x,y:z.y,w:z.width,h:z.height,inside:z.left>=r.left-1&&z.right<=r.right+1&&z.top>=r.top-1&&z.bottom<=r.bottom+1&&z.left>=-1&&z.top>=-1&&z.right<=innerWidth+1&&z.bottom<=innerHeight+1}});return {x:r.x,y:r.y,w:r.width,h:r.height,viewport:[innerWidth,innerHeight],inside:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,footer:f,horizontalOverflow:b.scrollWidth-b.clientWidth,verticalOverflow:b.scrollHeight-b.clientHeight,overflowX:getComputedStyle(b).overflowX,overflowY:getComputedStyle(b).overflowY,active:document.activeElement?.id??''}}""")
+try:
+ for _ in range(180):
+  try:urllib.request.urlopen(url+'/api/features',timeout=.6);break
+  except OSError:time.sleep(.2)
+ else:raise RuntimeError('startup')
+ with sync_playwright()as w:
+  b=w.chromium.launch(headless=True,**({'executable_path':os.environ['GYO_BROWSER']} if os.environ.get('GYO_BROWSER') else {'channel':'chrome'}))
+  for cfg,width,height,dpr,targets in configs:
+   d=o/cfg;d.mkdir(exist_ok=True);ctx=b.new_context(viewport={'width':width,'height':height},device_scale_factor=dpr,accept_downloads=True);q=ctx.new_page();errs=[];q.on('pageerror',lambda e:errs.append(str(e)));q.on('dialog',lambda e:e.accept());q.goto(url);q.wait_for_function("!document.body.classList.contains('is-starting')")
+   for case in targets:
+    ident,kind,label=case['id'],case['source'],case['label'];rec={'config':cfg,'dpr':dpr,'id':ident,'title':case['title']}
+    try:
+     src=qa/srcs[kind];raw=src.read_bytes();q.locator('#file').set_input_files(str(src));q.wait_for_function("!document.body.classList.contains('document-swapping')");q.wait_for_timeout(200)
+     if ident in {97,311,28041,28780,968,392,944,906,907}:
+      el=q.locator('#paper .element[data-index]').first
+      if el.count():el.click(timeout=5000)
+     ribbon_click(q,'#commands');q.locator('.gcp-search input').wait_for(timeout=5000);q.locator('.gcp-search input').fill(label);row=q.locator(f'.gcp-row[data-command-id="{ident}"]').first;row.wait_for(timeout=5000)
+     if row.get_attribute('aria-disabled')=='true':raise RuntimeError('actual command disabled: '+row.inner_text())
+     prev=q.locator('.gcp-preview').bounding_box();row.hover();q.wait_for_timeout(250);after=q.locator('.gcp-preview').bounding_box();rec['previewLayoutStable']=prev==after
+     if ident in sample and cfg in ('normal','compact','mobile'):q.screenshot(path=d/f'{ident}-palette.png')
+     row.click();q.locator('#modal[open]').wait_for(timeout=10000);q.wait_for_timeout(200)
+     title=q.locator('#modal-title').inner_text();assert title==case['title'],(title,case['title'])
+     rec['before']=rectcheck(q);q.screenshot(path=d/f'{ident}-modal.png')
+     focus=[]
+     for _ in range(6):
+      q.keyboard.press('Tab');focus.append(q.evaluate("""()=>{let m=document.querySelector('#modal'),e=document.activeElement,r=e?.getBoundingClientRect(),b=m.getBoundingClientRect();return {tag:e?.tagName,id:e?.id||'',contained:m===e||m.contains(e),inBounds:!r||r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1}}"""))
+     rec['tab']=focus;reverse=[]
+     for _ in range(6):
+      q.keyboard.press('Shift+Tab');reverse.append(q.evaluate("()=>{let m=document.querySelector('#modal'),e=document.activeElement;return {tag:e?.tagName,id:e?.id||'',contained:m===e||m.contains(e)}}"))
+     rec['reverseTab']=reverse
+     if ident in sample:
+      h=q.locator('.dialog-head').bounding_box();x=h['x']+min(100,h['width']*.3);y=h['y']+min(20,h['height']/2);q.mouse.move(x,y);q.mouse.down();q.mouse.move(x+70,y+55,steps=6);q.mouse.up();q.wait_for_timeout(100);rec['dragged']=rectcheck(q);q.screenshot(path=d/f'{ident}-drag.png')
+     q.keyboard.press('Escape');q.wait_for_timeout(120);rec['escapeClosed']=not q.locator('#modal').evaluate('(e)=>e.open');rec['focusAfterEsc']=q.evaluate("document.activeElement?.id||document.activeElement?.tagName")
+     if not rec['escapeClosed']:
+      if q.locator('#cancel').is_visible():q.locator('#cancel').click()
+      elif q.locator('#modal-close').is_visible():q.locator('#modal-close').click()
+     if cfg in ('normal','compact'):
+      with q.expect_download(timeout=10000)as dl:ribbon_click(q,'#save')
+      f=d/f'{ident}-source.gyo';dl.value.save_as(f);rec['sourceExact']=f.read_bytes()==raw
+    except Exception as e:
+     rec['error']=str(e).splitlines()[0]
+     q.keyboard.press('Escape');q.wait_for_timeout(100)
+     if q.locator('#modal').evaluate('(e)=>e.open') and q.locator('#modal-close').is_visible():q.locator('#modal-close').click()
+    finally:
+     res.append(rec);(o/'progress.json').write_text(json.dumps(res,ensure_ascii=False,indent=2),'utf8');print(cfg,ident,rec.get('error')or (str(rec['before']['inside'])+' footer '+str(all(x['inside']for x in rec['before']['footer']))+' focus '+str(all(x['contained']for x in rec['tab']))),flush=True)
+   (d/'errors.json').write_text(json.dumps(errs,ensure_ascii=False),'utf8');ctx.close()
+  b.close()
+ (o/'final.json').write_text(json.dumps(res,ensure_ascii=False,indent=2),'utf8');print('total',len(res),'errors',sum('error'in x for x in res))
+finally:srv.terminate();srv.wait()

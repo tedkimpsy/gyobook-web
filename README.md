@@ -1,8 +1,21 @@
-# Gyobook Web / 교재공방 Web R0.4.41
+# Gyobook Web / 교재공방 Web R0.4.42
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.42** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.42). 원본 GYO 950종 + 자산72개(1,022 SHA 유지), native128, special14, 상담11, 임상 원본/교정본 각22. 원본 R54.5와 기존 사용자 문서는 수정하지 않았습니다.
+- **쪽 설정:** 여백5–65mm/블록 간격0–30mm/단 사이2–30mm/높이≥150mm·너비≥28mm 및 빈 값 차단. 실제 4쪽 혼합 방향·여백 독립 설정, 2쪽 일반 연속 본문→가로2단3쪽6조각 4,290 nonspace PDF·native 정확, 고급 혼합 전체 reflow 안전 차단.
+- **복제:** 연속 본문 UUID 독립 생성, 3→6쪽 원본·복제 독립, 부분 복제/삭제/순서·서식화가 story를 자르면 차단. Undo/Redo·재열기/native6쪽.
+- **클립보드:** 실제 PNG/JPEG decode 및 EXIF 이미지 검사, 잘못된 입력 차단, 48MB source 제한, 이미지 중복 방지. GRID680 4×5 quoted TSV/빈칸/한글, Excel 복합 클립보드 2×2 네 셀 정확·이미지0; 병합/25열 차단, 단일 text+image 원본 정책 유지. 저장/재열기/native/PDF.
+- **카운트다운 V22·각주:** 원본 strict 0–60, presets/±1, 폭/공간 및 새 쪽 선택. 각주2/미주1 객체에서 anchor 보호, 일반 한글 고정 본문 안전 편집과 fit, 과다 입력·시험지 역할 변조 차단, 실제 4p PDF와 source/history.
+- **모달:** 32종 actual normal/compact + mobile/DPR subset 총96 상태, 1,152 Tab/ShiftTab 전부 모달 내부; modal/표시된 footer·Escape·preview96, drag48, source64 exact. 최종 integrated48 상태576 Tab/ShiftTab, JS0. 단순 쪽 찾기/링크/웹 카드 550px. 기존 mobile 표/도해 내부 가로 스크롤과 compact 각주 focus scroll은 알려진 후속 개선점이며, 물리 모니터 검증은 아닙니다. `qa/modal42/qa-modal42.py` 재현은 `GYO_ROOT`, `GYO_BROWSER`(선택), `GYO_MODAL_SAMPLE=1` 환경 변수로 가능합니다.
+- **서식:** 실제 혼합 기존 문서 뒤 133/133 일반 서식과 archive 13/13 새 문서, 고급 보호3/3. 기존 T01–55 baked 쪽번호와 동적 쪽번호 중복 시각 문제는 .43 별도 검토, .42 원본 미변경. .41 gallery200 native/199 일반 Web 출력, 보호 S08 일반 출력 차단 유지.
+- 115개 수용 기준: 52 verified / 29 verified_limited / 34 partial ([matrix](functional-spec-web-115.csv)). 기능 구현률 또는 전체 Mac/물리 IME/인쇄/복합 문서 자동 reflow 검증 완료 주장이 아닙니다.
+
+**Independent Linux final gate:** exact 924 sealed archive entries plus canonical 1,022 hashes; common engine inputs unchanged. Baseline10p/clip3p/workbook60p, chart42 and restore7, fitting preflight3p and historic invalid400. Real four-page independent settings and single-story 3p/6 fragments, partial story blocked/full6p distinct UUID with independent edit/reorder. Fixed note2+1 anchor, duplicate/reorder, limit4001 and cancel, forged all3 API400. Native Clipboard PNG/EXIF/TSV4×5 and mixed priority, countdown0/1/60 and V17. Actual modal24 cross-width focus/bounds/footer and JS0, gallery6 append/source exact. Windows exact staged smoke10p and repaired clipping3p/4420 exact; original invalid denied. Known inherited baked folio duplication when T01–55 appended to destinations with auto folio is under correction separately, not a new .42 regression.
+
+## 이전 버전 / Previous stable review (R0.4.41)
 
 **Web R0.4.41** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.41). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각22개 유지. 원본 Windows R54.5와 사용자 GYO는 수정하지 않았습니다.
 - **직접 편집:** 글자 크기 4–100pt, 행간 .8–4, 증가/감소 .5pt/.05, 문단 간격0/12.34/30mm, invalid31, 초기화 및 취소·Undo/Redo. 고정 텍스트 높이 맞춤 및 다른 개체 충돌 차단, native 4 cases18 source/geometry fields. 그룹 내부 구성요소 전환 시 미확정 텍스트/수치 보존, 원본 수동 그룹 이미지/글자/도형 범위, 특수 블록 보호. 실제 2/5개 그룹 및 native3; path 편집점 frame 밖 이동/숫자 오류 차단, curve/add/delete/history·native16.
