@@ -21,7 +21,10 @@ export function bestSlot(doc,pg,point,h=7){let meta=readDocumentMeta(doc),slots=
 }
 const storyInheritedKeys=new Set(['GYO_ROLE','GYO_FONT','GYO_KWORD']);
 function inheritedStoryRows(doc,items){let sig=null,slots=[];for(let {i} of items){let rows=[...(doc.meta.objectMap.get(i)?.entries()??[])].filter(([k])=>storyInheritedKeys.has(k)).map(([k,line])=>({k,suffix:line.trim().replace(/^\S+\s+\d+/,'' )})).sort((a,b)=>a.k.localeCompare(b.k));let now=JSON.stringify(rows);if(sig===null){sig=now;slots=rows}else if(sig!==now)throw Error('본문 조각의 글꼴·스타일이 서로 다릅니다.');}return slots}
-export function canMixedFlow(doc,id,storyId){
+export function canMixedFlow(doc,id,storyId){return inspectMixedFlow(doc,id,storyId,false)}
+// Used for an in-frame reference edit only. Never grants permission to reflow around protected anchors.
+export function canReferenceInAnchoredFrame(doc,id,storyId){return inspectMixedFlow(doc,id,storyId,true)}
+function inspectMixedFlow(doc,id,storyId,fixedReference){
  if(doc.meta.keyMap.has('GYO_EXAM'))return false;
  let a=doc.items.map((e,i)=>({e,i})).filter(({e})=>storyId(e)===id);
  if(!a.length||a.some(({e,i})=>e.group!==0||[...(doc.meta.objectMap.get(i)?.keys()??[])].some(k=>k!=='GYO_BOOKREF'&&k!=='GYO_GAP'&&!storyInheritedKeys.has(k))))return false;try{let gaps=a.filter(({i})=>persistedBodyGap(doc,i)!==null);if(gaps.length>1||gaps.length===1&&gaps[0].i!==a.at(-1).i)return false}catch{return false}
@@ -36,7 +39,7 @@ export function canMixedFlow(doc,id,storyId){
   }
   if(doc.meta.keyMap.has('GYO_BOOKREF')||doc.items.some(e=>e.data==='toc:live:1')){
    let r=readReferences(doc);linkManifest(doc);storyLinks(doc,a);
-   if([...r.refs].some(([i,r])=>ids.has(i)?!!r.id:doc.items[i].page>=first)||doc.items.some(e=>e.data==='toc:live:1'&&e.page>=first))return false;
+   if([...r.refs].some(([i,r])=>ids.has(i)?!!r.id:!fixedReference&&doc.items[i].page>=first)||(!fixedReference&&doc.items.some(e=>e.data==='toc:live:1'&&e.page>=first)))return false;
   }
   return true;
  }catch{return false}

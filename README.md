@@ -1,6 +1,13 @@
-# Gyobook Web / 교재공방 Web R0.4.57
+# Gyobook Web / 교재공방 Web R0.4.57.1
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
+
+## R0.4.57.1 reference and final software QA (2026-12-24 KST)
+
+- Dynamic figure/table references can now be inserted within a known safe existing ordinary paragraph frame even when later captions or a live table of contents prevent reflow. A genuine lack of space, a chapter-heading target, or no valid cursor position is disabled before application. No arbitrary downstream reflow is permitted.
+- Real before/after browser regression: six conditions, 12 runs. Ordinary, protected caption prefix and live TOC prefix all save/reopen/Undo/Redo and export; pages 4/4/5, all later 3/3/4 pages' RGB pixels unchanged at 300 dpi, existing element positions and links preserved, one additional valid link. Four actual TOC positions/destinations preserved. Invalid room/heading/selection cases all source unchanged.
+- On the exact R0.4.57 tag, slash dispatch 342 routes x four document contexts = 1,368, 291 unique command IDs; 1,169 active / 199 blocked, 814 wizard open/cancel, 81 immediate mutations all undo/redo byte-identical, no page exceptions or unexpected changes; separate 10 conditional routes and dynamic references. This is not 1,368 unique features or exhaustive arbitrary wizard data combinations. The earlier 379 IDs x four full-menu contexts were checked on the R0.4.56 plus correction candidate, not falsely attributed to the exact .57 tag. 212 actual insertion workflows: 194 ordinary, 16 exam starts and 2 context-dependent insertion/edit paths; history/reopen verified where applicable.
+- All previous .57 fixes, source bank files, and standard PDF output retained. Physical printer, monitor, and hardware Korean IME are not tested in this phase; optional editable Typst is an independent typesetting route (ordinary PDF is the editor-matching route). The long-document whole commit remains in seconds despite fast first display and latest-revision safety. The macOS native prototype remains parked per user direction.
 
 ## R0.4.57 software review (2026-12-24 KST)
 

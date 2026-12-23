@@ -1,6 +1,6 @@
 ﻿id,requirement,R0.4.56_strict_status,R0.4.57_software_scope,evidence_and_limit
-A01,전체 메뉴·전체 블록/왼쪽 insertion rail,verified_limited,software_dispatch_verified_individual_continuing,379 IDs x4 actual dispatch; 233 boundary retries; individual insertion/slash replay still underway.
-A02,/ 블록 삽입·계층 하위 메뉴·hover 미리보기,verified_limited,software_verified_scope_additional_replay_continuing,Mobile and desktop hover/keyboard focus fixes; actual leaf replay continues.
+A01,전체 메뉴·전체 블록/왼쪽 insertion rail,verified_limited,software_verified_dispatch_and_supported_insertion_scope,"379 x4 contexts on correction candidate, 233 boundary retries, 212 real insertion workflows; actual .57 separate 1368 slash routes. Individual arbitrary wizard value combinations are not a finite count."
+A02,/ 블록 삽입·계층 하위 메뉴·hover 미리보기,verified_limited,software_verified_dispatch_and_reference_scope,"Actual sealed .57 342x4=1368 paths, 81 immediate mutations undo/redo exact, 10 conditional routes. .57.1 dynamic references guarded and safe existing-frame insertion, 12 real before/after cases."
 A03,질문/보고서/도형 유형 선택 flyout,verified,prior_verified_regression_scope,"Prior verified criterion, no untested physical claim; product regressions checked."
 A04,선택 텍스트 서식 floating bar,verified,prior_verified_regression_scope,"Prior verified criterion, no untested physical claim; product regressions checked."
 A05,글꼴 선택,verified_limited,software_verified_windows_scope,"Installed fonts 434 + bundled, fallback actual; macOS paused."
@@ -79,7 +79,7 @@ A23,개체 복제·삭제·계층 정렬과 배치/셀 context menu,verified,pri
 B15,쪽 순서 변경·삭제·새 쪽 및 이어진 콘텐츠 경고,verified,prior_verified_regression_scope,"Prior verified criterion, no untested physical claim; product regressions checked."
 G03,시작 로딩창과 초기화 handoff,verified_limited,software_verified_physical_deferred,"16 stages, 369 browser frames plus saved-facing startup actual, physical window/display not measured."
 G04,DPI anchor·모달 위치 조정 및 도움말 tooltips,verified_limited,software_verified_physical_deferred,"Viewport/DPR modal containment, focus, keyboard, no stale popup; physical monitor move deferred."
-X01,쓰기 모드 삽입 지점 / 블록 경계,verified_limited,software_implemented_verified_safe_scope,"Mixed portrait/landscape and two-column inserts, source/history exact; ambiguous protected structures guarded."
+X01,쓰기 모드 삽입 지점 / 블록 경계,verified_limited,software_implemented_verified_safe_scope,"Mixed portrait/landscape and two-column inserts, source/history exact; ambiguous protected structures guarded. Additional .57.1 safe reference placement in existing prefix frame, without changing later caption/TOC pages; invalid targets disabled."
 X02,동일 문단 여러 줄의 실제 입력,verified_limited,software_verified_physical_deferred,"90 actual edit trials, 1087 observed frames, source exact; hardware flicker deferred."
 X03,페이지 연속 글쓰기와 이전 쪽 병합,verified,prior_verified_regression_scope,"Prior verified criterion, no untested physical claim; product regressions checked."
 X04,캐럿 키보드 및 줄간 이동,verified_limited,software_verified_physical_deferred,Actual caret/selection/CDP plus prior scope; actual physical keyboard/IME deferred.

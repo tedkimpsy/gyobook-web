@@ -7,12 +7,13 @@ import {makeNativeRichMeter} from './native-rich-height.mjs';
 import {footnoteReservation} from './notes.mjs';
 import {rawRows} from './raw-rows.mjs';
 import {readDocumentMeta} from './document-meta.mjs';
-import {pageFrames,pageSlots,canMixedFlow,replaceStory,persistedBodyGap} from './mixed-flow.mjs';
+import {pageFrames,pageSlots,canMixedFlow,canReferenceInAnchoredFrame,replaceStory,persistedBodyGap} from './mixed-flow.mjs';
 const seg=new Intl.Segmenter('ko',{granularity:'grapheme'}), tag=/^webflow:v1:[0-9a-f-]{36}$/;
 export function storyId(e){return e?.kind===0&&tag.test(e.data)?e.data:null}
 export function newStory(){return 'webflow:v1:'+crypto.randomUUID()}
 export function storyItems(doc,id){return doc.items.map((e,i)=>({e,i})).filter(x=>storyId(x.e)===id)}
 export function canFlow(doc,id){return canMixedFlow(doc,id,storyId)}
+export function canPlaceReferenceWithoutReflow(doc,id){return canReferenceInAnchoredFrame(doc,id,storyId)}
 // Exact text-measurement cache; scoped to the current document/font environment.
 // A hit replaces the same DOM measurement, not a guessed line-break decision.
 function skinNativeHeight(e,family,text){let c=document.createElement('canvas').getContext('2d');c.font=(e.bold?'700':'400')+' 400px "'+family.replaceAll('"','')+'",Pretendard,sans-serif';let limit=Math.max(1,Math.floor(e.w/(e.pt*25.4/72/400))),n=0;for(let s of text.replace(/\r\n?/g,'\n').split('\n')){do{let cut=s.length;if(c.measureText(s).width>limit){let bs=[0,...Array.from(seg.segment(s),x=>x.index+x.segment.length)],lo=0,hi=bs.length-1;while(lo<hi){let mid=Math.ceil((lo+hi)/2);if(c.measureText(s.slice(0,bs[mid])).width<=limit)lo=mid;else hi=mid-1}cut=nativeBoundary(s,bs[lo]);if(cut<=0)throw Error('본문 너비에 글자를 배치할 수 없습니다.')}n++;s=s.slice(cut)}while(s.length)}return Math.ceil((1.1+Math.max(0,n-1)*e.step)*e.pt*96/72)}
