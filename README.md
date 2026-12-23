@@ -1,8 +1,22 @@
-# Gyobook Web / 교재공방 Web R0.4.35.1
+# Gyobook Web / 교재공방 Web R0.4.36.1
 
-Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank, not the native Windows editor, Electron package, user account backend, or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 검토판 / Current stable review
+
+**Web R0.4.36.1** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.36.1). 원본 GYO950+자산72(1,022개), native128/special14/counselling11과 임상 교정 파생22 및 원본22 SHA 유지. R0.4.36은 독립 Linux 검수에서 rich 텍스트 기준선이 −0.75pt 달라 공개하지 않았습니다. .36.1은 실제 `textRendering`을 복제해 공통 기준선을 측정하며 상수 위치 보정을 하지 않습니다.
+
+- **서식 본문 공통 좌표:** 기본 Pretendard 일반 rich 본문6쪽 18블록의 화면과 PDF 동일 SVG ordered attributes 및 원본 source, 300DPI 52,220,088 동일 렌더러 픽셀 차이0. Cold 장문5쪽 반복3회(15쪽, 130,550,220픽셀) 동일 기준과 내용 확인, 20회/200 최초 상태 및 Bold 지연 검수. 실제 서식/혼합 크기/marker/선택 범위/페이지 이동/모의 CDP IME/붙여넣기/저장·복귀. 다른 글꼴·복합 bidi/URL·emoji/tab, 모든 물리 IME/모니터에서의 동일성은 범위 밖이며 기존 fallback을 보존합니다.
+- **임상/수식/고정 라벨:** TB45/46/49–61 15종 실제 점수 수정·저장·재열기·PDF, 5,670 공통 위치, 독립 integrated 15쪽 130,550,220 픽셀 차이0 (교정 candidate와 동일 렌더러). 수식22종 6쪽/640 공통 math glyph plan과 실제 PDF, fixed105/V30/V54 138 공통 anchor/3쪽, 실제 편집·복귀 검증. 표468/468과 세로/가로 혼합2쪽 기존 동일 렌더러 검수 보존. 이 수치는 모든 개별 PDF 뷰어 숫자 표현이나 다른 OS 화면 안티앨리어싱까지 동일하다는 뜻이 아닙니다.
+- **각주·미주:** 미선택 메뉴 null 오류 및 빈 미리보기 수정, 실제 source1→출력2쪽 읽기 전용 미리보기와 기존 미주 편집, 원본 GYO 보존. 생성 출력 쪽을 편집 원본 쪽으로 오인하지 않게 구분했습니다.
+- **Typst 서식함(85):** 명령6은 검증 범위의 편집 가능한 Typst ZIP을 생성하고 명령85는 사용자가 명시적으로 보관한 실제 ZIP을 목록·다운로드합니다. 독립 파일 이름 입력, 빈 이름/중복 거부, 경로 구분자 정제, 390/768/1366 화면에서 compact modal·키보드·클리핑 검사. 실제 브라우저 프로세스 종료/재실행 후 같은 프로필 및 origin 보존. 다른 브라우저/포트에는 공유되지 않습니다. 다른 경로의 OS 폴더 열기나 동기화 서비스를 제공하지 않습니다. 일반 PDF 내보내기는 기존 엔진이며 Typst 강제 사용이 아닙니다. Desktop 관리형 파일 저장/폴더 버튼은 별도 로컬 검토 범위입니다.
+- 원본 379명령 정적 인벤토리: host235, template139, navigation5, 미연결0 (85는 제한된 관리형 브라우저 재사용 흐름). 이는 모든 명령의 모든 조건, 115개 기능군의 완전 동등성, 물리 Mac/인쇄 검증을 의미하지 않습니다. `all-tools-action-map-36.csv`, `functional-spec-web-115.csv` 명시.
+
+**Independent Linux final gate (sealed R0.4.36.1):** 906/906 archive member SHA verified; exact app/rich module and canonical 1,022 bank hashes; rich6 + cold long5 =11 pages, 95,736,828 same-engine pixels @300DPI difference0, ordered SVG attrs and source exact. Baseline 4/10p, invalid imported body direct HTTP400 and explicitly repaired 3p/4,420 characters exact, authored workbook16 roles 60p with native page/marker mapping and student-private absent, chart diagnostic42 statuses. Earlier unchanged features independently verified (cold long15p, clinical15, formula22/6p640, notes2p, fixed3p138, caret42+10, table468/mixed2p and browser85 actual same-origin persistent process restart). Windows final staged 4/10p + repair3p passed and prior integrated browser85 actual save/download/restart/duplicate/source-preservation gate passed. No physical printing. Original R0.4.36 is intentionally not a public release.
+
+Reproduce using `python qa/smoke-review.py`, `python qa/body-clip341-smoke.py`, `python qa/workbook34-smoke.py`; for the actual local-browser Typst library, set `GYO_ROOT` to the checkout, `GYO_TEST_CHROMIUM` to the tested Chromium executable if needed, and `GYO_TYPST` to optional Typst CLI, then run `python qa/command85/qa-command85-portable.py` (synthetic source and isolated persistent browser profile; local origin, no user data transfer). Rich6 synthetic common-coordinate parity: `python qa/rich-common36/qa-common.py` (set `GYO_QA_ROOT` and `GYO_QA_CHROMIUM` if needed). Existing canonical SVG and optional source6 reproducibility scripts remain available below. Use the installation and bundled Hunspell build/probe commands below.
+
+## R0.4.35.1 release verification (historical)
 
 **Web R0.4.35.1** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.35.1). 원본 canonical GYO950 + 자산72(1,022개), 이전 native128/special14/counselling11 및 임상 파생22와 원본22의 SHA 보존. 기존 사용자 문서나 R54.5 Windows 프로그램은 수정하지 않았습니다. .35는 교차 플랫폼 검수에서 Linux 일부 표의 가운데 정렬 좌표가 달라 공개하지 않았습니다.
 

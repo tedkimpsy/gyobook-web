@@ -1,5 +1,6 @@
 import {wrapMetrics,canonicalPlainLinePlan} from './korean-wrap.mjs';
 const metricCache=new Map();
+if(typeof document!=='undefined'&&document.fonts)for(const e of ['loading','loadingdone','loadingerror'])document.fonts.addEventListener(e,()=>metricCache.clear());
 function exactPretendardCap(style){return /^\s*["']?Pretendard["']?(?:,|$)/.test(style.fontFamily)&&['400','500','600','700'].includes(style.fontWeight)?parseFloat(style.fontSize)*1448/2048:null}
 export function baselineOffset(el){
  const s=getComputedStyle(el),fontSize=parseFloat(s.fontSize),lineHeight=parseFloat(s.lineHeight),key=[s.fontFamily,s.fontWeight,s.fontStyle,s.textRendering,fontSize,lineHeight].join('|');
@@ -7,14 +8,14 @@ export function baselineOffset(el){
  let p=document.createElement('div');Object.assign(p.style,{position:'fixed',left:'-99999px',visibility:'hidden',whiteSpace:'nowrap',fontFamily:s.fontFamily,fontWeight:s.fontWeight,fontStyle:s.fontStyle,textRendering:s.textRendering,fontSize:s.fontSize,lineHeight:s.lineHeight,padding:'0',margin:'0',border:'0',width:'auto',height:'auto'});
  let h=document.createElement('span');h.textContent='H';let mark=document.createElement('span');Object.assign(mark.style,{display:'inline-block',width:'0px',height:'0px',verticalAlign:'baseline'});p.append(h,mark);document.body.append(p);
  let baseline=mark.getBoundingClientRect().top-p.getBoundingClientRect().top;p.remove();let c=document.createElement('canvas').getContext('2d');c.font=[s.fontStyle,s.fontWeight,s.fontSize,s.fontFamily].join(' ');let cap=c.measureText('H').actualBoundingBoxAscent;if(!Number.isFinite(cap)||cap<=0||!Number.isFinite(baseline))return 0;
- let delta=.12*fontSize+cap-baseline;metricCache.set(key,delta);if(metricCache.size>512)metricCache.clear();return delta;
+ let delta=.12*fontSize+cap-baseline;if(document.fonts?.status!=='loading')metricCache.set(key,delta);if(metricCache.size>512)metricCache.clear();return delta;
 }
 // Rich runs may exceed the base font. Measure the actual first line baseline,
  // rather than applying the base-font offset to a taller inline line box.
 export function richBaselineOffset(el){
  const first=el.querySelector('.rich-run');if(!first)return baselineOffset(el);
  const root=getComputedStyle(el),probe=document.createElement('div');
- for(let k of ['fontFamily','fontWeight','fontStyle','fontSize','lineHeight','letterSpacing','whiteSpace','wordBreak','overflowWrap','lineBreak','textAlign'])probe.style[k]=root[k];
+ for(let k of ['fontFamily','fontWeight','fontStyle','fontSize','lineHeight','letterSpacing','whiteSpace','wordBreak','overflowWrap','lineBreak','textAlign','textRendering'])probe.style[k]=root[k];
  if(el.style.lineHeight)probe.style.lineHeight=el.style.lineHeight;
  Object.assign(probe.style,{position:'fixed',left:'-99999px',top:'0',visibility:'hidden',width:root.width,margin:'0',padding:'0',border:'0',boxSizing:'border-box'});
  probe.append(...Array.from(el.childNodes,n=>n.cloneNode(true)));document.body.append(probe);
@@ -73,7 +74,7 @@ function alignCellInk(el){
  }else el.replaceChildren(svg);
  el.style.overflow='visible';el.dataset.nativeBaseline='1';el.dataset.cellInkApplied='1';el.dataset.cellInkPlan=JSON.stringify(model);return true;
 }
-function alignPlainNativeRows(el){
+export function alignPlainNativeRows(el){
  if(!el.dataset.canonicalPlain||el.childElementCount||el.dataset.rich==='1'||el.dataset.cellInk==='1'||!el.textContent.trim()||!el.isConnected)return false;
  const meta=JSON.parse(el.dataset.canonicalPlain),style=getComputedStyle(el);if(exactPretendardCap(style)===null||/\p{Extended_Pictographic}|[\u0590-\u08ff\t]/u.test(el.textContent))return false;
  let plan=canonicalPlainLinePlan(el,meta);if(!plan)return false;
@@ -85,10 +86,78 @@ function alignPlainNativeRows(el){
  gap(plan.text.slice(at));if(svg.textContent!==plan.text)return false;el.replaceChildren(svg);el.style.overflow='visible';el.dataset.nativeBaseline='1';el.dataset.nativePlainRows=String(plan.rows.length);el.dataset.canonicalPlan=JSON.stringify(plan.rows.map(row=>[row.start,row.end,row.idx,fixed(meta.x*72/25.4+row.x*.75),fixed(meta.y*72/25.4+row.y*.75)]));return true;
 }
 
+// Common fixed physical rich DOM: preserve native flowing text, selectable markup,
+// backgrounds, decoration and shaping; use a canonical 96dpi layout before zoom.
+const richBaselineCache=new Map();
+if(typeof document!=='undefined'&&document.fonts)for(const e of ['loading','loadingdone','loadingerror'])document.fonts.addEventListener(e,()=>richBaselineCache.clear());
+function richRangeBaseline(style){
+ const key=[style.fontFamily,style.fontSize,style.fontWeight,style.fontStyle,style.lineHeight,style.textRendering].join('|');if(richBaselineCache.has(key))return richBaselineCache.get(key);
+ const ctx=document.createElement('canvas').getContext('2d');if(ctx){ctx.font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');const ascent=ctx.measureText('H').fontBoundingBoxAscent;if(Number.isFinite(ascent)&&ascent>0){if(document.fonts?.status!=='loading')richBaselineCache.set(key,ascent);if(richBaselineCache.size>512)richBaselineCache.clear();return ascent}}
+ let p=document.createElement('div'),t=document.createTextNode('H'),mark=document.createElement('span');Object.assign(p.style,{position:'fixed',left:'-99999px',top:'0',visibility:'hidden',whiteSpace:'pre',fontFamily:style.fontFamily,fontSize:style.fontSize,fontWeight:style.fontWeight,fontStyle:style.fontStyle,lineHeight:style.lineHeight,textRendering:style.textRendering,margin:'0',padding:'0',border:'0'});Object.assign(mark.style,{display:'inline-block',width:'0px',height:'0px',verticalAlign:'baseline'});p.append(t,mark);document.body.append(p);let range=document.createRange();range.selectNodeContents(t);let b=mark.getBoundingClientRect().top-range.getBoundingClientRect().top;p.remove();if(document.fonts?.status!=='loading')richBaselineCache.set(key,b);if(richBaselineCache.size>512)richBaselineCache.clear();return b;
+}
+function richPhysicalPlan(ink,meta,delta,src){
+ const probe=ink.cloneNode(true);Object.assign(probe.style,{position:'fixed',left:'0px',top:'0px',visibility:'hidden',opacity:'1',transform:'none',pointerEvents:'none'});document.body.append(probe);try{
+ const r=probe.getBoundingClientRect(),walker=document.createTreeWalker(probe,NodeFilter.SHOW_TEXT),range=document.createRange(),seg=new Intl.Segmenter('ko',{granularity:'grapheme'}),groups=[];let n,offset=0,last=null;
+ while(n=walker.nextNode()){
+  const style=getComputedStyle(n.parentElement),base=richRangeBaseline(style),format={fontFamily:style.fontFamily,fontWeight:style.fontWeight,fontStyle:style.fontStyle,fontSize:parseFloat(style.fontSize)*.75,letterSpacing:style.letterSpacing==='normal'?'normal':parseFloat(style.letterSpacing)*.75+'px',fill:style.color,background:style.backgroundColor,textDecoration:style.textDecorationLine,textRendering:style.textRendering};
+  for(const g of seg.segment(n.data)){let a=offset+g.index,b=a+g.segment.length;range.setStart(n,g.index);range.setEnd(n,g.index+g.segment.length);let q=range.getBoundingClientRect();
+   if(!q.width||!q.height||g.segment.includes('\n')){last=null;continue}
+   let x=(q.left-r.left)*.75,y=(q.top-r.top+base+delta)*.75,top=(q.top-r.top+delta)*.75,w=q.width*.75,h=q.height*.75;let chunk=/[A-Za-z]/.test(n.data)?(/^[A-Za-z\p{Mark}]+$/u.test(g.segment)?'latin':/^[\uac00-\ud7a3]+$/u.test(g.segment)?'hangul':'single'):'whole';
+   if(last&&last.node===n&&last.end===a&&last.chunk===chunk&&chunk!=='single'&&Math.abs(last.y-y)<.015){last.end=b;last.width=x+w-last.x;last.h=Math.max(h,last.h)}
+   else{last={node:n,start:a,end:b,x,y,top,width:w,h,format,chunk};groups.push(last)}
+  }offset+=n.length;last=null;
+ }
+ if(!groups.length||groups.some(g=>!Number.isFinite(g.x+g.y+g.width+g.h)))return null;
+ return groups.map(({node,...g})=>g);
+ }finally{probe.remove()}
+}
+function richVectorOutput(el,wrap,ink,plan,m,src,er,pr,ratio){
+ const ns='http://www.w3.org/2000/svg',mk=t=>document.createElementNS(ns,t),svg=mk('svg'),fixed=v=>Math.round(v*64)/64,shift=m.outputShift||0,ox=fixed((m.x+shift)*72/25.4),oy=fixed((m.y+shift)*72/25.4),gx=v=>fixed(ox+v),gy=v=>fixed(oy+v);
+ svg.setAttribute('viewBox','0 0 1 1');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('class','native-rich-svg');svg.setAttribute('aria-hidden','true');svg.style.cssText='position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;user-select:none;transform-origin:0 0;transform:'+(m.screen?'scale('+(ratio*96/72)+')':'translate('+(-(er.left-pr.left))+'px,'+(-(er.top-pr.top))+'px) scale(1.3333333333333333)');
+ let at=0;const gap=t=>{if(t){let h=mk('text');h.style.display='none';h.textContent=t;svg.append(h)}};
+ for(const row of plan){
+  gap(src.slice(at,row.start));const f=row.format;
+  if(f.background!=='rgba(0, 0, 0, 0)'&&f.background!=='transparent'){let bg=mk('rect');bg.setAttribute('x',String(gx(row.x)));bg.setAttribute('y',String(gy(row.top)));bg.setAttribute('width',String(row.width));bg.setAttribute('height',String(row.h));bg.setAttribute('fill',f.background);svg.append(bg)}
+  let line=mk('text');line.setAttribute('class','native-rich-svg-run');line.setAttribute('x',String(gx(row.x)));line.setAttribute('y',String(gy(row.y)));line.setAttribute('font-size',String(f.fontSize));line.setAttribute('textLength',String(row.width));line.setAttribute('lengthAdjust','spacing');line.setAttribute('text-anchor','start');line.setAttribute('xml:space','preserve');line.setAttribute('fill',f.fill);line.setAttribute('stroke','none');Object.assign(line.style,{fontFamily:f.fontFamily,fontWeight:f.fontWeight,fontStyle:f.fontStyle,letterSpacing:f.letterSpacing,textDecoration:f.textDecoration,whiteSpace:'pre',textRendering:f.textRendering});line.textContent=src.slice(row.start,row.end);svg.append(line);at=row.end;
+ }
+ gap(src.slice(at));if(svg.textContent!==src)return false;
+ if(m.screen){svg.style.willChange='transform';svg.style.backfaceVisibility='hidden';svg.dataset.richVisualFor=el.dataset.index||'';el.after(svg);el._canonicalRichSvg=svg;ink.style.opacity='1';ink.classList.add('canonical-rich-editor-overlay')}else wrap.replaceChildren(svg);el.dataset.canonicalRichVector='1';return true;
+}
+
+function alignRichCanonical(el){
+ if(!el.dataset.canonicalRich||el.dataset.rich!=='1'||el.dataset.cellInk==='1'||!el.isConnected||el.querySelector('a')||!el.textContent.trim())return false;
+ const m=JSON.parse(el.dataset.canonicalRich),s=getComputedStyle(el),unit=96/25.4;
+ if(exactPretendardCap(s)===null||/\p{Extended_Pictographic}|[\u0590-\u08ff\t]/u.test(el.textContent))return false;
+ if([...el.querySelectorAll('.rich-run')].some(n=>exactPretendardCap(getComputedStyle(n))===null))return false;
+ const page=el.closest(m.screen?'.paper':'.sheet');if(!page)return false;
+ let ratio=m.screen?(m.zoom||parseFloat(s.fontSize)/(m.pt*96/72)):1;if(!(ratio>0))return false;
+ const src=el.textContent,er=el.getBoundingClientRect(),pr=page.getBoundingClientRect(),shift=m.screen?0:(m.outputShift||0),fixed=v=>Math.round(v*64)/64;
+ let wrap=document.createElement('div'),ink=document.createElement('div');wrap.className='baseline-clip';ink.className='baseline-ink canonical-rich-ink';
+ wrap.style.cssText='position:absolute;inset:0;overflow:visible;clip-path:inset(-2px -2px 0 -2px);pointer-events:none';
+ Object.assign(ink.style,{position:'absolute',left:'0px',top:'0px',width:m.w*unit+'px',height:'auto',minHeight:'0',fontSize:m.pt*96/72+'px',fontFamily:s.fontFamily,fontWeight:s.fontWeight,fontStyle:s.fontStyle,color:el.style.color||s.color,textRendering:'geometricPrecision',lineHeight:el.style.lineHeight||String(m.step),letterSpacing:el.style.letterSpacing||(s.letterSpacing==='normal'?'normal':parseFloat(s.letterSpacing)/ratio+'px'),whiteSpace:s.whiteSpace,wordBreak:s.wordBreak,overflowWrap:s.overflowWrap,lineBreak:s.lineBreak,textAlign:s.textAlign,margin:'0',padding:'0',border:'0',boxSizing:'border-box',transformOrigin:'0 0'});
+ for(const node of [...el.childNodes]){
+  if(node.nodeType!==1){ink.append(node);continue}
+  const explicit=node.style.fontSize?Math.round(parseFloat(getComputedStyle(node).fontSize)/ratio*75)/75:null;
+  if(explicit!==null)node.style.fontSize=explicit+'px';
+  // Match HTML/PDF line-separated spans while preserving original UTF16 text.
+  if(node.classList.contains('rich-run')&&node.textContent.includes('\n')){
+   let rows=node.textContent.split('\n');for(let k=0;k<rows.length;k++){if(k)ink.append(document.createTextNode('\n'));if(rows[k]){let v=node.cloneNode(false);v.textContent=rows[k];ink.append(v)}}node.remove()
+  }else ink.append(node)
+ }
+ if(ink.textContent!==src)throw Error('canonical rich source mismatch');
+ wrap.append(ink);el.replaceChildren(wrap);el.style.overflow='visible';
+ let delta=richBaselineOffset(ink),plan=richPhysicalPlan(ink,m,delta,src),dx=fixed((m.x+shift)*72/25.4)*96/72*ratio-(er.left-pr.left),dy=fixed((m.y+shift)*72/25.4)*96/72*ratio-(er.top-pr.top)+delta*ratio;
+ // Common scaled CSS retains editable text nodes and complete shaping.
+ ink.style.transform='translate('+dx+'px,'+dy+'px) scale('+ratio+')';
+ wrap.style.clipPath='inset('+Math.min(-2,delta*ratio-2)+'px -2px 0 -2px)';
+ if(plan){el.dataset.canonicalRichPlan=JSON.stringify(plan.map(({start,end,x,y})=>[start,end,x,y]));if(plan.every(g=>g.top+g.h<=m.h*72/25.4+.05))richVectorOutput(el,wrap,ink,plan,m,src,er,pr,ratio)}el.dataset.nativeBaseline='1';el.dataset.canonicalRichApplied='1';el.dataset.canonicalRichRatio=String(ratio);el.dataset.baselineOffset=String(delta*ratio);return true;
+}
+
 export function alignNativeBaseline(el){
  if(!el.textContent||el.querySelector('textarea')||el.dataset.nativeBaseline==='1')return 0;
  if(el.dataset.cellInk==='1'&&alignCellInk(el))return 0;
  if(alignPlainNativeRows(el))return 0;
+ if(alignRichCanonical(el))return 0;
  const delta=el.dataset.rich==='1'?richBaselineOffset(el):baselineOffset(el),text=el.textContent,wrap=document.createElement('div'),ink=document.createElement('div');
  wrap.className='baseline-clip';ink.className='baseline-ink';wrap.style.cssText='position:absolute;inset:0;white-space:inherit;overflow:visible;clip-path:inset('+Math.min(-2,delta-2)+'px -2px 0 -2px);pointer-events:none';
  ink.style.cssText='position:relative;top:'+delta+'px;white-space:inherit;line-height:inherit';ink.append(...Array.from(el.childNodes));wrap.append(ink);el.replaceChildren(wrap);el.style.overflow='visible';el.dataset.nativeBaseline='1';el.dataset.baselineOffset=String(delta);return delta;

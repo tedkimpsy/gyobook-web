@@ -1,0 +1,1 @@
+Synthetic 6-page rich text fixture only. Set GYO_QA_ROOT to exact checkout, GYO_QA_CHROMIUM to the tested Chromium path if not system Chrome, optional GYO_QA_PORT. Run python qa/rich-common36/qa-common.py; verifies ordered SVG source/plan/attrs and same-engine PDF raster at 300DPI. No real manuscript or old patch helper.

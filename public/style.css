@@ -267,3 +267,16 @@ footer .page-view-controls{display:flex;align-items:center;gap:8px}footer .page-
 .style-rule-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;padding-block:8px}.style-rule-preview{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #dde4e1;border-radius:9px;background:white;padding:18px;margin:12px 0;min-height:65px}.style-rule-fields .field select{max-width:100%}
 
 .style-desk{display:block!important;width:100%;max-width:none}.style-desk .field{max-width:none}.style-desk .style-check{display:flex;gap:9px;align-items:center;margin:11px 0;font-size:13px}.style-desk .style-check input{width:16px;height:16px;accent-color:#286b57}.style-rule-fields input[type=color]{width:78px;height:36px;cursor:pointer;padding:4px}
+
+/* The editable DOM supplies native selection/caret/IME; the same SVG supplies
+   committed glyphs on screen and in PDF. Only active composition exposes DOM ink. */
+.canonical-rich-editor-overlay,.canonical-rich-editor-overlay .rich-run {
+  color: transparent !important;
+  background-color: transparent !important;
+  text-decoration-color: transparent !important;
+  caret-color: #202826 !important;
+}
+.canonical-rich-editor-overlay::selection,.canonical-rich-editor-overlay *::selection {
+  color: transparent !important;
+  background: rgba(49, 108, 91, .22) !important;
+}

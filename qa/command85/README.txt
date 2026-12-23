@@ -1,0 +1,1 @@
+Set GYO_ROOT to integrated R0.4.36 checkout and GYO_TEST_CHROMIUM to tested browser path if not system Chrome. Optional Typst CLI required by source6 backend. Run python qa-command85-portable.py. A unique browser profile, loopback server and synthetic source are used; close and restart persistent browser on same origin, verify real library ZIP. No OS directory access.
