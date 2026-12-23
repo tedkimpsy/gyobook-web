@@ -1,8 +1,22 @@
-# Gyobook Web / 교재공방 Web R0.4.31
+# Gyobook Web / 교재공방 Web R0.4.32
 
-Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.31 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.32 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
 ## 최신 검토판 / Current stable review
+
+**Web R0.4.32** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.32). 950 GYO + 72자산, native128, clinical22 파생본 모두 기존 SHA 그대로 보존. 379개의 원본 명령과 제품의 연결을 전수 조사한 결과(실행 전수 통과와 별개) 219 host, 139 template, 5 navigation, 16 unavailable입니다. R0.4.31의 43 unavailable 중 27개 연결을 개선했습니다.
+
+- 실제 10 표/도형 명령의 원본 삽입, 967 시계열, 91~96 표 정렬, 28311 페이지를 내 서식으로 저장. 951은 잘못된 시험지 화면 연결을 제거하여 unavailable로 정확히 표시합니다. 올바른 일반 워크북의 위치 정책과 보호된 시험지 출력은 별개입니다.
+- 편집 단축키와 본문/부분 서식 전환, 자연스러운 본문+다단 배치, Undo/Redo, 원고 보존. V 도해 후보 선택 UI를 여러 진입점에서 통합하였으며 원본과 사용자 선택 교정 변형을 각각 유지.
+- 차트 CSV/TSV/TXT 가져오기, 파일 인코딩 UTF-8/UTF-16/CP949, 셀 편집과 행열 추가/삭제. 42종 실제 edit/reopen/PDF 네이티브 소스와 geometry 검증; K39/K40/K33 실제 출력의 길이 보정, 41종 다른 CLI 결과 동일. 기존 프로젝트 소유 Windows C++ chart_cli.exe만 새 소스로 갱신; chart-engine-provenance-32.json에 소스와 바이너리 SHA를 함께 기록했습니다.
+- 인쇄용 고급 옵션 미리보기와 실제 PDF가 일치하도록 수정: 선택된 page range/raster/outline/CMYK ICC/bleed/crop/워터마크, 출력과 원본 preflight 구분. 실제 이전 2쪽 세로 210×297mm preview 오류→선택 1쪽 가로 315×228mm bleed/crop, 300DPI RGB proof/산출물 0 pixel diff. 실제 outline 및 CMYK ICC /N4, AES256, 워터마크, 학생용 원문 답안·해설 없는 PDF, 잘못된 페이지 범위 차단. Proof는 시각 비교용으로 암호화·권한 제한은 실제 저장본에만 적용됩니다. PDF 권한은 화면 캡처 완전 차단을 보장하지 않습니다.
+- 실제 물리 인쇄와 macOS/물리 IME·모니터 검증 미완료. 379명령 전수 실행, 115기능군 완전 동등성을 주장하지 않습니다. all-tools-action-map-32.csv는 구현 경로 전수 인벤토리입니다. 951 워크북, 별도 Desktop 뷰어 인쇄 연결 및 추가 UI 개선은 후속 작업이며 이 공개 Web 버전에 포함하지 않았습니다.
+
+Run local installation and synthetic checks below. R0.4.31 remains at its immutable tag, with README-only wording correction on main history.
+
+**Independent Linux gate (exact sealed R0.4.32):** 856 overlay member hashes, canonical 1,022 / 128 native / 22 corrected assets and their originals; freshly rebuilt common chart/genogram C++ and bundled Hunspell. All 42 chart CLI comparison cases agreed with the prior release except the intentional K14 geometry change; all 42 diagnostic statuses matched and valid SVG output matched its diagnostic mode. Actual 27 PDF pages rendered at 300 DPI across base smoke10p, slash1p (276/276 search, 271 enabled), combined writing1p (8/8 actions), three advanced output proof pages (outline, ICC CMYK+AES/watermark, student private text excluded and invalid range rejected), delayed six chart6p and histogram2p, populated grid2p, all-tools IDs103/71 each1p. Independent Windows staged checkout: base smoke10p, slash/V42 1p, 42 chart status comparisons (41 valid SVGs byte identical to diagnostic output; one rejected fixture), selected-print proof1p at 3721×2693/300DPI and exactly zero differing pixels; source2p and selected output1p preflight. Reproduce selected-option proof with python qa/print-proof-review32.py. These are scoped actual tests, not full physical parity or a claim of printing. Existing project-owned rebuilt chart executable SHA-256 and source hashes are paired in chart-engine-provenance-32.json.
+
+## R0.4.31 release verification (historical)
 
 **Web R0.4.31** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.31). 이번 판은 원본 950 GYO+72 자산(1,022개)과 128개 네이티브 삽입 자료를 변경하지 않았습니다. 임상 라벨 교정 22종은 별도 파생 GYO로 제공하며 원본·파생 SHA를 매니페스트로 확인할 수 있습니다. 이전 사용자가 저장한 GYO는 자동 변환하지 않습니다.
 
@@ -108,3 +122,7 @@ Clinical straight-line SVG endpoints use exact GYO coordinates, with minimum vie
 ## R0.4.31 changes
 
 Clinical 65 guide label and header alignment changes use 22 separate corrected asset variants, preserving the canonical templates and saved documents. Approved editable diagram source support extends to 22 families at documented minimum widths; four explicitly approved alternatives retain their prior originals. Actual reviewed cases and limitations are described above. No new third-party runtime dependencies.
+
+## R0.4.32 changes
+
+Native command routing, shortcuts, page-template save and table alignments, mixed flow, chart source import/editor and histogram geometry, synchronized visual PDF proof and advanced print settings. The original bank and derived clinical/visual assets are unchanged. Remaining disabled routes are documented rather than misrouted. No physical print claim.

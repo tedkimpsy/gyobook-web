@@ -1,0 +1,380 @@
+﻿id,label,status,route,host_maps,linked_templates,slash_direct,test
+102,본문,host route present,host,buttonRoutes,,True,static; actual action/context pending
+100,단원 제목,host route present,host,buttonRoutes,,True,static; actual action/context pending
+101,소제목,host route present,host,buttonRoutes,,True,static; actual action/context pending
+31,그림 삽입,host route present,host,buttonRoutes,,False,static; actual action/context pending
+28030,표 만들기,host route present,host,buttonRoutes,,False,static; actual action/context pending
+107,문제 유형,navigation,cascade,,,False,static; actual action/context pending
+936,수식,host route present,host,buttonRoutes,,False,static; actual action/context pending
+824,도해,navigation,cascade,,,False,static; actual action/context pending
+806,데이터 차트,navigation,cascade,,,False,static; actual action/context pending
+28503,검사·척도,navigation,cascade,,,False,static; actual action/context pending
+4319,기본 도형,navigation,cascade,,,False,static; actual action/context pending
+28060,페이지 서식,host route present,host,galleryHosts,"524,525,526,527,528,529,530,531,532,533,534,535,536,537,538,539,540,541,542,543,544,545,546,547,548,549,550,551,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568,569,570,571,572,573,574,575,576,577,578,579,580,581,582,583,584,585,586,587,588,589,590,591,592,593,594,595",False,static; actual action/context pending
+25,현재 쪽 뒤에 빈 쪽 삽입,host route present,host,pageCommands,,False,static; actual action/context pending
+19,전체 검수,host route present,host,buttonRoutes,,False,static; actual action/context pending
+5,PDF 출력,host route present,host,buttonRoutes,,False,static; actual action/context pending
+1,새 문서,host route present,host,buttonRoutes,,False,static; actual action/context pending
+34,새 A4 교재,host route present,host,,,False,static; actual action/context pending
+2,원고 열기,host route present,host,buttonRoutes,,False,static; actual action/context pending
+16,예제 열기,host route present,host,,,False,static; actual action/context pending
+3,저장,host route present,host,buttonRoutes,,False,static; actual action/context pending
+4,다른 이름으로 저장,host route present,host,,,False,static; actual action/context pending
+28510,T41 구판용 사본 저장…,host route present,host,buttonRoutes,,False,static; actual action/context pending
+7,실행 취소,host route present,host,buttonRoutes,,False,static; actual action/context pending
+8,다시 실행,host route present,host,buttonRoutes,,False,static; actual action/context pending
+356,취소한 편집 복원,no all-tools action route,host,,,False,static; actual action/context pending
+28053,쓰기 모드,host route present,host,buttonRoutes,,False,static; actual action/context pending
+28054,자유 배치 모드,host route present,host,buttonRoutes,,False,static; actual action/context pending
+28055,현재 쪽의 개체 전체 선택,host route present,host,,,False,static; actual action/context pending
+28057,블록 삽입 메뉴,host route present,host,,,False,static; actual action/context pending
+28058,왼쪽 블록 목록,host route present,host,,,False,static; actual action/context pending
+28310,페이지 복제…,host route present,host,,,False,static; actual action/context pending
+28311,내 페이지 서식으로 저장,host route present,host,,,False,R0.4.32 actual user save/reopen / source protection
+28312,내 페이지 서식,host route present,host,,,False,static; actual action/context pending
+28777,문서 기본 디자인,host route present,host,galleryHosts,"936,937,938",False,static; actual action/context pending
+28778,페이지 묶음 넣기,host route present,host,galleryHosts,"917,918,919",False,static; actual action/context pending
+88,블록 활용 예제,host route present,host,,,False,static; actual action/context pending
+80,표지 만들기,host route present,host,galleryHosts,"596,597,598,599,600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,621,622,623,624,625,626,627,628,629,630,631,632,633,634,635,636,637,638,639,640,641,642,643,644,645,646,647,648,649,650",False,static; actual action/context pending
+20,블록 서식 미리보기,host route present,host,,,False,static; actual action/context pending
+11,문서 끝에 빈 쪽 추가,host route present,host,buttonRoutes,,False,static; actual action/context pending
+15,쪽 복제,host route present,host,pageCommands,,False,static; actual action/context pending
+22,쪽을 앞으로,host route present,host,pageCommands,,False,static; actual action/context pending
+23,쪽을 뒤로,host route present,host,pageCommands,,False,static; actual action/context pending
+14,현재 쪽 삭제,host route present,host,pageCommands,,False,static; actual action/context pending
+33,용지와 여백,host route present,host,buttonRoutes,,False,static; actual action/context pending
+28050,잡지형 배치 · 위 2단 아래 1단,host route present,host,,,True,R0.4.32 actual wizard opened/escape; substantive operation pending this route
+28051,하단 전폭에 넣기,host route present,host,,,True,R0.4.32 actual wizard opened/escape; substantive operation pending this route
+916,다단 편집과 구역 나누기,host route present,host,buttonRoutes,,False,static; actual action/context pending
+379,머리말·꼬리말,host route present,host,buttonRoutes,,False,static; actual action/context pending
+26,자동 쪽 번호,host route present,host,pageCommands,,False,static; actual action/context pending
+254,스타일 설정,no all-tools action route,host,,,False,static; actual action/context pending
+908,목차 넣기,host route present,host,buttonRoutes,,True,static; actual action/context pending
+909,목차 갱신,host route present,host,buttonRoutes,,False,static; actual action/context pending
+938,장 추가 · 원고 합치기,host route present,host,,,True,R0.4.32 actual wizard opened/escape; substantive operation pending this route
+939,이 장을 앞으로,host route present,host,,,True,R0.4.32 actual wizard opened/escape; substantive operation pending this route
+940,이 장을 뒤로,host route present,host,,,True,R0.4.32 actual wizard opened/escape; substantive operation pending this route
+914,그림 캡션,host route present,host,buttonRoutes,,True,static; actual action/context pending
+915,표 캡션,host route present,host,buttonRoutes,,True,static; actual action/context pending
+941,그림·표 참조,host route present,host,,,True,R0.4.32 actual wizard opened/escape; substantive operation pending this route
+942,각주 추가,host route present,host,buttonRoutes,,False,static; actual action/context pending
+943,미주 추가,host route present,host,buttonRoutes,,False,static; actual action/context pending
+944,주석 편집,host route present,host,buttonRoutes,,False,static; actual action/context pending
+28020,맞쪽 보기,host route present,host,buttonRoutes,,False,static; actual action/context pending
+28021,여러 페이지 보기,host route present,host,buttonRoutes,,False,static; actual action/context pending
+18,쪽 찾기,host route present,host,,,False,static; actual action/context pending
+9,이전 쪽,host route present,host,buttonRoutes,,False,static; actual action/context pending
+10,다음 쪽,host route present,host,buttonRoutes,,False,static; actual action/context pending
+21,한 쪽 맞춤,host route present,host,buttonRoutes,,False,static; actual action/context pending
+13,확대,host route present,host,buttonRoutes,,False,static; actual action/context pending
+12,축소,host route present,host,buttonRoutes,,False,static; actual action/context pending
+28062,왼쪽 목차 · 쪽 보기,host route present,host,,,False,static; actual action/context pending
+28063,왼쪽 블록,host route present,host,,,False,static; actual action/context pending
+28052,오른쪽 속성 열기·접기,host route present,host,,,False,static; actual action/context pending
+393,보기 도구,host route present,host,,,False,static; actual action/context pending
+394,눈금자,host route present,host,,,False,static; actual action/context pending
+395,점선 격자,host route present,host,,,False,static; actual action/context pending
+396,중앙 안내선,host route present,host,,,False,static; actual action/context pending
+397,여백 안내선,host route present,host,,,False,static; actual action/context pending
+398,눈금 원점 변경,host route present,host,,,False,static; actual action/context pending
+97,글꼴,host route present,host,,,False,static; actual action/context pending
+311,글자색,host route present,host,,,False,static; actual action/context pending
+314,글자 크기 줄이기,host route present,host,,,False,static; actual action/context pending
+315,글자 크기 키우기,host route present,host,,,False,static; actual action/context pending
+4001,굵게,host route present,host,formatCommandMap,,False,static; actual action/context pending
+4002,기울임,host route present,host,formatCommandMap,,False,static; actual action/context pending
+4003,밑줄,host route present,host,formatCommandMap,,False,static; actual action/context pending
+4004,취소선,host route present,host,formatCommandMap,,False,static; actual action/context pending
+4005,형광펜,host route present,host,,,False,static; actual action/context pending
+4006,형광펜 색,host route present,host,,,False,R0.4.32 actual user save/reopen / source protection
+4007,서식 지우기,host route present,host,,,False,R0.4.32 actual user save/reopen / source protection
+4008,기호·이모지,host route present,host,buttonRoutes,,True,static; actual action/context pending
+584,행간 좁히기,host route present,host,,,False,static; actual action/context pending
+585,행간 넓히기,host route present,host,,,False,static; actual action/context pending
+586,문단 왼쪽 정렬,host route present,host,,,False,static; actual action/context pending
+587,문단 가운데 정렬,host route present,host,,,False,static; actual action/context pending
+588,문단 오른쪽 정렬,host route present,host,,,False,static; actual action/context pending
+24,글에 맞춰 높이 조정,no all-tools action route,host,,,False,static; actual action/context pending
+123,긴 글 나누기,no all-tools action route,host,,,False,static; actual action/context pending
+28,문단 추가,no all-tools action route,host,,,False,static; actual action/context pending
+28803,블록 내부 편집,no all-tools action route,host,,,False,static; actual action/context pending
+28800,그룹 묶기,host route present,host,objectCommandIds,,False,static; actual action/context pending
+28801,그룹 풀기,host route present,host,objectCommandIds,,False,static; actual action/context pending
+89,블록으로 전환,no all-tools action route,host,,,False,static; actual action/context pending
+205,선택 개체 복제,host route present,host,objectCommandIds,,False,static; actual action/context pending
+206,선택 개체 삭제,host route present,host,objectCommandIds,,False,static; actual action/context pending
+207,맨 앞으로,host route present,host,objectCommandIds,,False,static; actual action/context pending
+208,맨 뒤로,host route present,host,objectCommandIds,,False,static; actual action/context pending
+29,왼쪽 맞춤,host route present,host,objectCommandIds,,False,static; actual action/context pending
+30,가운데 맞춤,host route present,host,objectCommandIds,,False,static; actual action/context pending
+209,쪽 가운데,host route present,host,objectCommandIds,,False,static; actual action/context pending
+210,왼쪽 여백에 맞춤,host route present,host,objectCommandIds,,False,static; actual action/context pending
+312,채우기 색,host route present,host,,,False,static; actual action/context pending
+313,선 색,host route present,host,,,False,static; actual action/context pending
+566,블록 아래 간격,no all-tools action route,host,,,False,static; actual action/context pending
+567,아래 간격 1 mm 줄이기,no all-tools action route,host,,,False,static; actual action/context pending
+568,아래 간격 1 mm 늘리기,no all-tools action route,host,,,False,static; actual action/context pending
+569,쪽 설정 따르기,no all-tools action route,host,,,False,static; actual action/context pending
+32,그림 바꾸기,no all-tools action route,host,,,False,static; actual action/context pending
+28070,그림을 300 ppi 크기로 줄이기,host route present,host,,,False,static; actual action/context pending
+28041,가계도 편집,host route present,host,editCommandMap,,False,static; actual action/context pending
+937,수식 편집,host route present,host,editCommandMap,,False,static; actual action/context pending
+87,마인드맵 편집,host route present,host,editCommandMap,,False,static; actual action/context pending
+28776,개인상담 장면 바꾸기,no all-tools action route,host,,,False,static; actual action/context pending
+28780,상담 장면 편집,host route present,host,editCommandMap,,False,static; actual action/context pending
+795,콜아웃 편집,host route present,host,editCommandMap,,False,static; actual action/context pending
+945,대화와 해설 편집,host route present,host,editCommandMap,,False,static; actual action/context pending
+967,도해에 글 추가,host route present,host,,,True,R0.4.32 actual applied/save/reopen/PDF
+79,보고서 표시값 편집,host route present,host,editCommandMap,,False,static; actual action/context pending
+121,그래프·그림 주석 편집,host route present,host,,,False,static; actual action/context pending
+968,선택한 차트·척도 데이터 편집,host route present,host,,,False,static; actual action/context pending
+28081,의사결정 나무 편집,host route present,host,editCommandMap,,False,static; actual action/context pending
+28082,의사결정 나무 표 편집,host route present,host,editCommandMap,,False,static; actual action/context pending
+28031,표 크기와 디자인,host route present,host,editCommandMap,,False,static; actual action/context pending
+28006,표 서식,host route present,host,editCommandMap,,False,static; actual action/context pending
+91,셀 왼쪽 정렬,host route present,host,,,False,"R0.4.32 actual cell property save, selected-only model; final PDF"
+92,셀 가로 가운데 정렬,host route present,host,,,False,"R0.4.32 actual cell property save, selected-only model; final PDF"
+93,셀 오른쪽 정렬,host route present,host,,,False,"R0.4.32 actual cell property save, selected-only model; final PDF"
+94,셀 위쪽 정렬,host route present,host,,,False,"R0.4.32 actual cell property save, selected-only model; final PDF"
+95,셀 세로 가운데 정렬,host route present,host,,,False,"R0.4.32 actual cell property save, selected-only model; final PDF"
+96,셀 아래쪽 정렬,host route present,host,,,False,"R0.4.32 actual cell property save, selected-only model; final PDF"
+196,셀 안 그래프,host route present,host,editCommandMap,,False,static; actual action/context pending
+391,시험지 설정,host route present,host,buttonRoutes,,False,static; actual action/context pending
+392,선택 문항 정답·해설,host route present,host,buttonRoutes,,False,static; actual action/context pending
+951,정답·해설 기본 배치,no all-tools action route,host,,,True,"R0.4.32 disabled explicit: native ordinary workbook answer placement, prior incorrect exam route removed"
+6,Typst 원고 내보내기,no all-tools action route,host,,,False,static; actual action/context pending
+85,Typst 서식 폴더 열기,no all-tools action route,host,,,False,static; actual action/context pending
+904,작은 제목,host route present,host,,,True,static; actual action/context pending
+905,세부 제목,host route present,host,,,True,static; actual action/context pending
+796,작은 제목 + 본문,host route present,host,,,False,static; actual action/context pending
+797,작은 제목 + 글머리 목록,host route present,host,,,False,static; actual action/context pending
+798,세부 제목 + 본문,host route present,host,,,False,static; actual action/context pending
+799,세부 제목 + 글머리 목록,host route present,host,,,False,static; actual action/context pending
+900,글머리 기호,host route present,host,buttonRoutes,,True,static; actual action/context pending
+901,번호 목록,host route present,host,buttonRoutes,,True,static; actual action/context pending
+108,체크 항목,host route present,host,buttonRoutes,,True,static; actual action/context pending
+109,구분선,host route present,host,,,True,static; actual action/context pending
+902,기호와 이모지,host route present,host,buttonRoutes,,True,static; actual action/context pending
+906,링크,host route present,host,,,True,static; actual action/context pending
+907,웹 카드,host route present,host,,,True,static; actual action/context pending
+110,사각형,host route present,template,,920,False,static; actual action/context pending
+111,원·타원,host route present,template,,921,False,static; actual action/context pending
+4320,둥근 사각형,host route present,template,,922,False,static; actual action/context pending
+4321,삼각형,host route present,template,,923,False,static; actual action/context pending
+4322,직각삼각형,host route present,template,,924,False,static; actual action/context pending
+4323,마름모,host route present,template,,925,False,static; actual action/context pending
+4324,평행사변형,host route present,template,,926,False,static; actual action/context pending
+4325,육각형,host route present,template,,927,False,static; actual action/context pending
+4326,오각형,host route present,template,,928,False,static; actual action/context pending
+4327,별,host route present,template,,929,False,static; actual action/context pending
+4328,십자,host route present,template,,930,False,static; actual action/context pending
+4329,말풍선,host route present,template,,931,False,static; actual action/context pending
+4330,직선,host route present,template,,932,False,static; actual action/context pending
+4331,한쪽 화살표,host route present,template,,933,False,static; actual action/context pending
+4332,양방향 화살표,host route present,template,,934,False,static; actual action/context pending
+4333,텍스트 상자,host route present,template,,935,False,static; actual action/context pending
+794,콜아웃,host route present,host,buttonRoutes,"835,836,837,838,839,840,841,842,843,844,845,846,847,848,849,850,851,852,853,854,855",False,static; actual action/context pending
+103,용어와 설명,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+104,비교표,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+105,사례와 요약,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+106,회색 참고란,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+41,5지선다형,template route present,template,,819,False,static; actual action/context pending
+42,OX형,template route present,template,,820,False,static; actual action/context pending
+43,빈칸 채우기,template route present,template,,821,False,static; actual action/context pending
+44,단답형,template route present,template,,822,False,static; actual action/context pending
+45,서술형,template route present,template,,823,False,static; actual action/context pending
+46,문제와 답안선,template route present,template,,824,False,static; actual action/context pending
+130,제시문 5지선다,template route present,template,,825,False,static; actual action/context pending
+131,ㄱ·ㄴ·ㄷ 조합형,template route present,template,,826,False,static; actual action/context pending
+132,복수 정답,template route present,template,,827,False,static; actual action/context pending
+133,짝 연결하기,template route present,template,,828,False,static; actual action/context pending
+134,순서 배열,template route present,template,,829,False,static; actual action/context pending
+135,자료 읽기 단답형,template route present,template,,830,False,static; actual action/context pending
+136,항목 분류,template route present,template,,831,False,static; actual action/context pending
+137,내용 일치 판단,template route present,template,,832,False,static; actual action/context pending
+138,문장 삽입,template route present,template,,833,False,static; actual action/context pending
+139,오류 바로잡기,template route present,template,,834,False,static; actual action/context pending
+71,상태 선택,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+73,주요 특징,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+74,보고서 머리말,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+75,단계별 설명,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+76,인용구,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+77,유형 요약,host route present,host,slashFixtureIds,,True,R0.4.32 actual applied/save/reopen/PDF
+78,보고서 콜아웃,host route present,host,,,True,R0.4.32 actual wizard opened/escape; substantive operation pending this route
+818,교재 블록 미리보기,host route present,host,,,False,static; actual action/context pending
+28779,상담 장면 만들기,host route present,host,buttonRoutes,,False,static; actual action/context pending
+630,주장과 근거 · 여백 주석,template route present,template,,337,True,static; actual action/context pending
+631,관찰과 해석,template route present,template,,338,False,static; actual action/context pending
+632,단계별 풀이,template route present,template,,339,False,static; actual action/context pending
+633,대화와 해설,template route present,template,,340,True,static; actual action/context pending
+634,개념과 반례,template route present,template,,341,False,static; actual action/context pending
+635,과정 시간선,template route present,template,,342,False,static; actual action/context pending
+825,도해 갤러리,host route present,host,buttonRoutes,,False,static; actual action/context pending
+86,마인드맵,host route present,host,buttonRoutes,939,False,static; actual action/context pending
+28044,간편 가계도,host route present,host,,"941,943,945,947,949",False,static; actual action/context pending
+28040,가계도 마법사,host route present,host,buttonRoutes,"940,942,944,946,948",False,static; actual action/context pending
+1633,의사결정 나무 마법사,host route present,host,,"779,781",False,static; actual action/context pending
+1009,직선 시간선,template route present,template,,"471,864",False,static; actual action/context pending
+1010,세로 직선 시간선,template route present,template,,"472,865",False,static; actual action/context pending
+1017,조건 분기,template route present,template,,"479,872",False,static; actual action/context pending
+1022,작업 순서도,template route present,template,,"484,877",False,static; actual action/context pending
+1035,기록 확인 시간선,template route present,template,,"497,890",False,static; actual action/context pending
+1036,상황·제약·결정,template route present,template,,"498,891",False,static; actual action/context pending
+1011,관계 도식,template route present,template,,"473,866",False,static; actual action/context pending
+1013,분류 위계,template route present,template,,"475,868",False,static; actual action/context pending
+1016,되먹임,template route present,template,,"478,871",False,static; actual action/context pending
+1018,두 근거의 종합,template route present,template,,"480,873",False,static; actual action/context pending
+1019,포함 관계,template route present,template,,"481,874",False,static; actual action/context pending
+1021,결합형 · A + B = AB,template route present,template,,"483,876",False,static; actual action/context pending
+1037,사각 순환도,template route present,template,,"499,892",False,static; actual action/context pending
+1038,목적·방법·결과물,template route present,template,,"500,893",False,static; actual action/context pending
+636,여정 지도 · 가로,template route present,template,slashVisualIds,"343,344",True,static; actual action/context pending
+637,여정 지도 · 세로,template route present,template,slashVisualIds,"345,346",True,static; actual action/context pending
+638,필터 · 직선,template route present,template,slashVisualIds,"347,348",True,static; actual action/context pending
+639,빙산 · 관찰과 질문,template route present,template,slashVisualIds,"349,350",True,static; actual action/context pending
+640,도약,template route present,template,slashVisualIds,"351,352",True,static; actual action/context pending
+641,오르막,template route present,template,slashVisualIds,"353,354",True,static; actual action/context pending
+642,전환점,template route present,template,slashVisualIds,"355,356",True,static; actual action/context pending
+643,징검다리,template route present,template,slashVisualIds,"357,358",True,static; actual action/context pending
+644,눈덩이 효과,template route present,template,slashVisualIds,"359,360",True,static; actual action/context pending
+645,맞물리는 블록,template route present,template,slashVisualIds,"361,362",True,static; actual action/context pending
+646,퍼즐,template route present,template,slashVisualIds,"363,364",True,static; actual action/context pending
+647,피라미드,template route present,template,slashVisualIds,"365,366",True,static; actual action/context pending
+648,굽어지는 경로,template route present,template,slashVisualIds,"367,368",True,static; actual action/context pending
+649,진자,template route present,template,slashVisualIds,"369,370",True,static; actual action/context pending
+650,프리즘,template route present,template,slashVisualIds,"371,372",True,static; actual action/context pending
+651,양파 층위,template route present,template,slashVisualIds,"373,374",True,static; actual action/context pending
+652,측정 눈금,host route present,template,slashVisualIds,"375,376",True,static; actual action/context pending
+653,저글링,template route present,template,slashVisualIds,"377,378",True,static; actual action/context pending
+654,두 고리,template route present,template,slashVisualIds,"379,380",True,static; actual action/context pending
+655,구덩이,template route present,template,slashVisualIds,"381,382",True,static; actual action/context pending
+656,엮인 가닥,template route present,template,slashVisualIds,"383,384",True,static; actual action/context pending
+657,카운트다운,host route present,template,slashVisualIds,"385,386",True,static; actual action/context pending
+658,원형 순환,template route present,template,slashVisualIds,"387,388",True,static; actual action/context pending
+659,병목,template route present,template,slashVisualIds,"389,390",True,static; actual action/context pending
+660,건축 구조,template route present,template,slashVisualIds,"391,392",True,static; actual action/context pending
+661,성장,template route present,template,slashVisualIds,"393,394",True,static; actual action/context pending
+662,맞교환 저울,template route present,template,slashVisualIds,"395,396",True,static; actual action/context pending
+663,부담과 이득,template route present,template,slashVisualIds,"397,398",True,static; actual action/context pending
+664,풍경 여정,template route present,template,slashVisualIds,"399,400",True,static; actual action/context pending
+665,지지적–표현적 치료 연속선,template route present,template,slashVisualIds,"401,402,031,032,033,034,035,036,037,038,039,040,041,042,043,044,045",True,static; actual action/context pending
+666,치료 틀,template route present,template,slashVisualIds,"403,404",True,static; actual action/context pending
+667,변화의 층위,template route present,template,slashVisualIds,"405,406",True,static; actual action/context pending
+668,임상 자료와 복수의 정신역동적 가설,template route present,template,slashVisualIds,"407,408",True,static; actual action/context pending
+669,갈등의 삼각형과 사람의 삼각형,template route present,template,slashVisualIds,"409,410",True,static; actual action/context pending
+670,갈등과 결핍,template route present,template,slashVisualIds,"411,412",True,static; actual action/context pending
+671,개입 선택의 차원,template route present,template,slashVisualIds,"413,414",True,static; actual action/context pending
+672,해석의 확장,template route present,template,slashVisualIds,"415,416",True,static; actual action/context pending
+673,한 회기 안의 치료 과정,template route present,template,slashVisualIds,"417,418",True,static; actual action/context pending
+674,치료적 이자관계,template route present,template,slashVisualIds,"419,420",True,static; actual action/context pending
+675,역동적 초점의 형성,template route present,template,slashVisualIds,"421,422",True,static; actual action/context pending
+676,훈습의 반복 과정,template route present,template,slashVisualIds,"423,424",True,static; actual action/context pending
+677,치료동맹의 균열과 회복,template route present,template,slashVisualIds,"425,426",True,static; actual action/context pending
+678,반복되는 관계 순환,template route present,template,slashVisualIds,"427,428",True,static; actual action/context pending
+679,치료자의 내적 작업과 대화,template route present,template,slashVisualIds,"429,430",True,static; actual action/context pending
+681,거시적·미시적 치료 과정,template route present,template,slashVisualIds,"431,432",True,static; actual action/context pending
+682,50분 회기 세부 시간선,template route present,template,slashVisualIds,"433,434",True,static; actual action/context pending
+683,대상관계와 자기심리학,template route present,template,slashVisualIds,"435,436",True,static; actual action/context pending
+684,상연의 순환,template route present,template,slashVisualIds,"437,438",True,static; actual action/context pending
+685,성격 유형과 성격 조직,template route present,template,slashVisualIds,"439,440",True,static; actual action/context pending
+686,관계적 정신분석의 분석 단위,template route present,template,slashVisualIds,"441,442",True,static; actual action/context pending
+687,통합적 치료의 세 차원,template route present,template,slashVisualIds,"443,444",True,static; actual action/context pending
+688,중첩된 치료 과정,template route present,template,slashVisualIds,"445,446",True,static; actual action/context pending
+689,안아주기와 담아내기,template route present,template,,"447,448",False,static; actual action/context pending
+690,치료동맹의 변화 곡선 · 점 편집,template route present,template,slashVisualIds,"449,450",True,static; actual action/context pending
+691,마주 앉은 상담 대화,template route present,template,,"451,452",False,static; actual action/context pending
+692,대화와 해설 · 상담 삽화,template route present,template,,"453,454",False,static; actual action/context pending
+693,대화와 생각,template route present,template,,"455,456",False,static; actual action/context pending
+694,집단상담 대화,template route present,template,,"457,458",False,static; actual action/context pending
+695,부부상담 대화,template route present,template,,"459,460",False,static; actual action/context pending
+696,가족상담 대화,template route present,template,,"461,462",False,static; actual action/context pending
+969,차트 마법사,host route present,host,buttonRoutes,,True,static; actual action/context pending
+1015,교차 좌표,host route present,template,,"477,870",False,static; actual action/context pending
+1024,묶음 막대,template route present,template,,"486,879",False,static; actual action/context pending
+1025,전후 연결점,template route present,template,,"487,880",False,static; actual action/context pending
+1026,꺾은선,template route present,template,,"488,881",False,static; actual action/context pending
+1027,히스토그램,template route present,template,,"489,882",False,static; actual action/context pending
+1028,산점도,template route present,template,,"490,883",False,static; actual action/context pending
+1029,상자그림과 개별 점,template route present,template,,"491,884",False,static; actual action/context pending
+1030,점·신뢰구간,template route present,template,,"492,885",False,static; actual action/context pending
+1031,열지도,template route present,template,,"493,886",False,static; actual action/context pending
+1032,100% 누적 막대,template route present,template,,"494,887",False,static; actual action/context pending
+1033,작은 여러 그래프,template route present,template,,"495,888",False,static; actual action/context pending
+1601,막대,host route present,host,,"651,653",False,static; actual action/context pending
+1602,그룹형 막대,host route present,host,,"655,657",False,static; actual action/context pending
+1603,누적 막대,host route present,host,,"659,661",False,static; actual action/context pending
+1604,롤리팝,host route present,host,,"663,665",False,static; actual action/context pending
+1605,덤벨·갭,host route present,host,,"667,669",False,static; actual action/context pending
+1606,불릿,host route present,host,,"671,673",False,static; actual action/context pending
+1607,레이더,host route present,host,,"675,677",False,static; actual action/context pending
+1608,선,host route present,host,,"679,681",False,static; actual action/context pending
+1609,영역,host route present,host,,"683,685",False,static; actual action/context pending
+1610,누적 영역,host route present,host,,"687,689",False,static; actual action/context pending
+1611,슬로프,host route present,host,,"691,693",False,static; actual action/context pending
+1612,스파크라인,host route present,host,,"695,697",False,static; actual action/context pending
+1613,스트림,host route present,host,,"699,701",False,static; actual action/context pending
+1614,히스토그램,host route present,host,,"703,705",False,static; actual action/context pending
+1615,커널 밀도 (KDE),host route present,host,,"707,709",False,static; actual action/context pending
+1616,박스,host route present,host,,"711,713",False,static; actual action/context pending
+1617,바이올린,host route present,host,,"715,717",False,static; actual action/context pending
+1618,리지라인,host route present,host,,"719,721",False,static; actual action/context pending
+1619,로렌츠,host route present,host,,"723,725",False,static; actual action/context pending
+1620,산점도,host route present,host,,"727,729",False,static; actual action/context pending
+1621,버블,host route present,host,,"731,733",False,static; actual action/context pending
+1622,히트맵,host route present,host,,"735,737",False,static; actual action/context pending
+1623,페어 플롯,host route present,host,,"739,741",False,static; actual action/context pending
+1624,파이,host route present,host,,"743,745",False,static; actual action/context pending
+1625,도넛,host route present,host,,"747,749",False,static; actual action/context pending
+1626,트리맵,host route present,host,,"751,753",False,static; actual action/context pending
+1627,와플,host route present,host,,"755,757",False,static; actual action/context pending
+1628,발산형 리커트,host route present,host,,"759,761",False,static; actual action/context pending
+1629,생키,host route present,host,,"763,765",False,static; actual action/context pending
+1630,네트워크,host route present,host,,"767,769",False,static; actual action/context pending
+1631,코드 (Chord),host route present,host,,"771,773",False,static; actual action/context pending
+1632,워드 클라우드,host route present,host,,"775,777",False,static; actual action/context pending
+1634,경로,host route present,host,,"783,785",False,static; actual action/context pending
+1635,단계구분도,host route present,host,,"787,789",False,static; actual action/context pending
+1636,카토그램,host route present,host,,"791,793",False,static; actual action/context pending
+1637,점 밀도 지도,host route present,host,,"795,797",False,static; actual action/context pending
+1638,NPS 미터,host route present,host,,"799,801",False,static; actual action/context pending
+1639,통증 시각상사척도 (VAS),host route present,host,,"803,805",False,static; actual action/context pending
+1640,얼굴 통증 척도 · DVPRS 원본(영문),host route present,host,,,False,static; actual action/context pending
+1641,리커트 설문 문항,host route present,host,,"811,813",False,static; actual action/context pending
+1642,PHQ-9 · GAD-7 치료 경과,host route present,host,,"815,817",False,static; actual action/context pending
+72,지표별 점수표,host route present,host,,,False,static; actual action/context pending
+1045,MMPI-2 타당도·임상 프로파일,template route present,template,,"507,900",False,static; actual action/context pending
+1052,MMPI-2 프로파일 · 버건디,template route present,template,,"514,907",False,static; actual action/context pending
+1058,MMPI-2 전체 결과,template route present,template,,"520,913",False,static; actual action/context pending
+1049,MMPI-A 타당도·임상 프로파일,template route present,template,,"511,904",False,static; actual action/context pending
+1059,MMPI-A 전체 결과,template route present,template,,"521,914",False,static; actual action/context pending
+1060,MMPI-A-RF 상위차원·재구성 임상 프로파일,template route present,template,,"522,915",False,static; actual action/context pending
+1061,MMPI-A-RF 전체 결과,template route present,template,,"523,916",False,static; actual action/context pending
+1050,MMPI-3 상위차원·재구성 임상,template route present,template,,"512,905",False,static; actual action/context pending
+1051,MMPI-3 영역별 점수표,template route present,template,,"513,906",False,static; actual action/context pending
+1056,MMPI-3 상위차원·재구성 임상 프로파일,template route present,template,,"518,911",False,static; actual action/context pending
+1057,MMPI-3 전체 결과,template route present,template,,"519,912",False,static; actual action/context pending
+1046,TCI-RS 기질·성격 프로파일,template route present,template,,"508,901",False,static; actual action/context pending
+1053,K-WISC-V 소검사 점수표·프로파일,template route present,template,,"515,908",False,static; actual action/context pending
+1054,K-WISC-V 지표점수표·프로파일,template route present,template,,"516,909",False,static; actual action/context pending
+1055,부모양육태도 검사 프로파일,template route present,template,,"517,910",False,static; actual action/context pending
+1001,장 제목과 부제,template route present,template,,"463,856",False,static; actual action/context pending
+1002,장 목차,template route present,template,,"464,857",False,static; actual action/context pending
+1003,정의와 범위,template route present,template,,"465,858",False,static; actual action/context pending
+1004,항목과 설명,template route present,template,,"466,859",False,static; actual action/context pending
+1006,수치와 해석,template route present,template,,"468,861",False,static; actual action/context pending
+1012,체크리스트,template route present,template,,"474,867",False,static; actual action/context pending
+1034,인용구 전용,template route present,template,,"496,889",False,static; actual action/context pending
+1039,두 개조식 카드와 요점,template route present,template,,"501,894",False,static; actual action/context pending
+1040,세 개조식 카드와 요점,template route present,template,,"502,895",False,static; actual action/context pending
+1007,사례 문단,template route present,template,,"469,862",False,static; actual action/context pending
+1008,자료 대조표,template route present,template,,"470,863",False,static; actual action/context pending
+1020,그림 주석,host route present,template,,"482,875",False,static; actual action/context pending
+1042,구조화 사례 문단,template route present,template,,"504,897",False,static; actual action/context pending
+1043,사례와 관찰 · 7:3 변형,template route present,template,,"505,898",False,static; actual action/context pending
+1044,사례 문단 · 2단,template route present,template,,"506,899",False,static; actual action/context pending
+1005,공통 기준 비교표,template route present,template,,"467,860",False,static; actual action/context pending
+1023,공통 조건과 차이 비교표,template route present,template,,"485,878",False,static; actual action/context pending
+1014,공통과 고유,template route present,template,,"476,869",False,static; actual action/context pending
+1041,왼쪽 이전 → 오른쪽 이후,template route present,template,,"503,896",False,static; actual action/context pending
+1047,2×2 매트릭스,template route present,template,,"509,902",True,static; actual action/context pending
+1048,3×3 매트릭스,template route present,template,,"510,903",True,static; actual action/context pending

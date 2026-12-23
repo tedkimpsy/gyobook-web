@@ -3,7 +3,7 @@ export function mountPdfProof(host,{preparePdf,renderPage,edition}) {
  const root=e('section','',host);root.className='pdf-proof';const button=(s,p)=>{let x=e('button',s,p);x.type='button';return x};
  let open=button('300 DPI 출력 미리보기',root),panel=e('div','',root);panel.hidden=true;
  let top=e('div','',panel);top.className='proof-toolbar';let prev=button('이전 쪽',top),status=e('strong','',top),next=button('다음 쪽',top),fit=button('쪽 맞춤',top),full=button('원본 픽셀',top),close=button('닫기',top);
- let meta=e('p','',panel),viewport=e('div','',panel);viewport.className='proof-viewport';let img=e('img','',viewport);img.alt='실제 PDF 출력 페이지';let findings=e('p','',panel);findings.className='proof-findings';
+ let meta=e('p','',panel);let proofNote=e('p','선택한 인쇄 조건으로 확인합니다. 비밀번호·복사·인쇄 제한은 실제 저장본에만 적용합니다.',panel);proofNote.className='proof-findings';let viewport=e('div','',panel);viewport.className='proof-viewport';let img=e('img','',viewport);img.alt='실제 PDF 출력 페이지';let findings=e('p','',panel);findings.className='proof-findings';
  let bytes=null,current=0,count=0,ctl=null,seq=0,hidden=[],fitFrame=0,fitObserver=null;
  function fitAvailable(){fitFrame=0;if(panel.hidden)return;const body=root.closest('#modal-body');if(!body)return;const contentBottom=body.getBoundingClientRect().bottom,top=viewport.getBoundingClientRect().top,remaining=contentBottom-top-Math.max(25,findings.getBoundingClientRect().height)-24;let h=Math.max(100,Math.floor(remaining));let value=h+'px';if(viewport.style.getPropertyValue('--proof-available-height')!==value)viewport.style.setProperty('--proof-available-height',value)}
  function scheduleFit(){if(!fitFrame)fitFrame=requestAnimationFrame(fitAvailable)}

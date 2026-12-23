@@ -477,7 +477,8 @@ inline bool histogram(const Spec& spec,Frame f,Scene& s,Issue& error){
   for(size_t j=0;j<h.count.size();++j){
    const double x=xr.at(h.edges[j],left,right),w=xr.at(h.edges[j+1],left,right)-x;
    const double height=p.h()*bins[k][j]/maxY;
-   if(height>0.)s.rect({x,p.b-height,w,height},s.tone(k),paper,.36,hatch(k));
+   // Strong print-safe bin boundaries, without altering interval edges or heights.
+   if(height>0.)s.rect({x,p.b-height,w,height},s.tone(k),paper,w>=2.0?.85:.5,hatch(k));
    auto value=fmt(bins[k][j],density?4:12);
    const double fs=axisPt(f)+.5;
    if(w>labelWidth(value,fs)+2.&&h.count.size()<=30){
