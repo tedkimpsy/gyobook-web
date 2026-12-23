@@ -121,10 +121,10 @@ function validatePlacementDestExtras(dest){
  }
 }
 export function nativeInsertionFrames(doc,page){if(!Number.isInteger(page)||page<0||page>=doc.pages)throw Error("잘못된 페이지");let m=nativeSlotMeta(doc),p=m.sheets[page]??m.layout;return nativeSlotFrames(p).map(f=>({...f,gap:p.gap}))}
-export function insertTemplatePage(dest,src,blockPage=null,{forceNew=false,nativeSlot=null}={}){
+export function insertTemplatePage(dest,src,blockPage=null,{forceNew=false,nativeSlot=null,advancedAppend=false}={}){
  if(dest.meta.keyMap.has('GYO_GRID')&&(src.meta.keyMap.has('GYO_TEXT')||src.meta.keyMap.has('GYO_TEXT2')))throw Error('다단 그리드의 부분 글자 서식은 안전하게 출력할 수 없습니다.');
  if((blockPage!==null&&src.pages!==1)||src.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H'].includes(r.k)))throw Error('페이지 삽입을 지원하지 않는 원본입니다.');
- if(dest.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_SIZED','GYO_GENOGRAM','GYO_SKIN','GYO_ROLE'].includes(r.k)))throw Error('현재 문서의 고급 조판 속성을 보존하기 위해 새 문서에서 서식을 여세요.');
+ if(dest.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_SIZED','GYO_GENOGRAM','GYO_SKIN','GYO_ROLE'].includes(r.k)&&!(advancedAppend===true&&blockPage===null&&forceNew===true&&dest.items.length&&['GYO_NOTE','GYO_BOOKREF','GYO_DESIGN','GYO_MASTER','GYO_FOOTER'].includes(r.k))))throw Error('현재 문서의 고급 조판 속성을 보존하기 위해 새 문서에서 서식을 여세요.');
  validatePlacementDestExtras(dest);
  const d=openGyo(serializeGyo(dest));const off=d.items.length,g0=Math.max(0,...d.items.map(e=>e.group)),pg=blockPage===null?(d.items.length||forceNew?d.pages:0):blockPage,io=d.images.length;let dx=0,dy=0;if(blockPage!==null){if(pg<0||pg>=d.pages)throw Error("잘못된 페이지");let l=layout(d,pg),dim=dimensions(d,pg),visible=src.items.filter(e=>e.w>0||e.h>0);let left=Math.min(...visible.map(e=>e.x)),top=Math.min(...visible.map(e=>e.y)),right=Math.max(...visible.map(e=>e.x+e.w)),bottom=Math.max(...visible.map(e=>e.y+e.h)),y=Math.max(l.top,...d.items.filter(e=>e.page===pg&&(e.w>0||e.h>0)).map(e=>e.y+e.h+l.gap));if(nativeSlot!==null){
   if(!Number.isInteger(nativeSlot.r)||!Number.isInteger(nativeSlot.c))throw Error('삽입할 단을 선택하세요.');

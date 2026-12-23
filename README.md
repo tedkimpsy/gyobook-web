@@ -1,8 +1,22 @@
-# Gyobook Web / 교재공방 Web R0.4.43
+# Gyobook Web / 교재공방 Web R0.4.44
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.44** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.44). 원본 GYO950/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본/교정본 각22. 기존 R54.5와 사용자 문서를 수정하지 않습니다.
+- **연속선 V30:** 원본 태그2–5, 수치/drag/equal과 양 끝10/90, palette15, invalid decimal/빈 label/최소간격 차단, 원본5 reset/Cancel/UndoRedo·재열기/PDF. Native12 geometry0·source/PDF text exact, 82mm 포함.
+- **고급 문서 갤러리:** 기존 note/ref/design/master/footer/indexed records 안전 보존, source132×2=264 model, 실제 UI18/native18/PDF18, integrated6 exact. 기존 첫3쪽108 native/Web 300DPI pixels0. 미주/보호 S08/겹치는 inherited footer/미확인 속성 안전 차단.
+- **페이지 연속 구조:** native 그룹 4쪽 표103, 11쪽 대화120턴 부분 reorder/duplicate/delete 차단, Cancel source exact. 전체 대화11쪽은 독립 쪽 앞뒤 이동 가능, PDF12쪽/source/native255 records. 일반 새 쪽5 및 Undo/Redo 유지.
+- **글꼴:** Windows 실제434 글꼴 검색·preview, source-specific cmap으로 실제 원고 fallback 안내. Arial 한글10·기호1/6·emoji1, Malgun emoji만 경고, Malgun+Type3 출력 확인. headless local font access 불확실 시 설치0 대신 확인 불가. 기존 원문/Cancel/history/reopen 유지.
+- **연결 이미지:** actual 크기100×50/300ppi35.56×17.78mm, sized flag와 후속 본문 성장·페이지 이동, 가로→세로 교체·2단 공유 이미지 중 하나만 변경, 다른 원본 SHA 유지. 현재9 native strict 및 UndoRedo/재열기/PDF.
+- **추가:** 기존 상담 장면11 교체 native/PDF, 한글 연속 본문 3쪽×2 폭(170/75mm) 자동 페이지·Backspace/newline source/native6. 프로젝트 모든 GYO1268/1268 exact no-op source serialization, 실제 browser file open/save는 봉인 시980/980 exact(1268 중, 미완료 카운트 별도).
+- **알려진 제한:** 지원 불명 synthetic metadata를 가진 GYO no-op 저장은 보존하나, 일반 PDF가 조용히 해당 필드를 무시하는 문제 X34 확인. 기존 .43 이전부터 있었으며 .45에서 명시적인 보호 경로 검증 중. 완전 호환 주장 아님.
+- 115개 기준: 63 verified / 26 verified_limited / 26 partial ([matrix](functional-spec-web-115.csv)). 전체 복합 문서, Mac, 물리 모니터/IME/종이 인쇄 검증 완료가 아닙니다.
+
+**Independent Linux final gate:** exact 928 sealed source entries and canonical1,022 hashes. Actual baseline10p, historic invalid clip400/repaired3p, workbook60p, chart42, restore7 and safe preflight. Native full-span page guards/move12p, continuum15 palettes, advanced gallery source/no-op, linked image and cross-slot body flow. Actual source-specific font preview via CDP Noto26 glyphs plus emoji fallback; PDF text exact (Type3 on Linux, not a claim of named embedded font). Windows exact staged smoke10p and historic guard400/repaired3p4,420 source exact. Known X34 unsupported metadata and linked-image gap behavior under independent .45 correction; not silently claimed resolved. No physical paper.
+
+## 이전 버전 / Previous stable review (R0.4.43)
 
 **Web R0.4.43** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.43). 원본 GYO 950종/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본/교정본 각22. 원본 R54.5와 기존 사용자 문서는 수정하지 않았습니다.
 - **쪽 번호:** T01–55 원본 baked 01과 동적 쪽번호 중복 해결. 정확한 원본 SHA·placeholder signature에만 삽입 복제본의 고정 글자1개 제거. 직접 열기/사용자 동일 그룹 텍스트/변조 원본 보호. T61 native, T01–55 변경 footer crop 한정, T56–61 pixel0, 실제 동적04 한 번. 기존 원본은 byte 보존.

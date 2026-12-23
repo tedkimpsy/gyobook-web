@@ -26,7 +26,13 @@ def matches(font):
  names=font['name'].names
  return normalize(family) in {normalize(n.toUnicode()) for n in names if n.nameID in (1,16,21)}
 def coverage(font):
- cmap=font.getBestCmap() or {};weight=int(getattr(font.get('OS/2'),'usWeightClass',400));return {'weight':weight,'hangul':sum(cp in cmap for cp in range(0xAC00,0xD7A4)),'hangulTotal':11172,'latin':sum(cp in cmap for cp in list(range(65,91))+list(range(97,123))),'latinTotal':52}
+ cmap=font.getBestCmap() or {};weight=int(getattr(font.get('OS/2'),'usWeightClass',400))
+ # Only public cmap coverage metadata, never font bytes or manuscript text.
+ ranges=[]
+ for cp in sorted(cmap):
+  if ranges and cp==ranges[-1][1]+1:ranges[-1][1]=cp
+  else:ranges.append([cp,cp])
+ return {'weight':weight,'hangul':sum(cp in cmap for cp in range(0xAC00,0xD7A4)),'hangulTotal':11172,'latin':sum(cp in cmap for cp in list(range(65,91))+list(range(97,123))),'latinTotal':52,'ranges':ranges}
 found=[]
 for p in set(local_files()):
  try:
@@ -38,4 +44,4 @@ for p in set(local_files()):
   finally:fs.close()
  except Exception:pass
 if not found:print(json.dumps({'known':False,'family':family}));raise SystemExit()
-regular=min(found,key=lambda x:abs(x['weight']-400));bold=min(found,key=lambda x:abs(x['weight']-700));print(json.dumps({'known':True,'family':family,'regular':regular,'bold':bold}),flush=True)
+regular=min(found,key=lambda x:abs(x['weight']-400));bold=min(found,key=lambda x:abs(x['weight']-700));print(json.dumps({'known':True,'family':family,'regular':regular,'bold':bold},separators=(',',':')),flush=True)

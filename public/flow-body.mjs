@@ -88,10 +88,10 @@ function reflowStoryCore(doc,id,text,caret,affinity="forward",mode='auto',exclud
 // Native flowing pictures: a narrow all-ordinary sequence, never a detached
 // visual/wizard/teacher object. Physical order is explicit and checked before
 // replacing anything. No additional document metadata is invented.
-const pictureFlowKeys=new Set(['GYO_FOLIO','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_BLOCK','GYO_FILL_COLUMN','GYO_GAP','GYO_FONT','GYO_KWORD']);
+const pictureFlowKeys=new Set(['GYO_FOLIO','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_BLOCK','GYO_FILL_COLUMN','GYO_SIZED','GYO_GAP','GYO_FONT','GYO_KWORD']);
 export function cloneLinkedFlow(d){return {...d,items:d.items.map(e=>({...e})),images:[...d.images],meta:tailInfo(d.tail)}}
 function objectFrame(meta,e){return pageFrames(meta,e.page).findIndex(f=>e.x>=f.x-.02&&e.x+e.w<=f.x+f.w+.02&&e.y>=f.y-.02&&e.y+e.h<=f.b+.02)}
-function pictureUnit(d,i){let e=d.items[i],m=d.meta.objectMap.get(i),line=m?.get('GYO_BLOCK')?.trim(),fill=m?.get('GYO_FILL_COLUMN')?.trim();if(!e||e.kind!==5||e.type||e.idx||!e.group||!/^\d+$/.test(e.data)||!d.images[+e.data-1]||!Number.isFinite(e.w/e.h)||e.w<=0||e.h<=0||d.items.filter(x=>x.group===e.group).length!==1||m?.size!==2||!line||!fill||!new RegExp('^GYO_BLOCK\\s+'+i+'\\s+31\\s+[01]\\s+[0-9.eE+\\-]+\\s+-1$').test(line)||fill!==('GYO_FILL_COLUMN '+i))return null;return {kind:'image',group:e.group}}
+function pictureUnit(d,i){let e=d.items[i],m=d.meta.objectMap.get(i),line=m?.get('GYO_BLOCK')?.trim(),fill=m?.get('GYO_FILL_COLUMN')?.trim(),sized=m?.get('GYO_SIZED')?.trim();if(!e||e.kind!==5||e.type||e.idx||!e.group||!/^\d+$/.test(e.data)||!d.images[+e.data-1]||!Number.isFinite(e.w/e.h)||e.w<=0||e.h<=0||d.items.filter(x=>x.group===e.group).length!==1||!line||!fill&&!sized||m?.size!==1+Number(!!fill)+Number(!!sized)||!new RegExp('^GYO_BLOCK\\s+'+i+'\\s+31\\s+[01]\\s+[0-9.eE+\\-]+\\s+-1$').test(line)||fill&&fill!==('GYO_FILL_COLUMN '+i)||sized&&sized!==('GYO_SIZED '+i))return null;return {kind:'image',group:e.group,sized:!!sized}}
 export function linkedFlowPlan(d){
  try{
   if([...d.meta.keyMap.keys()].some(k=>!pictureFlowKeys.has(k)))return null;
@@ -119,8 +119,8 @@ function linkedSlot(d,previous,preferredPage,measure){
  throw Error('연결 개체를 배치할 쪽이 없습니다.')
 }
 function moveLinkedImage(d,u,previous,preferredPage,ratio=0){
- let q=unitRows(d,u)[0];if(!q)throw Error('연결 그림이 없습니다.');let e=q.e,rr=ratio||e.w/e.h;
- let p=linkedSlot(d,previous,preferredPage,f=>{let w=Math.min(f.w,(f.b-f.y)*rr);return{w,h:w/rr}});Object.assign(e,{page:p.page,x:p.x,y:p.y,w:p.w,h:p.h});
+ let q=unitRows(d,u)[0];if(!q)throw Error('연결 그림이 없습니다.');let e=q.e,rr=ratio||e.w/e.h,limit=itemMeta(d,q.i,'GYO_SIZED')?e.w:Infinity;
+ let p=linkedSlot(d,previous,preferredPage,f=>{let w=Math.min(f.w,(f.b-f.y)*rr,limit);return{w,h:w/rr}});Object.assign(e,{page:p.page,x:p.x,y:p.y,w:p.w,h:p.h});
  let row=itemMeta(d,q.i,'GYO_BLOCK');if(!row)throw Error('연결 그림 정보가 없습니다.');let continuation=previous&&p.page>previous.e.page?1:0,updated='GYO_BLOCK '+q.i+' 31 '+continuation+' '+p.fit+' -1';
  d.tail=d.tail.replace(row,row.replace(row.trim(),updated));d.meta=tailInfo(d.tail);return p;
 }
@@ -152,8 +152,32 @@ export function insertLinkedFlowImage(source,im,pg,anchor={},mode='auto'){
  let units=[...p.slice(0,at+1),u,...p.slice(at+1)];orderLinkedRecords(d,units);
  return {doc:d,index:d.items.findIndex(x=>x.group===group&&x.kind===5)};
 }
+// The original renderer retains user-sized image width, clears fill-column
+// and reflows followers. The only new flag here is the existing GYO_SIZED.
+export function linkedPicturePresent(d){return (d.meta.keyMap.has('GYO_FILL_COLUMN')||d.meta.keyMap.has('GYO_SIZED'))&&d.items.some((e,i)=>e.kind===5&&itemBlock(d,i)===31)}
+export function linkedImageTarget(d,i){
+ if(!d.items[i]||!pictureUnit(d,i))return null;let plan=linkedFlowPlan(d),e=d.items[i],at=plan?.findIndex(u=>u.kind==='image'&&u.group===e.group)??-1;if(at<0)return null;
+ let meta=readDocumentMeta(d),f=pageFrames(meta,e.page)[objectFrame(meta,e)],ratio=e.w/e.h;if(!f)return null;
+ return {ok:true,linked:true,i,e,image:d.images[+e.data-1],block:31,sized:!!itemMeta(d,i,'GYO_SIZED'),maxWidth:Math.min(f.w,(f.b-f.y)*ratio),plan,at}
+}
+function editLinkedImage(source,i,{width=null,image=null,requireExact=true}={},mode='auto'){
+ let st=linkedImageTarget(source,i);if(!st)throw Error('연결 그림의 안전한 본문 순서를 확인할 수 없습니다.');
+ let d=cloneLinkedFlow(source),u=st.plan[st.at],e=d.items[i],ratio=e.w/e.h,previous=unitTail(d,st.plan[st.at-1]);
+ if(image){ratio=image.width/image.height;if(!Number.isFinite(ratio)||ratio<=0)throw Error('그림 비율 오류');let n=d.images.findIndex(x=>x.mime===image.mime&&x.bytes.length===image.bytes.length&&x.bytes.every((v,j)=>v===image.bytes[j]));if(n<0){d.images.push({bytes:image.bytes,mime:image.mime});n=d.images.length-1}e.data=String(n+1);e.h=e.w/ratio}
+ if(width!==null){
+  if(!Number.isFinite(width)||width<.5||width/ratio<.5||width>st.maxWidth+.001)throw Error('그림의 크기는 현재 단의 범위 안에서 지정하세요.');
+  e.w=width;e.h=width/ratio;for(let k of ['GYO_SIZED','GYO_FILL_COLUMN']){let row=itemMeta(d,i,k);if(row)d.tail=d.tail.replace(row,'')}d.tail+='\nGYO_SIZED '+i+'\n';d.meta=tailInfo(d.tail);
+ }
+ let pos=moveLinkedImage(d,u,previous,previous?.e.page??st.e.page,ratio);
+ if(width!==null&&requireExact&&Math.abs(pos.w-width)>.00001)throw Error('연결된 단의 너비에 맞는 크기를 지정하세요.');
+ reflowFollowing(d,st.plan.slice(st.at+1),unitTail(d,u),mode);orderLinkedRecords(d,st.plan);
+ let index=d.items.findIndex(x=>x.group===u.group&&x.kind===5),target=d.items[index];if(!target)throw Error('연결 그림의 위치를 확인할 수 없습니다.');
+ return {doc:d,index,width:target.w,height:target.h};
+}
+export function resizeLinkedFlowImage(source,i,width,mode='auto',requireExact=true){return editLinkedImage(source,i,{width,requireExact},mode)}
+export function replaceLinkedFlowImage(source,i,image,mode='auto'){return editLinkedImage(source,i,{image},mode)}
 export function reflowStory(doc,id,text,caret,affinity='forward',mode='auto'){
- let plan=doc.meta.keyMap.has('GYO_FILL_COLUMN')?linkedFlowPlan(doc):null,at=plan?.findIndex(u=>u.kind==='story'&&u.id===id)??-1;
+ let plan=linkedPicturePresent(doc)?linkedFlowPlan(doc):null,at=plan?.findIndex(u=>u.kind==='story'&&u.id===id)??-1;
  if(at<0||at===plan.length-1||!plan.some(u=>u.kind==='image'))return reflowStoryCore(doc,id,text,caret,affinity,mode);
  // Follow only a validated sequence; build privately and publish as a single transaction.
  let after=plan.slice(at+1),snapshot=(d)=>after.flatMap(u=>unitRows(d,u).map(({i,e})=>[i,e.page,e.x,e.y,e.w,e.h,e.data,e.text])),before=JSON.stringify(snapshot(doc)),d=cloneLinkedFlow(doc),r=reflowStoryCore(d,id,text,caret,affinity,mode,skipUnits(after)),target=d.items[r.index];
