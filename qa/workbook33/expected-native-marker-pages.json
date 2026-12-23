@@ -1,0 +1,380 @@
+[
+  [
+    "default-0-document",
+    3,
+    {
+      "WORKBOOK_ANSWER_A": [
+        1
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        1
+      ],
+      "WORKBOOK_ANSWER_B": [
+        3
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        3
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        2
+      ],
+      "PUBLIC_FOOTER_QA": [
+        3
+      ]
+    },
+    true
+  ],
+  [
+    "default-0-student",
+    2,
+    {
+      "WORKBOOK_ANSWER_A": [],
+      "WORKBOOK_EXPLAIN_A": [],
+      "WORKBOOK_ANSWER_B": [],
+      "WORKBOOK_EXPLAIN_B": [],
+      "MANUAL_TEACHER_PAGE_QA": [],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "default-0-key",
+    4,
+    {
+      "WORKBOOK_ANSWER_A": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        4
+      ],
+      "WORKBOOK_ANSWER_B": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        4
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        3
+      ],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "default-1-document",
+    4,
+    {
+      "WORKBOOK_ANSWER_A": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        4
+      ],
+      "WORKBOOK_ANSWER_B": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        4
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        3
+      ],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "default-1-student",
+    2,
+    {
+      "WORKBOOK_ANSWER_A": [],
+      "WORKBOOK_EXPLAIN_A": [],
+      "WORKBOOK_ANSWER_B": [],
+      "WORKBOOK_EXPLAIN_B": [],
+      "MANUAL_TEACHER_PAGE_QA": [],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "default-1-key",
+    4,
+    {
+      "WORKBOOK_ANSWER_A": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        4
+      ],
+      "WORKBOOK_ANSWER_B": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        4
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        3
+      ],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "default-2-document",
+    2,
+    {
+      "WORKBOOK_ANSWER_A": [],
+      "WORKBOOK_EXPLAIN_A": [],
+      "WORKBOOK_ANSWER_B": [],
+      "WORKBOOK_EXPLAIN_B": [],
+      "MANUAL_TEACHER_PAGE_QA": [],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "default-2-student",
+    2,
+    {
+      "WORKBOOK_ANSWER_A": [],
+      "WORKBOOK_EXPLAIN_A": [],
+      "WORKBOOK_ANSWER_B": [],
+      "WORKBOOK_EXPLAIN_B": [],
+      "MANUAL_TEACHER_PAGE_QA": [],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "default-2-key",
+    4,
+    {
+      "WORKBOOK_ANSWER_A": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        4
+      ],
+      "WORKBOOK_ANSWER_B": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        4
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        3
+      ],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "workbook-0-document",
+    4,
+    {
+      "WORKBOOK_ANSWER_A": [
+        1
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        1
+      ],
+      "WORKBOOK_ANSWER_B": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        4
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        2
+      ],
+      "PUBLIC_FOOTER_QA": [
+        3
+      ]
+    },
+    true
+  ],
+  [
+    "workbook-0-student",
+    2,
+    {
+      "WORKBOOK_ANSWER_A": [],
+      "WORKBOOK_EXPLAIN_A": [],
+      "WORKBOOK_ANSWER_B": [],
+      "WORKBOOK_EXPLAIN_B": [],
+      "MANUAL_TEACHER_PAGE_QA": [],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "workbook-0-key",
+    4,
+    {
+      "WORKBOOK_ANSWER_A": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        4
+      ],
+      "WORKBOOK_ANSWER_B": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        4
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        3
+      ],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "workbook-1-document",
+    4,
+    {
+      "WORKBOOK_ANSWER_A": [
+        1
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        1
+      ],
+      "WORKBOOK_ANSWER_B": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        4
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        3
+      ],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "workbook-1-student",
+    2,
+    {
+      "WORKBOOK_ANSWER_A": [],
+      "WORKBOOK_EXPLAIN_A": [],
+      "WORKBOOK_ANSWER_B": [],
+      "WORKBOOK_EXPLAIN_B": [],
+      "MANUAL_TEACHER_PAGE_QA": [],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "workbook-1-key",
+    4,
+    {
+      "WORKBOOK_ANSWER_A": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        4
+      ],
+      "WORKBOOK_ANSWER_B": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        4
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        3
+      ],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "workbook-2-document",
+    3,
+    {
+      "WORKBOOK_ANSWER_A": [
+        1
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        1
+      ],
+      "WORKBOOK_ANSWER_B": [
+        3
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        3
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "workbook-2-student",
+    2,
+    {
+      "WORKBOOK_ANSWER_A": [],
+      "WORKBOOK_EXPLAIN_A": [],
+      "WORKBOOK_ANSWER_B": [],
+      "WORKBOOK_EXPLAIN_B": [],
+      "MANUAL_TEACHER_PAGE_QA": [],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ],
+  [
+    "workbook-2-key",
+    4,
+    {
+      "WORKBOOK_ANSWER_A": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_A": [
+        4
+      ],
+      "WORKBOOK_ANSWER_B": [
+        4
+      ],
+      "WORKBOOK_EXPLAIN_B": [
+        4
+      ],
+      "MANUAL_TEACHER_PAGE_QA": [
+        3
+      ],
+      "PUBLIC_FOOTER_QA": [
+        2
+      ]
+    },
+    true
+  ]
+]

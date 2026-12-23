@@ -1,0 +1,43 @@
+import {Scanner,openGyo,serializeGyo,itemBlock,itemMeta,tailInfo,layout,dimensions} from './gyo.mjs';
+import {applyStyle,readRich} from './rich-core.mjs';
+import {storyId,storyItems,reflowStory,canFlow} from './flow-body.mjs';
+import {browserDiagramNeed} from './diagram-portable.mjs';
+const defaults=[null,[11,1.6,0x222a29,0],[22,1.35,0x182927,1],[15,1.48,0x163e36,1],[10.5,1.70,0x283b3a,0],[9.5,1.45,0x465c55,0],[11,1.6,0x096a60,1],[11,1.6,0x594177,0],[9,1.6,0x535e60,0]];
+export const styleRoles=['','본문','단원 제목','소제목','사례','캡션','핵심어','인용','출처'];
+const check=(v,m)=>{if(!v)throw Error(m)},quote=s=>'"'+s.replaceAll('\\','\\\\').replaceAll('"','\\"')+'"';
+const clone=d=>openGyo(serializeGyo(d));
+function valid(rule){check(Number.isFinite(rule.pt)&&rule.pt>=6&&rule.pt<=48&&Number.isFinite(rule.step)&&rule.step>=1.05&&rule.step<=3&&Number.isInteger(rule.fg)&&rule.fg>=0&&rule.fg<=0xffffff&&[0,1].includes(rule.bold)&&typeof rule.face==='string'&&rule.face.length<=96&&!/[\x00-\x1f"\\\x7f]/.test(rule.face),'문서 스타일 값 범위 오류');return rule}
+export function skinRules(d){let m=new Map();for(let line of d.meta.keyMap.get('GYO_SKIN')||[]){let s=new Scanner(line);s.token();let id=s.number(),rule=valid({pt:s.number(),step:s.number(),fg:s.number(),bold:s.number(),face:s.q()});check(id>=1&&id<=8&&Number.isInteger(id)&&!m.has(id),'중복된 문서 스타일');m.set(id,rule)}return m}
+export function resolveSkin(d,id){check(defaults[id],'지원하지 않는 스타일');let a=defaults[id];return skinRules(d).get(id)||{pt:a[0],step:a[1],fg:a[2],bold:a[3],face:''}}
+function setTail(d,filter,extra=''){let tail='\n';for(let r of d.meta.rows)if(!filter(r)){tail+=r.line;if(!tail.endsWith('\n'))tail+='\n'}tail+=extra;d.tail=tail;d.meta=tailInfo(tail)}
+export function setSkin(d,id,rule){check(Number.isInteger(id)&&id>=1&&id<=8,'지원하지 않는 스타일');valid(rule);let out=clone(d);setTail(out,r=>r.k==='GYO_SKIN'&&Number(r.line.trim().split(/\s+/)[1])===id,'GYO_SKIN '+[id,rule.pt,rule.step,rule.fg,rule.bold,quote(rule.face)].join(' ')+'\n');return out}
+function nativeBody(d,i){let e=d.items[i];return !!e&&!e.kind&&!e.type&&itemBlock(d,i)>=0&&(e.idx===-3||!!storyId(e))}
+function fixedPage(d,page){return d.items.some(e=>e.page===page&&['cover:title','worksheet:title','toc:live:1','toc:marker'].includes(e.data))}
+export function roleOf(d,i){let e=d.items[i],k=itemBlock(d,i);if(!e||e.kind||e.type||k<0||fixedPage(d,e.page))return 0;if(e.data==='heading:h1'&&(k===100||k===0))return 2;if(k===101||e.data==='heading:h2'&&(nativeBody(d,i)||k===0))return 3;if(k===105&&i&&d.items[i-1].kind===1&&d.items[i-1].page===e.page&&d.items[i-1].group===e.group)return 4;if(!nativeBody(d,i)||k!==0)return 0;let row=itemMeta(d,i,'GYO_ROLE');return row?Number(row.trim().split(/\s+/)[2]):1}
+export function styleUseCount(d,role){return d.items.reduce((n,e,i)=>n+Number(roleOf(d,i)===role&&e.data!=='flow:continued'&&(!storyId(e)||storyItems(d,storyId(e))[0]?.i===i)),0)}
+export function canBindSkin(d,i){return nativeBody(d,i)&&!itemBlock(d,i)&&!fixedPage(d,d.items[i].page)&&!d.meta.keyMap.has('GYO_EXAM')}
+function bind(d,index,id){check([1,4,5].includes(id)&&canBindSkin(d,index),'일반 본문만 스타일에 연결할 수 있습니다.');let e=d.items[index],story=storyId(e),indices=story?storyItems(d,story).map(x=>x.i):[index];if(!story){let lo=index,hi=index;while(lo>0&&nativeBody(d,lo-1)&&d.items[lo].data==='flow:continued'&&d.items[lo-1].group===e.group)lo--;while(hi+1<d.items.length&&nativeBody(d,hi+1)&&d.items[hi+1].data==='flow:continued'&&d.items[hi+1].group===e.group)hi++;indices=Array.from({length:hi-lo+1},(_,j)=>j+lo)}
+ let a=new Set(indices);for(let i of indices){if(story)d.items[i].idx=-3}
+ setTail(d,r=>r.k==='GYO_ROLE'&&a.has(r.id),id===1?'':indices.map(i=>'GYO_ROLE '+i+' '+id+'\n').join(''))
+}
+function nativeFlowRun(d,index){let e=d.items[index];if(!e||e.idx!==-3||storyId(e)||itemBlock(d,index)||!nativeBody(d,index)||fixedPage(d,e.page))return null;const same=(a,b)=>!!a&&!!b&&a.idx===-3&&b.idx===-3&&!a.kind&&!b.kind&&!a.type&&!b.type&&a.group===b.group&&b.data==='flow:continued'&&a.pt===b.pt&&a.step===b.step&&a.fg===b.fg&&a.bold===b.bold&&a.align===b.align;let lo=index,hi=index;while(lo>0&&same(d.items[lo-1],d.items[lo]))lo--;while(hi+1<d.items.length&&same(d.items[hi],d.items[hi+1]))hi++;let indices=Array.from({length:hi-lo+1},(_,i)=>lo+i),set=new Set(indices),group=e.group;if(group>0&&d.items.some((q,i)=>q.group===group&&!set.has(i)))return null;let keys=new Set(['GYO_ROLE','GYO_FONT','GYO_KWORD','GYO_BOOKREF','GYO_GAP']);if(indices.some(i=>[...(d.meta.objectMap.get(i)?.keys()??[])].some(k=>!keys.has(k))))return null;let id='webflow:v1:'+crypto.randomUUID(),first=d.items[lo].data;for(let i of indices){d.items[i].data=id;d.items[i].group=0;d.items[i].raw=undefined;d.items[i].original=undefined}if(!canFlow(d,id)){for(let j=0;j<indices.length;j++){let q=d.items[indices[j]];q.data=j?'flow:continued':first;q.group=group}return null}return{id,first,group}}
+function restoreNativeRun(d,run){let a=storyItems(d,run.id);for(let j=0;j<a.length;j++){let e=a[j].e;e.data=j?'flow:continued':run.first;e.group=run.group;e.raw=undefined;e.original=undefined}}
+function format(d,i,rule){let e=d.items[i];Object.assign(e,{pt:rule.pt,step:rule.step,fg:rule.fg,bold:rule.bold,raw:undefined,original:undefined});setTail(d,r=>r.k==='GYO_FONT'&&r.id===i,rule.face?'GYO_FONT '+i+' '+quote(rule.face)+'\n':'')}
+function boxHeight(d,i){let e=d.items[i];return Math.max(2,browserDiagramNeed(e,i,d)+.5)}
+function intersects(a,b,h=a.h){return a.page===b.page&&a.x<b.x+b.w-.03&&b.x<a.x+a.w-.03&&a.y<b.y+b.h-.03&&b.y<a.y+h-.03}
+export function applyParagraphSkin(source,id,rule,{attach=null,wrapMode='auto'}={}){check(id>=1&&id<=5,'문단 스타일을 선택하세요.');check(!source.meta.keyMap.has('GYO_EXAM'),'시험지 문단은 문서 스타일과 별도로 보호됩니다.');let d=setSkin(source,id,rule);if(attach!==null)bind(d,attach,id);
+ let targets=d.items.map((e,i)=>roleOf(d,i)===id?i:-1).filter(i=>i>=0),stories=new Set(),converted=new Map();for(let i of targets){let k=storyId(d.items[i]);if(!k&&[1,4,5].includes(id)){let run=nativeFlowRun(d,i);if(run){converted.set(run.id,run);k=run.id}}if(k)stories.add(k);format(d,i,rule)}
+ // Story operations are atomic. Existing anchored metadata and ordinary fixed objects are preserved.
+ for(let k of stories){check(canFlow(d,k),'연결된 본문에 안전하게 스타일을 적용하려면 해당 문단의 특수 편집을 먼저 완료하세요.');let text=storyItems(d,k).map(x=>x.e.text).join('');reflowStory(d,k,text,0,'forward',wrapMode)}stories.clear();
+ // Native isolated paragraphs and headings: measured text bounds, never silently overlap fixed shapes.
+ for(let i=0;i<d.items.length;i++)if(roleOf(d,i)===id&&!storyId(d.items[i])){let e=d.items[i],old={...e},h=boxHeight(d,i),l=layout(d,e.page),dm=dimensions(d,e.page);check(e.y+h<=dm.h-l.bottom+.03,'문단이 쪽 끝을 넘어갑니다. 여백 또는 글자 크기를 조정하세요.');let collision=d.items.map((b,j)=>({b,j})).filter(({b,j})=>j!==i&&!(e.group>0&&b.group===e.group&&b.kind!==0)&&intersects(e,b,h)&&!intersects(old,b));for(let {b,j} of collision){let k=storyId(b);if(!k){let run=nativeFlowRun(d,j);if(run){converted.set(run.id,run);k=run.id}}check(k&&canFlow(d,k),'문단과 다음 개체가 겹칩니다. 여백 또는 글자 크기를 조정하세요.');stories.add(k)}e.h=h;e.raw=undefined;e.original=undefined}
+ for(let k of stories){let a=storyItems(d,k);if(!a.length)continue;let text=a.map(z=>z.e.text).join('');reflowStory(d,k,text,0,'forward',wrapMode)}
+ for(let run of converted.values())restoreNativeRun(d,run);return clone(d)
+}
+export function applyCharacterSkin(source,id,rule,{index=null,begin=null,end=null}={}){check(id>=6&&id<=8,'글자 스타일을 선택하세요.');let d=setSkin(source,id,rule);if(index===null)return d;check(canBindSkin(d,index)&&Number.isInteger(begin)&&Number.isInteger(end)&&end>begin,'본문의 글자 범위를 먼저 선택하세요.');d=applyStyle(d,index,begin,end,{size:Math.round(rule.pt*100),color:rule.fg,bold:!!rule.bold,face:rule.face});return clone(d)}
+export function applyNewSkin(d,index,id=1){let rule=skinRules(d).get(id);if(!rule)return d;format(d,index,rule);let e=d.items[index];if(id===1&&storyId(e))e.idx=-3;e.h=Math.max(e.h,Math.max(2,browserDiagramNeed(e,index,d)+.5));return d}
+
+export function prepareStyledSource(source,destination){let rules=skinRules(destination),d=clone(source),hits=d.items.map((e,i)=>({i,role:roleOf(d,i)})).filter(x=>x.role&&rules.has(x.role));if(!hits.length)return source;
+ for(let {i,role} of hits){let e=d.items[i],priorH=e.h,priorY=e.y,group=e.group,id=itemBlock(d,i);format(d,i,rules.get(role));let h=boxHeight(d,i);e.h=h;e.raw=undefined;e.original=undefined;
+ if(id===100&&e.data==='heading:h1'){let delta=h-priorH;for(let j=0;j<d.items.length;j++){let q=d.items[j];if(j!==i&&group&&q.group===group&&q.page===e.page&&q.y>=priorY+priorH-.03){q.y+=delta;q.raw=undefined;q.original=undefined}}}
+ }return clone(d)}

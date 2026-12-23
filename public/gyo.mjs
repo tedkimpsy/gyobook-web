@@ -99,6 +99,13 @@ export function hex(c){return c<0?'transparent':'#'+Math.round(c).toString(16).p
 function validatePlacementDestExtras(dest){
  const seen=new Set();
  for(const row of tailInfo(dest.tail).rows){
+  if(row.k==='GYO_SKIN'||row.k==='GYO_ROLE'){
+   const invalid=()=>{throw Error('Invalid style metadata')}; const sc=new Scanner(row.line);sc.token();const id=sc.number(),key=row.k+':'+id;
+   if(!Number.isSafeInteger(id)||seen.has(key))invalid();seen.add(key);
+   if(row.k==='GYO_SKIN'){const pt=sc.number(),step=sc.number(),fg=sc.number(),bold=sc.number(),face=sc.q();if(id<1||id>8||pt<6||pt>48||step<1.05||step>3||!Number.isInteger(fg)||fg<0||fg>0xffffff||![0,1].includes(bold)||face.length>96||/[\x00-\x1f"\\\x7f]/.test(face))invalid()}
+   else{const role=sc.number(),e=dest.items[id];if(!e||e.kind||e.type||e.idx!==-3||!Number.isInteger(role)||role<1||role>5)invalid()}
+   sc.skip();if(sc.p!==row.line.length)invalid();continue;
+  }
   if(row.k!=='GYO_SIZED'&&row.k!=='GYO_GENOGRAM')continue;
   const invalid=()=>{throw Error('기존 개체의 크기 또는 가계도 정보가 손상되어 삽입할 수 없습니다. 원본 문서를 확인하세요.')};
   const pattern=indexedRecordPattern(row.k),match=pattern.exec(row.line);
@@ -117,7 +124,7 @@ export function nativeInsertionFrames(doc,page){if(!Number.isInteger(page)||page
 export function insertTemplatePage(dest,src,blockPage=null,{forceNew=false,nativeSlot=null}={}){
  if(dest.meta.keyMap.has('GYO_GRID')&&(src.meta.keyMap.has('GYO_TEXT')||src.meta.keyMap.has('GYO_TEXT2')))throw Error('다단 그리드의 부분 글자 서식은 안전하게 출력할 수 없습니다.');
  if((blockPage!==null&&src.pages!==1)||src.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H'].includes(r.k)))throw Error('페이지 삽입을 지원하지 않는 원본입니다.');
- if(dest.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_SIZED','GYO_GENOGRAM'].includes(r.k)))throw Error('현재 문서의 고급 조판 속성을 보존하기 위해 새 문서에서 서식을 여세요.');
+ if(dest.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_SIZED','GYO_GENOGRAM','GYO_SKIN','GYO_ROLE'].includes(r.k)))throw Error('현재 문서의 고급 조판 속성을 보존하기 위해 새 문서에서 서식을 여세요.');
  validatePlacementDestExtras(dest);
  const d=openGyo(serializeGyo(dest));const off=d.items.length,g0=Math.max(0,...d.items.map(e=>e.group)),pg=blockPage===null?(d.items.length||forceNew?d.pages:0):blockPage,io=d.images.length;let dx=0,dy=0;if(blockPage!==null){if(pg<0||pg>=d.pages)throw Error("잘못된 페이지");let l=layout(d,pg),dim=dimensions(d,pg),visible=src.items.filter(e=>e.w>0||e.h>0);let left=Math.min(...visible.map(e=>e.x)),top=Math.min(...visible.map(e=>e.y)),right=Math.max(...visible.map(e=>e.x+e.w)),bottom=Math.max(...visible.map(e=>e.y+e.h)),y=Math.max(l.top,...d.items.filter(e=>e.page===pg&&(e.w>0||e.h>0)).map(e=>e.y+e.h+l.gap));if(nativeSlot!==null){
   if(!Number.isInteger(nativeSlot.r)||!Number.isInteger(nativeSlot.c))throw Error('삽입할 단을 선택하세요.');

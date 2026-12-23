@@ -1,8 +1,22 @@
-# Gyobook Web / 교재공방 Web R0.4.32
+# Gyobook Web / 교재공방 Web R0.4.33
 
-Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.32 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.33 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
 ## 최신 검토판 / Current stable review
+
+**Web R0.4.33** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.33). 기존 원본 950 GYO + 72자산(1,022개), 이전 native128, 임상 파생22의 SHA를 보존했습니다. 특수 도해용 원본 생성 GYO14개와 원본 개인 상담 JPEG11개는 별도 출처 및 SHA 매니페스트로 추가했습니다.
+
+- 379개 원본 명령 인벤토리: host232, template139, navigation5, 미연결3(356 편집 취소 복원, 6 실제 Typst 원고 내보내기, 85 OS Typst 서식 폴더). R0.4.32에서 13개의 직접 경로를 추가했습니다. 정적 경로 수는 모든 조건의 실제 기능 실행률과 다릅니다.
+- 본문 높이·긴 글 분할·간격·선택 뒤 문단, 구조 블록 간격 조정, 원본 그룹을 보존하는 정적 내부 요소 편집, 독립 본문/도형/이미지 직접 다단, 이미지 교체 및 실제 입력/Undo/Redo/저장·재열기 검증. 복잡한 연결·보호 레이아웃의 범용 변경은 안전 제한을 유지합니다.
+- 원본 개인 상담 장면 11가지 교체 및 특수 V53/V55–60 old/live 14종 responsive 원본 적용, 실제 70개 원본 폭 비교와 14개 chooser/native roundtrip; 기존 원본 색상·요소는 보존합니다. 단락/글자 스타일과 페이지 기본값 편집, 별도 GYO_SKIN/GYO_ROLE typed metadata.
+- 951 기존 검증된 일반 워크북의 정답·해설 문항 아래/문서 뒤쪽/숨김, 교사용 쪽 지정. 실제 Windows native 및 프린트 worker 18개의 문서/학생/뒤쪽 정답·해설 결과에서 페이지 수와 6 marker 페이지 매핑 일치, 학생용 6개에서 private marker0, 원본 bytes 보존. 직접 일반 PDF/시험지 학생용 경로 및 미설정 raw819 전용 workbook 경로도 차단합니다. 빈 일반 원고에서 951을 비활성화하여 새 보호 메타데이터로 편집을 잠그지 않습니다. 새 워크북 작성, 이미지 포함 보호 워크북, 미검증 메타데이터 및 긴 답지 분할은 후속 범위입니다.
+- Windows native와 독립 실제 Chromium 사용자 흐름, 300DPI 합성 PDF 검증을 사용했습니다. 115개 전체 기능 완전 동등성, 모든 379 명령의 모든 조건, Mac 물리 환경 및 실물 인쇄를 완료했다고 주장하지 않습니다.
+
+Reproduce the portable workbook role gate using `python qa/workbook33-smoke.py` after the local runtime setup below. The six files in `qa/workbook33` contain synthetic markers only, and the expected JSON records exact marker-to-page mappings from actual R54.5 native comparisons. The original R54.5 Windows editor and existing user GYO files were not changed.
+
+**Independent Linux gate (sealed source):** 890 archive members and all canonical 1,022 / native128 / special14 / counselling11 / clinical22 derivatives and 22 corresponding originals verified. Common chart/genogram C++ and bundled Hunspell rebuilt on Linux. Actual 81 PDF pages rendered at 300 DPI: baseline4 cases/10p; slash V42 1p (276/276 searchable, 271 enabled including branches); imported workbook18 cases/56p exactly matching native source marker page positions, six student PDFs private markers absent and raw/general/exam bypass denied; five structured-gap UI/PDF cases/6p; 3body/image/group mixed-grid actual save/reopen/Undo 2p; six style UI/role-inheritance saved GYO/PDF6p. The Windows staged checkout independently passed the baseline four PDFs/10p and the same 18 workbook PDF cases/56p. The separately verified Windows integrated workbook UI saved/reopened a configured UTF-16LE source and downloaded a two-page student edition with no private markers or JavaScript errors. No paper printing was performed.
+
+## R0.4.32 release verification (historical)
 
 **Web R0.4.32** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.32). 950 GYO + 72자산, native128, clinical22 파생본 모두 기존 SHA 그대로 보존. 379개의 원본 명령과 제품의 연결을 전수 조사한 결과(실행 전수 통과와 별개) 219 host, 139 template, 5 navigation, 16 unavailable입니다. R0.4.31의 43 unavailable 중 27개 연결을 개선했습니다.
 

@@ -1,0 +1,127 @@
+{
+  "source": "R54.5 native TemplateBank counselling assets, art 01–11",
+  "route": 28776,
+  "originals": [
+    {
+      "id": 1,
+      "file": "01.jpg",
+      "sourceRelative": "assets/counselling/01.jpg",
+      "sha256": "5a6ac3ffc3294835cef40dd531cf926b99c6779270ac4acdf92264a535238393",
+      "bytes": 185507,
+      "widthPx": 945,
+      "heightPx": 670,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/01.jpg"
+    },
+    {
+      "id": 2,
+      "file": "02.jpg",
+      "sourceRelative": "assets/counselling/02.jpg",
+      "sha256": "1a12c58e4ceacfb38f80ab92c1de3e49d98ca35908cfcdbedad73e675bc75e67",
+      "bytes": 198901,
+      "widthPx": 979,
+      "heightPx": 679,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/02.jpg"
+    },
+    {
+      "id": 3,
+      "file": "03.jpg",
+      "sourceRelative": "assets/counselling/03.jpg",
+      "sha256": "da350d3550afc4dd94ba464af76ad483ec6a55c3b208850034061eb5ba5fa88a",
+      "bytes": 222014,
+      "widthPx": 1006,
+      "heightPx": 695,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/03.jpg"
+    },
+    {
+      "id": 4,
+      "file": "04.jpg",
+      "sourceRelative": "assets/counselling/04.jpg",
+      "sha256": "c7e63718df7c16473ddc820024c9e960686389b75e0a85f11a3750c8a05947da",
+      "bytes": 208739,
+      "widthPx": 1005,
+      "heightPx": 673,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/04.jpg"
+    },
+    {
+      "id": 5,
+      "file": "05.jpg",
+      "sourceRelative": "assets/counselling/05.jpg",
+      "sha256": "8c758e5e5256909b4f62840d631113c6d9f4e148a3caf3a0a568c793a3c22e15",
+      "bytes": 182579,
+      "widthPx": 956,
+      "heightPx": 671,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/05.jpg"
+    },
+    {
+      "id": 6,
+      "file": "06.jpg",
+      "sourceRelative": "assets/counselling/06.jpg",
+      "sha256": "8d51e66782ede15267073b9b81eba2b25fb1cb1094091a424fb8cfa7319c0f58",
+      "bytes": 190074,
+      "widthPx": 976,
+      "heightPx": 666,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/06.jpg"
+    },
+    {
+      "id": 7,
+      "file": "07.jpg",
+      "sourceRelative": "assets/counselling/07.jpg",
+      "sha256": "a69181c7ec2c2fcba8190d9ee0b67d1c00a6805f531b952ce6b230558f4eb670",
+      "bytes": 204260,
+      "widthPx": 991,
+      "heightPx": 680,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/07.jpg"
+    },
+    {
+      "id": 8,
+      "file": "08.jpg",
+      "sourceRelative": "assets/counselling/08.jpg",
+      "sha256": "15dae7b11cccd4d38461a858c4a09a667178930f1d0cf28595383448d4b6f812",
+      "bytes": 184374,
+      "widthPx": 990,
+      "heightPx": 673,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/08.jpg"
+    },
+    {
+      "id": 9,
+      "file": "09.jpg",
+      "sourceRelative": "assets/counselling/09.jpg",
+      "sha256": "179661093183ee09d3be4c8f375d6be7ba58e97d2667cb461b081e2cdee388ca",
+      "bytes": 207029,
+      "widthPx": 692,
+      "heightPx": 694,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/09.jpg"
+    },
+    {
+      "id": 10,
+      "file": "10.jpg",
+      "sourceRelative": "assets/counselling/10.jpg",
+      "sha256": "b6dcb64f9b9ad2579c7b020132cd7cf16683bf711af1b6f7aeaa17e6185512b9",
+      "bytes": 194073,
+      "widthPx": 691,
+      "heightPx": 694,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/10.jpg"
+    },
+    {
+      "id": 11,
+      "file": "11.jpg",
+      "sourceRelative": "assets/counselling/11.jpg",
+      "sha256": "038637dd4c4176277711597a84af0cefcb99d13f56f4dc985216ca801916cc09",
+      "bytes": 318609,
+      "widthPx": 1536,
+      "heightPx": 896,
+      "distributedExact": true,
+      "distributedPath": "assets/counselling/individual/11.jpg"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "scope": "14 additional R54.5 source files; canonical bank and prior 128 retained",
+  "records": [
+    {
+      "source_id": 689,
+      "variant": "live",
+      "width_mm": 172,
+      "filename": "slash-portrait-689-live.gyo",
+      "sha256": "01CB1C4560CA5F4584BDF78151A6F80BE151625696A22270DAE0E5A85567ED60",
+      "bytes": 1737644,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-689-live.gyo"
+    },
+    {
+      "source_id": 689,
+      "variant": "old",
+      "width_mm": 172,
+      "filename": "slash-portrait-689-old.gyo",
+      "sha256": "01CB1C4560CA5F4584BDF78151A6F80BE151625696A22270DAE0E5A85567ED60",
+      "bytes": 1737644,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-689-old.gyo"
+    },
+    {
+      "source_id": 691,
+      "variant": "live",
+      "width_mm": 172,
+      "filename": "slash-portrait-691-live.gyo",
+      "sha256": "D26A92FC18B9833869D319A0F85417B0B6A63525A7DB4527285426265C4A8FD1",
+      "bytes": 322470,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-691-live.gyo"
+    },
+    {
+      "source_id": 691,
+      "variant": "old",
+      "width_mm": 172,
+      "filename": "slash-portrait-691-old.gyo",
+      "sha256": "D26A92FC18B9833869D319A0F85417B0B6A63525A7DB4527285426265C4A8FD1",
+      "bytes": 322470,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-691-old.gyo"
+    },
+    {
+      "source_id": 692,
+      "variant": "live",
+      "width_mm": 172,
+      "filename": "slash-portrait-692-live.gyo",
+      "sha256": "FECE6C1D8974E00EAAA0C573424331EF6C1FD34FB4808D0DAA60EA234BE58979",
+      "bytes": 325978,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-692-live.gyo"
+    },
+    {
+      "source_id": 692,
+      "variant": "old",
+      "width_mm": 172,
+      "filename": "slash-portrait-692-old.gyo",
+      "sha256": "1520AA75A4D6B5E9F4FBCA2BC836EE79CD9CD75227DC2EF72B7CA10DF5A42241",
+      "bytes": 325608,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-692-old.gyo"
+    },
+    {
+      "source_id": 693,
+      "variant": "live",
+      "width_mm": 172,
+      "filename": "slash-portrait-693-live.gyo",
+      "sha256": "148B3047DC3AB1106887D34973CF5A8ADF3E9763FB893F05EC18DBA7F1F0BBF8",
+      "bytes": 326980,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-693-live.gyo"
+    },
+    {
+      "source_id": 693,
+      "variant": "old",
+      "width_mm": 172,
+      "filename": "slash-portrait-693-old.gyo",
+      "sha256": "148B3047DC3AB1106887D34973CF5A8ADF3E9763FB893F05EC18DBA7F1F0BBF8",
+      "bytes": 326980,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-693-old.gyo"
+    },
+    {
+      "source_id": 694,
+      "variant": "live",
+      "width_mm": 172,
+      "filename": "slash-portrait-694-live.gyo",
+      "sha256": "E65A4C458496FEC9F33481B25724DDC8D059E4DD8F34A22D965E792CE6ED4F5B",
+      "bytes": 545770,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-694-live.gyo"
+    },
+    {
+      "source_id": 694,
+      "variant": "old",
+      "width_mm": 172,
+      "filename": "slash-portrait-694-old.gyo",
+      "sha256": "A0CAF314102672BA2E55472B02533F8916C8B9FBB3B0E9C39059808B5D71A2EE",
+      "bytes": 545448,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-694-old.gyo"
+    },
+    {
+      "source_id": 695,
+      "variant": "live",
+      "width_mm": 172,
+      "filename": "slash-portrait-695-live.gyo",
+      "sha256": "D1DCA66958B87BFF7A83D4D731ED78BCBBB007E30E7E1774DC0A534F1524AE4B",
+      "bytes": 2843032,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-695-live.gyo"
+    },
+    {
+      "source_id": 695,
+      "variant": "old",
+      "width_mm": 172,
+      "filename": "slash-portrait-695-old.gyo",
+      "sha256": "CDDB1A0CF7A029CB7BE8EBFB92129F53E47468FB6DCC6EAFDF0CB8C771C82D67",
+      "bytes": 602566,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-695-old.gyo"
+    },
+    {
+      "source_id": 696,
+      "variant": "live",
+      "width_mm": 172,
+      "filename": "slash-portrait-696-live.gyo",
+      "sha256": "D5EE13520EA862A35BD93238496BAEF010E145D2B6DE004BF083922CEA11E3A7",
+      "bytes": 531642,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-696-live.gyo"
+    },
+    {
+      "source_id": 696,
+      "variant": "old",
+      "width_mm": 172,
+      "filename": "slash-portrait-696-old.gyo",
+      "sha256": "D5EE13520EA862A35BD93238496BAEF010E145D2B6DE004BF083922CEA11E3A7",
+      "bytes": 531642,
+      "native_source": "R54.5 TextbookBlocks::make with original counselling assets",
+      "verified_widths": "82,136,172,174,259",
+      "native_pdf": "PASS",
+      "file": "public/slash-portrait-696-old.gyo"
+    }
+  ]
+}
