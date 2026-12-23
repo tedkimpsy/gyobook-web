@@ -1,6 +1,6 @@
 {
-  "source": "R54.5 derived corrected clinical labels, actual editable model; original canonical bank unmodified",
-  "scope": "new template insertion/preview only; previously saved user GYO not automatically modified",
+  "source": "R54.5 derived clinical optical alignment, original canonical bank unmodified",
+  "scope": "new template insertion/preview only; previously saved user GYO never automatically modified",
   "variants": {
     "513": {
       "code": "T51",
@@ -20,8 +20,12 @@
       "code": "T58",
       "originalPath": "templates/520.gyo",
       "originalSha256": "127b5cabc385e6db0b88701c1aeef8a13a85b78b746e3d47d8538201d105f474",
+      "priorVariantSha256": "40f8ed4832f61ccc9239b766b81d321d134cabd8af3d27b5813820d24dd80a02",
       "correctedPath": "assets/clinical-corrected/520.gyo",
-      "correctedSha256": "40f8ed4832f61ccc9239b766b81d321d134cabd8af3d27b5813820d24dd80a02"
+      "correctedSha256": "a7cbe424698dd278fec0399a4caa66de97e1b37ea2082d735a31f3a1f64874fa",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 49,
+      "previousRevision": "R0.4.30 table label alignment retained"
     },
     "906": {
       "code": "TB51",
@@ -41,8 +45,175 @@
       "code": "TB58",
       "originalPath": "templates/913.gyo",
       "originalSha256": "13bdd984c9952d2fb7825ca2b1605f32035ac48e24e98e2d37caae8858e442f4",
+      "priorVariantSha256": "6ae8bab9d70f7eb6b4607ff4771405a401abe8c17993d03a94399ba46d19688b",
       "correctedPath": "assets/clinical-corrected/913.gyo",
-      "correctedSha256": "6ae8bab9d70f7eb6b4607ff4771405a401abe8c17993d03a94399ba46d19688b"
+      "correctedSha256": "60c040ce191005408a769ec2259b265ca3f25a981cae182b83006d05f8f172ee",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 50,
+      "previousRevision": "R0.4.30 table label alignment retained"
+    },
+    "507": {
+      "code": "T45",
+      "originalPath": "templates/507.gyo",
+      "originalSha256": "9f54480fd6ec2ace7f1c71bd26761468546c12c526492cf9027468fb83cb8f90",
+      "priorVariantSha256": "9f54480fd6ec2ace7f1c71bd26761468546c12c526492cf9027468fb83cb8f90",
+      "correctedPath": "assets/clinical-corrected/507.gyo",
+      "correctedSha256": "d0556f23814cee7204ac78f4596128ef9499eaf2826996799e098188824ec0b6",
+      "revision": "R0.4.31 axis optical alignment; compact tick 65 bold 6.5pt, ink gap 6/6 pixels at 300dpi",
+      "changedFieldCount": 4,
+      "priorCandidateSha256": "a5ef6aba83ce8d189f4fc2e72e2dc9099b55943ebf2cfafe5844a4705da386b3"
+    },
+    "900": {
+      "code": "TB45",
+      "originalPath": "templates/900.gyo",
+      "originalSha256": "1d2b0dd89a7f56c587a8c17906a7de910d48af53b9fc0199db215bd1764c2593",
+      "priorVariantSha256": "1d2b0dd89a7f56c587a8c17906a7de910d48af53b9fc0199db215bd1764c2593",
+      "correctedPath": "assets/clinical-corrected/900.gyo",
+      "correctedSha256": "9a807d0bfbfbb17699d273f523480076e8b3cf13b701e0bad95f61157029c15a",
+      "revision": "R0.4.31 axis optical alignment; compact tick 65 bold 6.5pt, ink gap 6/6 pixels at 300dpi",
+      "changedFieldCount": 4,
+      "priorCandidateSha256": "629bfea75a1e1774fda328d9aa700da1b1d2d722727d514ca69b38a4483cb7e8"
+    },
+    "511": {
+      "code": "T49",
+      "originalPath": "templates/511.gyo",
+      "originalSha256": "1727a397b7267ee93630309a587d2f86dce3c781740a4e6ecb70d1ec78b1d270",
+      "priorVariantSha256": "1727a397b7267ee93630309a587d2f86dce3c781740a4e6ecb70d1ec78b1d270",
+      "correctedPath": "assets/clinical-corrected/511.gyo",
+      "correctedSha256": "b0e4cd03ddca489ffa16207a27d9778acbc28e6ca6b4015ebfc15ba6585a865b",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 3
+    },
+    "904": {
+      "code": "TB49",
+      "originalPath": "templates/904.gyo",
+      "originalSha256": "37cfcdd2f6987732157f72d0ff87d5345df8651137c027cb7a135ab7dec86664",
+      "priorVariantSha256": "37cfcdd2f6987732157f72d0ff87d5345df8651137c027cb7a135ab7dec86664",
+      "correctedPath": "assets/clinical-corrected/904.gyo",
+      "correctedSha256": "dfc4115c8dd0479cc850da5ad4a3063a088fc2bbbd05d3ef240ce0816907e1eb",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 3
+    },
+    "512": {
+      "code": "T50",
+      "originalPath": "templates/512.gyo",
+      "originalSha256": "a4007a055b41e79a7b2a1a1e95b092d5c1ab13f7338d80a7f97ea6ac764290ab",
+      "priorVariantSha256": "a4007a055b41e79a7b2a1a1e95b092d5c1ab13f7338d80a7f97ea6ac764290ab",
+      "correctedPath": "assets/clinical-corrected/512.gyo",
+      "correctedSha256": "05b29456f277e9308cebffd51f9ea7413325c6f999dba5be86aa2bcf229cf1e7",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 3
+    },
+    "905": {
+      "code": "TB50",
+      "originalPath": "templates/905.gyo",
+      "originalSha256": "5ac6d139be79e99fa7d27164f69bf4887d62105dd01e06b9599a6c81a6b770e0",
+      "priorVariantSha256": "5ac6d139be79e99fa7d27164f69bf4887d62105dd01e06b9599a6c81a6b770e0",
+      "correctedPath": "assets/clinical-corrected/905.gyo",
+      "correctedSha256": "eabe504db185c9c07ae36fa6fa130f111f907d872cd4a10d9007a9e6c7f4a468",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 3
+    },
+    "518": {
+      "code": "T56",
+      "originalPath": "templates/518.gyo",
+      "originalSha256": "c3ba32526482cd179ce527f6c8531ae56d524ef97c9696bc6e0fed7f8b3df0f0",
+      "priorVariantSha256": "c3ba32526482cd179ce527f6c8531ae56d524ef97c9696bc6e0fed7f8b3df0f0",
+      "correctedPath": "assets/clinical-corrected/518.gyo",
+      "correctedSha256": "13f6346ef53afbd458ba85744f8fd96311008cfbe91530aa5aec06ed007c720b",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 53
+    },
+    "911": {
+      "code": "TB56",
+      "originalPath": "templates/911.gyo",
+      "originalSha256": "21dab3feaf95afc51795dab2312a2c3c4c5f99dcb1ce997881f866373abdc3cb",
+      "priorVariantSha256": "21dab3feaf95afc51795dab2312a2c3c4c5f99dcb1ce997881f866373abdc3cb",
+      "correctedPath": "assets/clinical-corrected/911.gyo",
+      "correctedSha256": "1f07561032f4a000f07815d520a74c2b6dd6f58787a3c9d4c18df2cd7c61b12f",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 41
+    },
+    "519": {
+      "code": "T57",
+      "originalPath": "templates/519.gyo",
+      "originalSha256": "e48a034ca2fb7bdeacc3c5e128f7e245adf6b25c46a3c6464171caf03694c251",
+      "priorVariantSha256": "e48a034ca2fb7bdeacc3c5e128f7e245adf6b25c46a3c6464171caf03694c251",
+      "correctedPath": "assets/clinical-corrected/519.gyo",
+      "correctedSha256": "7efacbfda30e774139b795938b77b8b6355f2a301f333df2c6a023494a8b6b9b",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 253
+    },
+    "912": {
+      "code": "TB57",
+      "originalPath": "templates/912.gyo",
+      "originalSha256": "a4296d604ebe46f775abcdcab711fb26022939bea6b33445de00bae2acdc720f",
+      "priorVariantSha256": "a4296d604ebe46f775abcdcab711fb26022939bea6b33445de00bae2acdc720f",
+      "correctedPath": "assets/clinical-corrected/912.gyo",
+      "correctedSha256": "ca43d90804501505096b44d1f0fe4c1fdc78cb08ae2394e832ff216ff5ac83d2",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 254
+    },
+    "521": {
+      "code": "T59",
+      "originalPath": "templates/521.gyo",
+      "originalSha256": "8d6b7f2a6d8575a8ae069f02388acdf8e8d29d63b903792f15ab25719d5503b0",
+      "priorVariantSha256": "8d6b7f2a6d8575a8ae069f02388acdf8e8d29d63b903792f15ab25719d5503b0",
+      "correctedPath": "assets/clinical-corrected/521.gyo",
+      "correctedSha256": "7fef9bf33f9b8f7b0c7c363ab1d7470fb44624c23071da8337ff410431a103d2",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 199
+    },
+    "914": {
+      "code": "TB59",
+      "originalPath": "templates/914.gyo",
+      "originalSha256": "4ebb3a2afc03a0532cea2933035c48958c13171d093fbc7c0eab9914fb07e406",
+      "priorVariantSha256": "4ebb3a2afc03a0532cea2933035c48958c13171d093fbc7c0eab9914fb07e406",
+      "correctedPath": "assets/clinical-corrected/914.gyo",
+      "correctedSha256": "6059b81916424426db2b79e7c25c10ea6a3a601e84f1aacf0610bf582476a445",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 200
+    },
+    "522": {
+      "code": "T60",
+      "originalPath": "templates/522.gyo",
+      "originalSha256": "b8178c2bdb90836cd19c8cf90d6a3214854dc03d29ae7a41a77bc4d1cb872a36",
+      "priorVariantSha256": "b8178c2bdb90836cd19c8cf90d6a3214854dc03d29ae7a41a77bc4d1cb872a36",
+      "correctedPath": "assets/clinical-corrected/522.gyo",
+      "correctedSha256": "fffbcac0722da95a2671c6943ceae66a65191fea937f3c86edd2fb79e052b007",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 13
+    },
+    "915": {
+      "code": "TB60",
+      "originalPath": "templates/915.gyo",
+      "originalSha256": "15488dd4373a8d8bcc6cf27a11dd9d2b054b011a2110d529351ab89c0219c71c",
+      "priorVariantSha256": "15488dd4373a8d8bcc6cf27a11dd9d2b054b011a2110d529351ab89c0219c71c",
+      "correctedPath": "assets/clinical-corrected/915.gyo",
+      "correctedSha256": "a89d1c943ea61f4a3456dfe584a2a28bb19374474dfe7028077d58d904201cb1",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 13
+    },
+    "523": {
+      "code": "T61",
+      "originalPath": "templates/523.gyo",
+      "originalSha256": "3fdc8d5d09a8b9cd7f0cb83a8b15853418074a1d00ddf4f08b462c15edb8c1ae",
+      "priorVariantSha256": "3fdc8d5d09a8b9cd7f0cb83a8b15853418074a1d00ddf4f08b462c15edb8c1ae",
+      "correctedPath": "assets/clinical-corrected/523.gyo",
+      "correctedSha256": "7f5bccfeca5eac45f97d8c5d3a5675f34346cb511a2c1d92053e96101add90e9",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 53
+    },
+    "916": {
+      "code": "TB61",
+      "originalPath": "templates/916.gyo",
+      "originalSha256": "a59626efa9cf6813282ad04733d8daa57d5b0762aae723181c97197280208879",
+      "priorVariantSha256": "a59626efa9cf6813282ad04733d8daa57d5b0762aae723181c97197280208879",
+      "correctedPath": "assets/clinical-corrected/916.gyo",
+      "correctedSha256": "21177219ee1bb7ecda9be64f956f9dc9570e3b2b764bd086fbd251d4706e3f6e",
+      "revision": "R0.4.31 axis/header alignment; optional compact tick size only TB57/58/59",
+      "changedFieldCount": 53
     }
-  }
+  },
+  "revision": "R0.4.31"
 }

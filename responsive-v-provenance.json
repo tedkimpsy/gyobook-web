@@ -12,7 +12,64 @@
     "public/approved-native-parts.json": "771ea745f8a1b59ac571fae8830e26575220ec31aefc338d2d693cecba2ed90a",
     "public/responsive-v.mjs": "904ff773e4e17574477dd92f897961000cbc4be7001b0547c83bda11eaa47622",
     "public/diagram-portable.mjs": "da2d0140ad8495a236ca4ee1695f98d02034d2fa422d26ff1a7b9346efe8d43d",
-    "public/native-slash.json": "6df3aa411fd4911ab72e736bcc0520177309177c09840cca7412c89bf2248dbb"
+    "public/native-slash.json": "6df3aa411fd4911ab72e736bcc0520177309177c09840cca7412c89bf2248dbb",
+    "public/corrected-approved.mjs": "bdadc6ddb2d04274e29b12d7fb44d136d68a29829a4dd2debf00ef15f00504ac"
   },
-  "visual_verification": "V42 old/live 82/90/100/120/172 native PDF; V30 old/live 82/90/100/120/172, 82mm actual edit native PDF"
+  "visual_verification": "V42 old/live 82/90/100/120/172 native PDF; V30 old/live 82/90/100/120/172, 82mm actual edit native PDF",
+  "R0.4.31_approved_live_extension": {
+    "families": 22,
+    "native_model_cases": 129,
+    "source_compare_primitives": 3121,
+    "sample_widths_mm": [
+      82,
+      136,
+      172,
+      174,
+      259
+    ],
+    "minimum_label_pt": 8,
+    "minimum_width_mm": {
+      "636": 144,
+      "637": 144,
+      "638": 144,
+      "639": 125,
+      "641": 134,
+      "642": 125,
+      "644": 134,
+      "646": 144,
+      "647": 125,
+      "648": 150,
+      "649": 125,
+      "651": 134,
+      "653": 134,
+      "654": 117,
+      "655": 125,
+      "656": 125,
+      "659": 125,
+      "660": 134,
+      "661": 134,
+      "662": 125,
+      "663": 134,
+      "664": 134
+    },
+    "scope": "approved live source only; previous 4 responsive families retain separate rules; old variant unchanged; overflow rejection and excluded four families pending visual correction"
+  },
+  "R0.4.31_explicit_corrected_variants": {
+    "user_approval": "4종 수정형 모두 추가",
+    "native_ids": {
+      "640": "V05",
+      "643": "V08",
+      "645": "V10",
+      "650": "V15"
+    },
+    "minimum_width_mm": {
+      "640": 150,
+      "643": 144,
+      "645": 125,
+      "650": 125
+    },
+    "scope": "new explicit editable revised choice; original old/live options and source preserved",
+    "actual_native_saved_outputs": 18,
+    "initial_ui_states": 16
+  }
 }

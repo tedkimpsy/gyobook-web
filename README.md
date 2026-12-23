@@ -1,8 +1,21 @@
-# Gyobook Web / 교재공방 Web R0.4.30
+# Gyobook Web / 교재공방 Web R0.4.31
 
-Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.30 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.31 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
 ## 최신 검토판 / Current stable review
+
+**Web R0.4.31** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.31). 이번 판은 원본 950 GYO+72 자산(1,022개)과 128개 네이티브 삽입 자료를 변경하지 않았습니다. 임상 라벨 교정 22종은 별도 파생 GYO로 제공하며 원본·파생 SHA를 매니페스트로 확인할 수 있습니다. 이전 사용자가 저장한 GYO는 자동 변환하지 않습니다.
+
+- 임상 프로파일 65 기준선 라벨과 일부 MMPI-3 머리칸 간격 개선: 18개 신규/추가 교정본 실제 UI/PDF 및 Windows native save/reopen/PDF 검증, 65 기준선 좌표 보존, 일부 기준 라벨 6.5pt 조정. .30의 기존6종 중 2종 추가 교정, 4종 유지하여 총22종. 전체 임상 자료에 일괄적인 완전 무오차를 주장하지 않습니다.
+- Approved536 실시간 편집 가능 22종 추가: 129개 native 비교, primitive 3,121개, 1개 overwide 거절. 8pt 이상 가독성 guard 및 최소 폭 117~150mm(개별 도해별 제한), 기존 old/172mm 소스 보존.
+- V05/V08/V10/V15의 사용자가 승인한 선택형 교정 변형: 기존 두 가지 선택 항목 유지, 별도의 '흐름·위치 교정본' 추가. 실제 5폭×4개 native PDF 비교, chooser16 및 native18 테스트. 각각 최소 폭150/144/125/125mm, 390/768/1024px chooser 화면. 기존 원본 128개 네이티브 삽입 자료 불변.
+- 이전 R0.4.30 역할 보호 및 PDF 정확 좌표 검증은 유지합니다. 선택된 인쇄 고급 옵션과 미리보기 동기화 개선은 후속 작업이며 이번 배포본에는 포함되지 않았습니다. Mac/물리 IME/물리 DPI/실물 인쇄/115개 기능 완전 동등성은 검증 완료로 간주하지 않습니다.
+
+Run the local installation and synthetic review scripts below. The previous stable code remains immutable at web-r0.4.30; the README-only correction of its axis proof is in main history.
+
+**Independent Linux gate (exact sealed R0.4.31):** common chart/genogram C++ engines and bundled Hunspell freshly built on Linux; canonical 1,022 and 128 native source hashes retained, all 22 clinical corrected and their originals independently verified. Actual four smoke outputs (10 pages), slash/V42 (1 page), 22 clinical PDF outputs (22 pages), and actual revised V05 chooser/save/PDF (1 page) rendered at 300 DPI: 34 pages total. Root slash search 276/276, 271 enabled including branches. On Windows staged checkout, four smoke outputs (10 pages), V42 (1 page), 22/22 corrected route SHA verified, actual V05/V08/V10/V15 three-choice chooser and third-choice insertion/save/PDF (4 pages at 300 DPI), zero JS errors. To repeat these Windows or Linux synthetic chooser and route checks locally, run `python qa/clinical-approved-review31.py`; it includes one synthetic 172mm fixture, no real clinical data. These are scoped validations, not execution of all 271 available menu entries.
+
+## R0.4.30 release verification (historical)
 
 **Web R0.4.30** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.30). 실제 Windows Chrome에서 아래 수정 사항을 검증했습니다. 기존 950 GYO +72 자산, 128개 네이티브 삽입 자료는 원본 SHA를 그대로 유지합니다. 이번 임상 교정 6종은 `assets/clinical-corrected/`로 별도 보존하여 새 삽입과 미리보기에만 사용합니다. 이전 원고를 열어도 자동 변환하지 않습니다.
 
@@ -91,3 +104,7 @@ Writing title size commit, copy/paste/duplicate for independent body paragraphs,
 ## R0.4.30 changes
 
 Clinical straight-line SVG endpoints use exact GYO coordinates, with minimum view bounds independently preserved. Six user-authorized clinical label variants have separate SHA old/new provenance. Inspector typography and mixed selection, responsive V42/V30, safe drag and auto zoom improve usability. Raw protected-exam and legacy clinical answers retain fail-closed export guards and receive actionable guidance. Existing canonical templates and saved GYO are not rewritten. See current scoped evidence and explicit limitations above.
+
+## R0.4.31 changes
+
+Clinical 65 guide label and header alignment changes use 22 separate corrected asset variants, preserving the canonical templates and saved documents. Approved editable diagram source support extends to 22 families at documented minimum widths; four explicitly approved alternatives retain their prior originals. Actual reviewed cases and limitations are described above. No new third-party runtime dependencies.
