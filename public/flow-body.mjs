@@ -1,3 +1,4 @@
+import {noteStoryInfo,validateNoteText} from './note-story-editor.mjs';
 import {validateStoryLinks,safeLinkCut} from './story-links.mjs';
 import {applyAdaptive} from './korean-wrap.mjs';
 import {layout,dimensions,makeItem,itemFont} from './gyo.mjs';
@@ -23,10 +24,20 @@ function split(text,maxHeight,measure){
  if(end<text.length&&!/\s/u.test(text[end])&&!/\s/u.test(text[end-1])){let prefix=text.slice(0,end),last=Math.max(prefix.lastIndexOf(' '),prefix.lastIndexOf('\n'),prefix.lastIndexOf('\t'));if(last>=0&&end-last<40&&last+1>0&&measure(prefix.slice(0,last+1))>=measure(prefix)-1)end=last+1}
  return end
 }
+// Compute all grapheme ends once per logical edit. Use the previous slot's
+// measured capacity solely as a search hint; each accepted boundary is still
+// measured using identical DOM/font metrics. No approximation survives commit.
+function graphemeEnds(text){return [0,...Array.from(seg.segment(text),q=>q.index+q.segment.length)]}
+function upperBound(a,x){let l=0,h=a.length;while(l<h){let m=(l+h)>>>1;if(a[m]<=x)l=m+1;else h=m}return l}
+function splitAt(text,offset,ends,maxHeight,measure,hint){let start=upperBound(ends,offset)-1;if(ends[start]!==offset)throw Error('글자 경계를 보존할 수 없습니다.');let count=ends.length-1-start;if(!count)return 0;let guess=Math.max(1,Math.min(count,upperBound(ends,offset+Math.max(1,hint||1024))-1-start)),lo=0,hi=count,step=Math.max(1,Math.floor(guess/8));const fits=i=>i===0||measure(text.slice(offset,ends[start+i]))<=maxHeight;
+ if(fits(guess)){lo=guess;if(lo===count)return text.length-offset;hi=Math.min(count,lo+step);while(fits(hi)){lo=hi;if(lo===count)return text.length-offset;step*=2;hi=Math.min(count,lo+step)}}else{hi=guess;lo=Math.max(0,hi-step);while(!fits(lo)){hi=lo;step*=2;lo=Math.max(0,hi-step)}}
+ while(lo+1<hi){let mid=(lo+hi)>>>1;if(fits(mid))lo=mid;else hi=mid}let end=ends[start+lo]-offset;if(!end)throw Error('본문 영역에 한 줄을 배치할 수 없습니다.');let left=text.slice(offset);if(end<left.length&&!/\s/u.test(left[end])&&!/\s/u.test(left[end-1])){let prefix=left.slice(0,end),last=Math.max(prefix.lastIndexOf(' '),prefix.lastIndexOf('\n'),prefix.lastIndexOf('\t')),candidate=offset+last+1;if(last>=0&&end-last<40&&last+1>0&&ends[upperBound(ends,candidate)-1]===candidate&&measure(prefix.slice(0,last+1))>=measure(prefix)-1)end=last+1}return end
+}
 export function reflowStory(doc,id,text,caret,affinity="forward",mode='auto'){
  if(!canFlow(doc,id))throw Error('현재 문서의 본문을 안전하게 자동 배치할 수 없습니다.');
- if(doc.meta.keyMap.has('GYO_NOTE')){if(/[\uE001-\uF8FF]/.test(text))throw Error('본문에 주석 표시를 직접 붙여 넣을 수 없습니다. 주석 메뉴를 이용하세요.');mode='keep'}
- let old=storyItems(doc,id),links=validateStoryLinks(doc,old,text),base=old[0].e,first=old[0].i,newItems=[],left=text,offset=0,target=null,meta=readDocumentMeta(doc),ex=e=>storyId(e)===id;
+ if(doc.meta.keyMap.has('GYO_NOTE'))mode='keep';
+ let old=storyItems(doc,id),noteInfo=noteStoryInfo(doc,old),links=validateStoryLinks(doc,old,text),base=old[0].e,first=old[0].i,newItems=[],left=text,offset=0,target=null,boundaries=text.length>=10000&&!links.size&&!noteInfo?graphemeEnds(text):null,meta=readDocumentMeta(doc),ex=e=>storyId(e)===id;
+ if(doc.meta.keyMap.has('GYO_NOTE'))validateNoteText(noteInfo,text);
  // Determine the original starting frame; preserve explicit start y, but move down past any fixed obstacle.
  let f=pageFrames(meta,base.page),dist=q=>Math.hypot(Math.max(q.x-base.x,0,base.x-q.x-q.w),Math.max(q.y-base.y,0,base.y-q.b));let startFrame=f.reduce((j,q,i)=>dist(q)<dist(f[j])?i:j,0);
  let stop=false;
@@ -37,7 +48,7 @@ export function reflowStory(doc,id,text,caret,affinity="forward",mode='auto'){
    let y=pg===base.page&&slot.frame===startFrame?Math.max(base.y,slot.y):slot.y;
    if(slot.b-y<base.pt*25.4/72*base.step+1)continue;
    let e=makeItem({...base,page:pg,x:slot.x,y,w:slot.w,raw:undefined,original:undefined});let m=metrics(doc,e,first,mode),remaining=slot.b-y,cut,part,h;
-   try{cut=split(left,Math.floor(remaining*96/25.4)-2,m.height);if(cut<left.length&&left[cut]==='\n')cut++;cut=safeLinkCut(left,cut,links);if(!cut&&left.length)continue;part=left.slice(0,cut);h=Math.min(remaining,Math.max(base.pt*25.4/72*base.step+1,m.height(part,true)*25.4/96+.5))}catch(err){if(left.length&&err.message.includes('폭'))continue;throw err}finally{m.close()}
+   try{let measure=(t,adapt=false)=>m.height(noteInfo?noteInfo.project(t):t,adapt);let bound=Math.floor(remaining*96/25.4)-2;cut=boundaries?splitAt(text,offset,boundaries,bound,measure,old[newItems.length]?.e.text.length):split(left,bound,measure);if(noteInfo?.feet.some(c=>left.slice(0,cut).includes(c))){remaining-=18;bound=Math.floor(remaining*96/25.4)-2;if(bound<20)continue;cut=split(left,bound,measure)}if(cut<left.length&&left[cut]==='\n')cut++;cut=safeLinkCut(left,cut,links);if(!cut&&left.length)continue;part=left.slice(0,cut);h=Math.min(remaining,Math.max(base.pt*25.4/72*base.step+1,measure(part,true)*25.4/96+.5))}catch(err){if(left.length&&err.message.includes('폭'))continue;throw err}finally{m.close()}
    e.text=part;e.h=h;newItems.push(e);
    if(target===null&&(caret<offset+cut||caret===offset+cut&&(cut===left.length||affinity==="backward")))target={slot:newItems.length-1,position:Math.max(0,caret-offset),page:pg};
    offset+=cut;left=left.slice(cut);if(!left){stop=true;break}

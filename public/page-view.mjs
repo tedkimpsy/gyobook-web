@@ -1,6 +1,6 @@
 export function createPageView(host){
  const {workspace,paper,dimensions}=host;const revisions=new WeakMap();function paint(pg,p){let key=host.previewRevision?.(pg);if(key!=null&&p.hasChildNodes()&&revisions.get(p)===key)return;host.drawPreview(pg,p);if(key!=null)revisions.set(p,key);else revisions.delete(p)}function clear(p){host.clearPreview(p);revisions.delete(p)}
- let mode='single',stage=null,slots=[],previews=[],observer=null,signature='',active=-1,scrollTimer,freeze=0;
+ let mode='single',stage=null,slots=[],previews=[],observer=null,signature='',active=-1,scrollTimer,freeze=0,userWheelUntil=0;
  const dispose=()=>{observer?.disconnect();observer=null;for(let p of previews)clear(p);previews=[];slots=[];stage?.remove();stage=null;signature=''};
  function build(next){
   const oldParent=paper.parentElement;
@@ -27,8 +27,9 @@ export function createPageView(host){
   for(let [i,s]of slots.entries())s.classList.toggle('active-view-page',i===pg);
  }
  function refreshVisible(){if(mode==='single')return;for(let [i,p]of previews.entries())if(i!==active&&!p.hidden&&p.hasChildNodes())paint(i,p)}
- function jump(pg,behavior='auto'){if(mode==='single')return;let slot=slots[pg];if(!slot)return;freeze=performance.now()+250;slot.scrollIntoView({block:'nearest',inline:'nearest',behavior});}
+ function jump(pg,behavior='auto'){if(mode==='single')return;let slot=slots[pg];if(!slot)return;clearTimeout(scrollTimer);userWheelUntil=0;freeze=performance.now()+250;slot.scrollIntoView({block:'nearest',inline:'nearest',behavior});}
  function setMode(v,pg){if(!['single','continuous','facing'].includes(v))return;mode=v;active=-1;sync(pg);jump(pg)}
- workspace.addEventListener('scroll',()=>{if(mode==='single'||host.busy()||performance.now()<freeze)return;clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{if(host.busy()||performance.now()<freeze)return;let r=workspace.getBoundingClientRect(),cy=r.top+r.height/2,cx=r.left+r.width/2;let best=-1,dist=Infinity;for(let [i,s]of slots.entries()){let x=s.getBoundingClientRect();if(x.bottom<r.top||x.top>r.bottom||x.right<r.left||x.left>r.right)continue;let dy=Math.max(x.top-cy,0,cy-x.bottom),dx=Math.max(x.left-cx,0,cx-x.right);let score=dy*dy+dx*dx;if(score===dist&&i===active)best=i;if(score<dist){dist=score;best=i}}if(best>=0&&best!==active)host.activate(best,{scroll:false,explicit:false})},120)},{passive:true});
+ workspace.addEventListener('wheel',()=>{userWheelUntil=performance.now()+500},{passive:true});
+ workspace.addEventListener('scroll',()=>{let now=performance.now();if(mode==='single'||host.busy()||(now<freeze&&now>userWheelUntil))return;clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{if(mode==='single'||host.busy())return;let r=workspace.getBoundingClientRect(),cy=r.top+r.height/2,cx=r.left+r.width/2;let best=-1,dist=Infinity;for(let [i,s]of slots.entries()){let x=s.getBoundingClientRect();if(x.bottom<r.top||x.top>r.bottom||x.right<r.left||x.left>r.right)continue;let dy=Math.max(x.top-cy,0,cy-x.bottom),dx=Math.max(x.left-cx,0,cx-x.right);let score=dy*dy+dx*dx;if(score===dist&&i===active)best=i;if(score<dist){dist=score;best=i}}if(best>=0&&best!==active)host.activate(best,{scroll:false,explicit:false})},Math.max(120,freeze-now+1))},{passive:true});
  return {sync,refreshVisible,jump,setMode,get mode(){return mode},get active(){return active}};
 }

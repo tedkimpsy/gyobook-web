@@ -86,12 +86,12 @@ def apply_boxes(p,trim,bleed):
  else:raise Reject("Output boxes outside media")
 def watermark(p,text,opacity,font):
  if not text:return
- require(isinstance(text,str) and len(text)<=64 and not any(ord(c)<32 or ord(c)==127 for c in text),"Watermark text invalid (64 chars max)")
- require(number(opacity,5,35),"Watermark opacity must be 5–35 percent")
- if any(ord(c)>127 for c in text): require(font,"Select a local font containing watermark glyphs")
+ require(isinstance(text,str) and len(text)<=64 and not any(ord(c)<32 or ord(c)==127 for c in text),"워터마크는 64자 이하로 입력하세요.")
+ require(number(opacity,5,35),"워터마크 불투명도는 5~35%로 설정하세요.")
+ if any(ord(c)>127 for c in text): require(font,"워터마크에 사용할 글꼴을 선택하세요. 한글이 포함된 글꼴 파일(TTF, OTF, TTC)이 필요합니다.")
  f=fitz.Font(fontfile=str(font)) if font else fitz.Font("hebo")
- require(all(f.has_glyph(ord(c)) for c in text),"Watermark font missing glyph")
- size=min(46,p.rect.width*.8/max(.1,f.text_length(text,fontsize=1)));require(size>=10,"Watermark too long")
+ require(all(f.has_glyph(ord(c)) for c in text),"선택한 글꼴에 워터마크의 일부 문자가 없습니다. 다른 글꼴을 선택하세요.")
+ size=min(46,p.rect.width*.8/max(.1,f.text_length(text,fontsize=1)));require(size>=10,"워터마크가 너무 깁니다. 문구를 줄여 주세요.")
  tw=fitz.TextWriter(p.rect);x=(p.rect.width-f.text_length(text,fontsize=size))/2;y=p.rect.height*.5
  tw.append((x,y),text,font=f,fontsize=size);tw.write_text(p,color=(.25,.30,.33),opacity=opacity/100,overlay=True)
 def rasterize(src,idx,out,dpi,profile):

@@ -10,5 +10,5 @@ export function classifyExport(d){
  return {exam:d.meta.keyMap.has('GYO_EXAM'),restricted:found.length>0||marked||legacy.length>0,keys:found,roles:marked,legacyPages:legacy}
 }
 export function assertOrdinaryReview(d){
- const c=classifyExport(d);if(c.restricted)throw Error('문항·정답·교사용 쪽 또는 이전 서식이 확인됩니다. 이 문서는 일반 검토 PDF 출력이 불가합니다. 지원되는 시험지 형식으로 분리하거나 Windows R54.5에서 확인하세요.');
+ const c=classifyExport(d);if(c.roles&&!c.exam)throw Error('이 파일은 문항 서식입니다. 서식 갤러리에서 ‘시험지로 시작’을 선택하거나 시험지에 문항으로 추가한 다음 학생용·정답 및 해설·교사용 PDF를 선택하세요. 정답 보호를 위해 일반 PDF 출력은 중지됩니다.');if(c.restricted)throw Error('문항·정답·교사용 쪽 또는 이전 서식이 확인됩니다. 이 문서는 일반 검토 PDF 출력이 불가합니다. 지원되는 시험지 형식으로 분리하거나 Windows R54.5에서 확인하세요.');
 }

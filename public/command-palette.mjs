@@ -32,7 +32,7 @@ export function mountCommandPalette(host,{commands,onPick,previewProvider=async(
  function current(){return visible[active];}
  function showPreview(c){
   const token=++previewToken;previewBox.replaceChildren();previewMeta.replaceChildren();
-  if(!c){previewBox.append(element('p','gcp-empty','검색 결과가 없습니다.'));return;}
+  if(!c){previewBox.append(element('p','gcp-empty','명령을 선택하면 설명과 미리보기가 표시됩니다.'));return;}
   const state=cap(c);previewMeta.append(element('div','gcp-previewname',c.label));
   if(c.hint)previewMeta.append(element('span','gcp-shortcut',c.hint));
   if(!state.enabled)previewMeta.append(element('p','gcp-reason',state.reason||'아직 지원하지 않는 명령입니다.'));
@@ -58,7 +58,7 @@ export function mountCommandPalette(host,{commands,onPick,previewProvider=async(
     const title=element('span','gcp-row-label',c.label);title.title=c.label;r.append(title);
     if(c.route==='cascade'&&c.children?.length)r.append(icon('right'));else if(c.hint)r.append(element('span','gcp-hint',c.hint));
     if(!state.enabled)r.append(element('span','gcp-state','미지원'));r.addEventListener('pointerdown',e=>e.preventDefault());r.addEventListener('click',()=>{scope='list';select(i,false);pick();});list.append(r);
-  });active=0;list.scrollTop=0;select(0,false);status.textContent=visible.length+'개 명령';
+  });if(!visible.length){let msg=element('p','gcp-empty','검색 결과가 없습니다.');msg.setAttribute('role','status');list.append(msg)}active=0;list.scrollTop=0;select(0,false);status.textContent=visible.length+'개 명령';
  }
  async function pick(){const c=current();if(!c)return;const state=cap(c);if(!state.enabled){status.textContent=state.reason;return;}
   if(c.route==='cascade'&&c.children?.length){stack.push(c);input.value='';let best=-1;for(let j=0;j<groups.length;j++){const overlap=groups[j].commands.filter(x=>c.children.includes(x.id)).length;if(overlap>best){best=overlap;selectedGroup=j;}}scope='list';render();navList.children[selectedGroup]?.scrollIntoView({block:'nearest'});return;}

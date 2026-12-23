@@ -84,7 +84,7 @@ export function editReason(doc,i,operation='text'){
  if(m?.has('GYO_TEXT')||m?.has('GYO_TEXT2'))return '부분 글자 서식의 안전한 편집은 아직 지원하지 않습니다.';
  if(m?.has('GYO_BOOKREF')||(operation==='text'&&m?.has('GYO_SPARK_CELL'))||m?.has('GYO_QORD')||m?.has('GYO_QANSWER')||m?.has('GYO_GENOGRAM'))return '연결된 원본 메타데이터를 보호하기 위해 이 개체는 읽기 전용입니다.';
  if(doc.meta.keyMap.has('GYO_NOTE'))return '각주/미주 위치 정보가 있는 문서는 본문 안전을 위해 읽기 전용입니다.';
- if(operation==='move'&&doc.imported&&itemBlock(doc,i)>0)return '원본 자동 배치 블록의 레이아웃 의도를 보호합니다. 자유 배치 개체만 이동 가능합니다.';
+ if(operation==='move'&&doc.imported&&itemBlock(doc,i)>0)return '자동 배치 블록은 직접 이동할 수 없습니다.';
  if(e.data.startsWith('flow:continued')||m&&itemBlock(doc,i)>0&&m.get('GYO_BLOCK')?.trim().split(/\s+/)[3]==='1')return '여러 페이지 연결 블록 편집은 아직 지원하지 않습니다.';
  return ''
 }
@@ -92,11 +92,11 @@ export function parseSocial(text){const sc=new Scanner(text);if(sc.token()!=='SO
 export function encodeSocial(s){let keys=Object.keys(s.options).sort();return ['SOCIAL1 '+s.kind+' '+s.mode+' '+quote(s.title)+' '+quote(s.xLabel)+' '+quote(s.yLabel)+' '+keys.length+' '+s.rows.length,...keys.map(k=>quote(k)+' '+quote(s.options[k])),...s.rows.map(row=>row.length+' '+row.map(quote).join(' '))].join('\n')+'\n'}
 export function addImage(doc,b,mime,w,h,pg,x,y){const n=doc.images.length;doc.images.push({bytes:b,mime});return appendItem(doc,makeItem({page:pg,kind:5,x,y,w,h,data:String(n+1)}))}
 export function hex(c){return c<0?'transparent':'#'+Math.round(c).toString(16).padStart(6,'0').slice(-6)}
-export function insertTemplatePage(dest,src,blockPage=null){
+export function insertTemplatePage(dest,src,blockPage=null,{forceNew=false}={}){
  if(dest.meta.keyMap.has('GYO_GRID')&&(src.meta.keyMap.has('GYO_TEXT')||src.meta.keyMap.has('GYO_TEXT2')))throw Error('다단 그리드의 부분 글자 서식은 안전하게 출력할 수 없습니다.');
  if((blockPage!==null&&src.pages!==1)||src.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H'].includes(r.k)))throw Error('페이지 삽입을 지원하지 않는 원본입니다.');
  if(dest.meta.rows.some(r=>!['GYO_FOLIO','GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID'].includes(r.k)))throw Error('현재 문서의 고급 조판 속성을 보존하기 위해 새 문서에서 서식을 여세요.');
- const d=openGyo(serializeGyo(dest));const off=d.items.length,g0=Math.max(0,...d.items.map(e=>e.group)),pg=blockPage===null?(d.items.length?d.pages:0):blockPage,io=d.images.length;let dx=0,dy=0;if(blockPage!==null){if(pg<0||pg>=d.pages)throw Error("잘못된 페이지");let l=layout(d,pg),dim=dimensions(d,pg),visible=src.items.filter(e=>e.w>0||e.h>0);let left=Math.min(...visible.map(e=>e.x)),top=Math.min(...visible.map(e=>e.y)),right=Math.max(...visible.map(e=>e.x+e.w)),bottom=Math.max(...visible.map(e=>e.y+e.h)),y=Math.max(l.top,...d.items.filter(e=>e.page===pg&&(e.w>0||e.h>0)).map(e=>e.y+e.h+l.gap));if(right-left>dim.w-l.left-l.right+.01||y+bottom-top>dim.h-l.bottom+.01)throw Error("현재 쪽의 여백이 부족합니다. 페이지 삽입을 선택하세요.");dx=l.left-left;dy=y-top;}if(blockPage===null)d.pages=Math.max(d.pages,pg+src.pages);
+ const d=openGyo(serializeGyo(dest));const off=d.items.length,g0=Math.max(0,...d.items.map(e=>e.group)),pg=blockPage===null?(d.items.length||forceNew?d.pages:0):blockPage,io=d.images.length;let dx=0,dy=0;if(blockPage!==null){if(pg<0||pg>=d.pages)throw Error("잘못된 페이지");let l=layout(d,pg),dim=dimensions(d,pg),visible=src.items.filter(e=>e.w>0||e.h>0);let left=Math.min(...visible.map(e=>e.x)),top=Math.min(...visible.map(e=>e.y)),right=Math.max(...visible.map(e=>e.x+e.w)),bottom=Math.max(...visible.map(e=>e.y+e.h)),y=Math.max(l.top,...d.items.filter(e=>e.page===pg&&(e.w>0||e.h>0)).map(e=>e.y+e.h+l.gap));if(right-left>dim.w-l.left-l.right+.01||y+bottom-top>dim.h-l.bottom+.01)throw Error("현재 쪽의 여백이 부족합니다. 페이지 삽입을 선택하세요.");dx=l.left-left;dy=y-top;}if(blockPage===null)d.pages=Math.max(d.pages,pg+src.pages);
  for(let im of src.images)d.images.push(im);
  for(let e of src.items)d.items.push({...e,page:pg+e.page,x:e.x+dx,y:e.y+dy,group:e.group?e.group+g0:0,data:e.kind===5?String(Number(e.data)+io):e.data,raw:undefined,original:undefined});
  for(let row of src.meta.rows){if(!['GYO_BLOCK','GYO_FONT','GYO_TYPO','GYO_KWORD','GYO_CELL','GYO_SPARK_CELL','GYO_TEXT','GYO_TEXT2'].includes(row.k))continue;if(row.id===undefined||row.id<0||row.id>=src.items.length)throw Error('서식 메타데이터 인덱스 오류');d.tail+='\n'+remapIndexedRecord(row.line.trim(),row.id+off)+'\n'}

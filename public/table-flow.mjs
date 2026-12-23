@@ -1,6 +1,7 @@
 // R54.5 portable compound/table fit and transactional physical-frame flow.
 // Uses existing verified native GRID680 builder instead of a parallel format.
-import {openGyo,serializeGyo,makeItem,itemBlock,itemMeta,tailInfo} from './gyo.mjs';
+import {openGyo,serializeGyo,makeItem,itemBlock,itemMeta,tailInfo,itemFont} from './gyo.mjs';
+import {layout as mindLayout,decodeGroup} from './mindmap-model.mjs';
 import {readDocumentMeta,serializeDocumentMeta,frames} from './document-meta.mjs';
 import {nativeTable,buildNativeTable} from './native-table.mjs';
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)},clone=x=>structuredClone(x),MM=25.4/72,pad=2.5,paragraphGap=10*1.7*MM;
@@ -67,17 +68,19 @@ function safety(m){assert(!m.exam&&!Object.keys(m.teacher).length&&!Object.keys(
 function readCellMeta(doc,i,e){return {...e,sourceIndex:i,vertical:Number(itemMeta(doc,i,'GYO_CELL')?.trim().split(/\s+/).at(-1)??1),columnEnd:Number(itemMeta(doc,i,'GYO_COLUMN_END')?.trim().split(/\s+/).at(-1)??0)}}
 // Local table/compound growth reflows the following ordinary body and supported
 // compounds in order; page insertion preserves unrelated existing pages.
-export function reflowUnit(source,index,{wrap,editText,tableCell,tableDraft,allowNewPages=true}={}){
+export function reflowUnit(source,index,{wrap,editText,tableCell,tableDraft,mindDraft,mindMeasure,allowNewPages=true}={}){
  const doc=openGyo(serializeGyo(source)),m=readDocumentMeta(doc);safety(m);assert(typeof wrap==='function','실측 줄배치 필요');let target=doc.items[index];assert(target,'선택 요소 없음');
  const nativeWrap=wrap,cache=new Map();wrap=(e,i,d)=>{let key=JSON.stringify([i,e.text,e.w,e.pt,e.step,e.bold,e.align,e.idx]);if(!cache.has(key)){let rows=nativeWrap(e,i,d);if(cache.size<2048)cache.set(key,rows);return rows}return cache.get(key)};
  let page=target.page,layout=m.sheets[page]??m.layout,ff=frames(layout),D=dim(layout),block=Math.abs(itemBlock(doc,index));
- assert([680,103,104,105,106,107].includes(block)&&target.group>0,'지원되는 원본 표·복합 블록을 선택하세요.');
+ assert([680,103,104,105,106,107,86].includes(block)&&target.group>0,'지원되는 원본 표·복합 블록을 선택하세요.');
  let selected=doc.items.map((e,i)=>({e,i})).filter(v=>v.e.page===page),groups=new Map();for(let q of selected){if(q.e.group>0){if(!groups.has(q.e.group))groups.set(q.e.group,[]);groups.get(q.e.group).push(q)}}
  let group=groups.get(target.group);assert(group?.length,'원본 블록 없음');let ids=group.map(q=>q.i),bounds=g=>({x:Math.min(...g.map(q=>q.e.x)),y:Math.min(...g.map(q=>q.e.y)),w:Math.max(...g.map(q=>q.e.x+q.e.w))-Math.min(...g.map(q=>q.e.x))});
  const pos=(e)=>{let f=ff.find(q=>e.y<q.b-.0001&&e.x>=q.x-4&&e.x<q.x+q.w+4)??ff.find(q=>e.y<q.b-.0001)??ff.at(-1);return[ff.indexOf(f),e.y,e.x]};
  const compare=(a,b)=>{let x=pos(a),y=pos(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]};
  const start=bounds(group),flow=target.group&&itemBlock(doc,index)>0;
+ if(block===86){assert(flow&&Array.isArray(mindDraft)&&typeof mindMeasure==='function','흐름 연결 마인드맵 정보가 필요합니다.');assert(group.every(q=>itemBlock(doc,q.i)===86&&q.e.data.startsWith('mind:1:')),'마인드맵 그룹 구조를 보존할 수 없습니다.');start.y=Math.max(ff[pos(start)[0]].y,start.y-2)}
  let units=[],taken=new Set(),fixed=[];
+ if(block===86){for(let q of selected){let k=itemBlock(doc,q.i);if(q.e.group!==target.group&&compare(q.e,start)>=-.0001&&k>0&&!([680,103,104,105,106,107].includes(k)))throw Error('다음 흐름 블록의 순서를 보존할 수 없습니다.');if(q.e.idx===-3&&compare(q.e,start)>=-.0001&&q.e.group&&doc.items.some(e=>e.group===q.e.group&&e.page!==page))throw Error('여러 페이지에 걸친 문단이 있어 자동 재배치를 중단합니다.')}}
  for(let q of selected){if(taken.has(q.i))continue;let e=q.e,k=Math.abs(itemBlock(doc,q.i)),same=e.group===target.group,gs=e.group>0&&groups.has(e.group)?groups.get(e.group):[q],supported=[680,103,104,105,106,107].includes(k)&&e.group>0,body=!e.kind&&!e.type&&e.idx===-3&&gs.length===1;
   if(same||flow&&compare(bounds(gs),start)>=-.0001&&(supported&&itemBlock(doc,q.i)>0||body)){
    for(let x of gs)taken.add(x.i);units.push({id:k,source:gs.map(x=>x.i),group:e.group,parts:gs.map(x=>readCellMeta(doc,x.i,x.e)),box:bounds(gs),isTarget:same,body})
@@ -103,6 +106,18 @@ export function reflowUnit(source,index,{wrap,editText,tableCell,tableDraft,allo
      if(!fits({...f,x,w:width,y:yy},h))throw Error('다른 개체와 겹칩니다.');
      fragments.push({u,items:d.items.map(e=>({...e,page:f.page})),metadata:d.meta.rows.filter(r=>r.k==='GYO_BLOCK'||r.k==='GYO_CELL').map(r=>r.line),page:f.page});y=yy+h+layout.gap;break
     }catch(err){if(!next())throw Error('표가 현재 쪽/단에 들어가지 않습니다. 원본은 변경하지 않았습니다. '+err.message)}
+   }
+  }else if(u.id===86){
+   assert(u.isTarget&&mindDraft,'연결 마인드맵 구조 정보가 필요합니다.');
+   const records=u.source.map(i=>({keys:[...doc.meta.objectMap.get(i)?.keys()??[]],block:itemMeta(doc,i,'GYO_BLOCK').trim().split(/\s+/)}));
+   assert(records.every(q=>q.keys.every(k=>['GYO_BLOCK','GYO_FONT'].includes(k))&&q.block.length===6&&q.block[2]==='86'),'마인드맵의 추가 속성을 안전하게 보존할 수 없습니다.');
+   const gap=Number(records[0].block[5]),cont=records[0].block[3];assert(records.every(q=>Number(q.block[5])===gap&&q.block[3]===cont),'마인드맵 흐름 속성이 일치하지 않습니다.');
+   for(let attempt=0;attempt<10;attempt++){let f=slot(),fitted;
+    try{fitted=mindLayout(mindDraft,f.w,f.b-f.y,mindMeasure)}catch(e){assert(next()&&attempt<9,e.message);continue}
+    if(!fits(f,fitted.height)){assert(next()&&attempt<9,'다른 개체와 겹칩니다.');continue}
+    const items=fitted.parts.map(e=>makeItem({...e,page:f.page,x:e.x+f.x,y:e.y+f.y,group:u.group})),metadata=[];
+    for(let [i,e] of fitted.parts.entries()){metadata.push('GYO_BLOCK '+i+' 86 '+cont+' '+f.w+' '+gap+'\n');if(e.face)metadata.push('GYO_FONT '+i+' '+JSON.stringify(e.face)+'\n')}
+    fragments.push({u,items,metadata,page:f.page});y=f.y+fitted.height+(gap>=0?gap:layout.gap);break
    }
   }else if(u.body){
    let source=u.parts[0],text=source.text.replaceAll('\r',''),at=0,parts=[],g=source.group||Math.max(...doc.items.map(e=>e.group))+u.source[0]+1;

@@ -30,5 +30,6 @@ export async function makeRecovery(host){
  }
  async function downloaded(){clearTimeout(timer);await capture(generation,true)}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')capture()});setInterval(()=>capture(),5000);
- return {schedule,capture,reset,orphans,restore,downloaded,discard:deleteDraft};
+ async function clearPending(){if(!host.snapshot())await reset(source);else schedule()}
+ return {schedule,capture,reset,orphans,restore,downloaded,clearPending,discard:deleteDraft};
 }

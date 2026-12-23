@@ -1,3 +1,4 @@
+import {noteStoryInfo} from './note-story-editor.mjs';
 import {storyLinks,validateStoryLinks,remapStoryLinkRows} from './story-links.mjs';
 import {indexNotes} from './notes.mjs';
 import {readReferences,linkManifest} from './reference-core.mjs';
@@ -24,9 +25,9 @@ export function canMixedFlow(doc,id,storyId){
   // Bounded extension: only a new independent story physically after every note/caption/link/TOC anchor.
   // Earlier anchored page geometry cannot be moved or encroached on; long-note continuation pages are export-only.
   if(doc.meta.keyMap.has('GYO_NOTE')){
-   if(doc.meta.keyMap.has('GYO_GRID')||doc.meta.keyMap.has('GYO_TEXT')||doc.meta.keyMap.has('GYO_TEXT2')||a.some(({e})=>/[\uE001-\uF8FF]/.test(e.text)))return false;
-   let notes=indexNotes(doc,m).order;
-   if(notes.some(n=>ids.has(n.index)||n.page>=first))return false;
+   if(doc.meta.keyMap.has('GYO_GRID')||doc.meta.keyMap.has('GYO_TEXT')||doc.meta.keyMap.has('GYO_TEXT2'))return false;
+   let info=noteStoryInfo(doc,a),notes=indexNotes(doc,m).order;
+   if(notes.some(n=>ids.has(n.index)?!info:n.page>=first))return false;
   }
   if(doc.meta.keyMap.has('GYO_BOOKREF')||doc.items.some(e=>e.data==='toc:live:1')){
    let r=readReferences(doc);linkManifest(doc);storyLinks(doc,a);

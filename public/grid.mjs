@@ -1,7 +1,7 @@
 // R54.5 page_layout.h + GridRegions / GridCanvas geometry.
 // Physical millimeters; preview always copies prior layout; mutation on apply only.
 import {frames,validateLayout,readDocumentMeta,serializeDocumentMeta} from './document-meta.mjs';
-import {indexNotes} from './notes.mjs';
+import {indexNotes,printableText,projectNotes} from './notes.mjs';
 import {indexedRecordPattern,remapIndexedRecord,openGyo,serializeGyo,itemBlock,makeItem} from './gyo.mjs';
 const clone=x=>structuredClone(x),bad=m=>{throw Error(m)},assert=(ok,m)=>{if(!ok)bad(m)};
 const dims=p=>p.landscape?{w:297,h:210}:{w:210,h:297};
@@ -68,17 +68,19 @@ export function lowerFrame(layout){const r=regions(layout);if(r.length<2||r.at(-
 
 // Apply to ordinary text flow without silently rescaling or moving pinned
 // artwork. A host with full BookFlow block rebuild can inject its own reflow.
-// Accept combined notes/grid only when authored note anchors are unique and reside
-// on untouched pages without a custom region grid. Never move or rewrite anchors.
-export function separateGridNotes(doc,target=-1){const m=readDocumentMeta(doc),names=Object.keys(m.notes);if(!names.length)return [];assert(!(m.exam||Object.keys(m.teacher).length),'시험지 주석과 단 편집은 별도 작업이 필요합니다.');const counts=new Map();for(let [i,e] of doc.items.entries()){if(e.kind||e.type)continue;for(let [j,c] of Array.from(e.text).entries()){let id=c.charCodeAt(0)-0xe000;if(!m.notes[id])continue;assert(!counts.has(id),'중복된 주석 연결을 확인하세요.');let l=m.sheets[e.page]??m.layout;assert(e.page!==target&&!l.regions.length,'주석이 연결된 페이지의 단·영역은 아직 지원하지 않습니다. 다른 페이지를 선택하세요.');counts.set(id,{page:e.page,index:i,text:e.text,x:e.x,y:e.y,w:e.w,h:e.h,group:e.group});}}assert(counts.size===names.length,'연결되지 않은 주석이 있습니다. 주석을 확인하세요.');return indexNotes(doc,m).order.map(r=>({id:r.id,number:r.number,end:r.end,body:r.body,page:r.page,...counts.get(r.id),index:undefined}));}
+// Unique anchors are pinned in their original physical coordinates; reflow only other ordinary body blocks. Never move or rewrite anchors.
+export function separateGridNotes(doc,target=-1){const m=readDocumentMeta(doc),names=Object.keys(m.notes);if(!names.length)return [];assert(!(m.exam||Object.keys(m.teacher).length),'시험지 주석과 단 편집은 별도 작업이 필요합니다.');const counts=new Map();for(let [i,e] of doc.items.entries()){if(e.kind||e.type)continue;for(let [j,c] of Array.from(e.text).entries()){let id=c.charCodeAt(0)-0xe000;if(!m.notes[id])continue;assert(!counts.has(id),'중복된 주석 연결을 확인하세요.');counts.set(id,{page:e.page,index:i,text:e.text,x:e.x,y:e.y,w:e.w,h:e.h,group:e.group});}}assert(counts.size===names.length,'연결되지 않은 주석이 있습니다. 주석을 확인하세요.');return indexNotes(doc,m).order.map(r=>({id:r.id,number:r.number,end:r.end,body:r.body,page:r.page,...counts.get(r.id),index:undefined}));}
 function sameNotes(before,after){assert(JSON.stringify(before)===JSON.stringify(after),'주석 연결 또는 정렬이 변경되어 작업을 중단합니다.')}
+// Native notes_projection.h computes bottom full-page footnotes, independent of columns.
+// Reserve enough for short notes, or a bounded room for footnotes and continuation label for long notes.
+export function noteFloor(doc,m,page,layout,wrap){let refs=indexNotes(doc,m).order.filter(r=>r.page===page&&!r.end);if(!refs.length)return Infinity;assert(typeof wrap==='function','각주 실측 줄배치 필요');let W=dims(layout).w,H=dims(layout).h,w=W-layout.left-layout.right,bottom=Math.min(H-layout.bottom,m.folio?H-16.5:Infinity)-2;let measure=(text,pt=9)=>{let e=makeItem({page,x:layout.left,y:0,w,pt,step:1.42,text}),rows=wrap(e,-1,doc);assert(Array.isArray(rows)&&rows.join('')===text.replace(/[\r\n]/g,''),'각주 줄배치 원문 불일치');return (1.1+Math.max(0,rows.length-1)*e.step)*pt*25.4/72+.3};let total=refs.reduce((a,r)=>a+measure(r.number+'.  '+r.body),0)+1.8*Math.max(0,refs.length-1),cap=Math.max(22,(bottom-layout.top)*.28),hint=measure('각주가 문서 끝에서 이어집니다.',8)+1.8;let reserve=Math.min(total,cap);if(total>cap)reserve=Math.max(hint+4.1,reserve);return bottom-4.1-reserve-8;}
+function validatePinnedNotes(doc,wrap){if(!doc.meta.keyMap.has('GYO_NOTE'))return;let p=projectNotes(doc,{wrap});assert(p.clash<0,'각주 영역과 고정 개체가 겹칩니다. 원본 위치를 유지하므로 구획을 조정하세요.');assert(!p.limit,'각주 출력 페이지 한도');}
 export function applyGrid(source,page,layout,{wrap,isFlow}={}){
  const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d);assert(Number.isInteger(page)&&page>=0&&page<d.pages,'Invalid page');finish(layout);
  assert(!(m.exam||Object.keys(m.teacher).length),'시험지는 정해진 시험지 레이아웃을 사용합니다.');
  assert(!d.items.some(e=>e.page===page&&(/^(cover:|toc:)/.test(e.data))),'고정 표지·목차는 임의 재배치하지 않습니다.');
  const anchored=separateGridNotes(d,page);assert(!m.other.some(e=>/^\s*GYO_(?:TEXT2?|BOOKREF|QANSWER|ROLE|SPARK_CELL|NOTE)\b/.test(e)),'범위가 연결된 문서에는 원본 BookFlow 범위 변환이 필요합니다.');
- const old=m.sheets[page]??m.layout,nextFrames=frames(layout);
- const flow=isFlow??((e,i)=>!e.kind&&!e.type&&(e.idx===-3||e.data.startsWith('flow:')||itemBlock(d,i)===1));
+ const old=m.sheets[page]??m.layout,nextFrames=frames(layout),noteRefs=indexNotes(d,m),hasLocalNotes=anchored.some(n=>n.page===page);if(hasLocalNotes)assert(['landscape','left','right','top','bottom'].every(k=>old[k]===layout[k]),'각주가 연결된 쪽의 용지와 여백은 그대로 유지합니다.');const anchorItems=new Set(noteRefs.order.filter(n=>n.page===page).map(n=>n.index)),anchorGroups=new Set([...anchorItems].map(i=>d.items[i].group).filter(Boolean)),floor=noteFloor(d,m,page,layout,wrap);const baseFlow=isFlow??((e,i)=>!e.kind&&!e.type&&(e.idx===-3||e.data.startsWith('flow:')||itemBlock(d,i)===1));const flow=(e,i)=>!anchorItems.has(i)&&!anchorGroups.has(e.group)&&baseFlow(e,i);
  const selected=d.items.map((e,i)=>({e,i})).filter(({e})=>e.page===page);
  const moving=selected.filter(({e,i})=>flow(e,i));
  assert(!moving.some(({e})=>e.group&&d.items.some(f=>f.group===e.group&&f.page!==page)),'페이지를 가로지르는 연결 개체는 단독 배치하지 않습니다.');
@@ -107,14 +109,14 @@ export function applyGrid(source,page,layout,{wrap,isFlow}={}){
    let groups=new Map(),out=[];
    for(let p of pinned){
      let i=d.items.indexOf(p),h=p.h;
-     if(p.kind===0&&p.text&&typeof wrap==='function'){let r=wrap(p,i,d);h=Math.max(h,(1.1+Math.max(0,r.length-1)*p.step)*p.pt*25.4/72)}
+     if(p.kind===0&&p.text&&typeof wrap==='function'){let q=anchorItems.has(i)?{...p,text:printableText(p.text,noteRefs)}:p,r=wrap(q,i,d);h=Math.max(h,(1.1+Math.max(0,r.length-1)*p.step)*p.pt*25.4/72)}
      let b={l:p.x,r:p.x+p.w,t:p.y,b:p.y+h};
      if(p.group>0){let k=groups.get(p.group);if(k){k.l=Math.min(k.l,b.l);k.r=Math.max(k.r,b.r);k.t=Math.min(k.t,b.t);k.b=Math.max(k.b,b.b)}else groups.set(p.group,b)}else out.push(b)
    }out.push(...groups.values());let pad=Math.max(1.5,layout.gap);
    return out.filter(b=>b.r>=f.x-.2&&b.l<=f.x+f.w+.2).map(b=>[b.t-pad,b.b+pad]).sort((a,b)=>a[0]-b[0])
  }
  function spaceFor(first){
-  for(;;){if(col>=nextFrames.length)return null;let f=nextFrames[col],limit=f.b;
+  for(;;){if(col>=nextFrames.length)return null;let f=nextFrames[col],limit=Math.min(f.b,floor);
    if(m.folio&&f.x+f.w>dims(layout).w-29&&f.x<dims(layout).w-18)limit=Math.min(limit,dims(layout).h-16.5);
    let stop=stops(f).filter(x=>x[1]>y+1e-7);while(stop.length&&stop[0][0]<=y+1e-7){y=Math.max(y,stop.shift()[1])}
    let bottom=stop.length?Math.min(limit,stop[0][0]):limit;
@@ -124,7 +126,7 @@ export function applyGrid(source,page,layout,{wrap,isFlow}={}){
   }
  }
  for(let {e,i} of order){
-   
+
    if(sameCells){let prior=cellAt(old,e.x+.01,e.y+.01),desired=oldFrames.findIndex(f=>f.r===prior.r&&f.c===prior.c);while(col<desired)assert(next(),'현재 내용이 구획에 들어가지 않습니다.')}
    let original=e.text.replaceAll('\r',''),pos=0,emitted=false,out=[],group=e.group||++maxGroup;
    const first=Math.max(2,1.1*e.pt*25.4/72+.25),step=e.step*e.pt*25.4/72;
@@ -152,7 +154,7 @@ export function applyGrid(source,page,layout,{wrap,isFlow}={}){
  const indexed=new Set(['GYO_FONT','GYO_BLOCK','GYO_KWORD','GYO_GAP','GYO_TYPO','GYO_SIZED','GYO_FILL_COLUMN','GYO_COLUMN_END','GYO_CELL','GYO_GENOGRAM','GYO_QORD','GYO_QANSWER','GYO_ROLE','GYO_BOOKREF','GYO_TEXT','GYO_TEXT2','GYO_SPARK_CELL']);
  m.other=m.other.flatMap(line=>{let k=line.trimStart().split(/\s+/,1)[0];if(!indexed.has(k))return [line];let match=indexedRecordPattern(k).exec(line);if(!match)return [line];let a=remap.get(Number(match[2]));assert(a,'잘못된 원본 개체 메타데이터');if(!a.length)return [];if(a.length>1&&!['GYO_FONT','GYO_BLOCK','GYO_KWORD','GYO_GAP','GYO_TYPO','GYO_SIZED'].includes(k))bad('분할할 블록의 추가 메타데이터는 원본 엔진 처리가 필요합니다.');return a.map(i=>remapIndexedRecord(line,i))});
  d.items=items;
- m.sheets[page]=clone(layout);d.tail=serializeDocumentMeta(d,m);let output=openGyo(serializeGyo(d));sameNotes(anchored,separateGridNotes(output));return output
+ m.sheets[page]=clone(layout);d.tail=serializeDocumentMeta(d,m);let output=openGyo(serializeGyo(d));sameNotes(anchored,separateGridNotes(output));validatePinnedNotes(output,wrap);return output
 }
 export function insertLowerText(source,page,text,{wrap,pt=11.5}={}){
  const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d),layout=m.sheets[page]??m.layout,frame=lowerFrame(layout),anchored=separateGridNotes(d,page);
@@ -164,8 +166,8 @@ export function insertLowerText(source,page,text,{wrap,pt=11.5}={}){
  const e=makeItem({page,x:frame.x,y,w:frame.w,pt,idx:-3,text}),rows=wrap(e,-1,d);
  assert(rows.join('')===text.replace(/[\r\n]/g,''),'원문 손상');
  e.h=(1.1+Math.max(0,rows.length-1)*e.step)*pt*25.4/72+.25;
- assert(e.y+e.h<=frame.b+.01,'하단에 쓸 공간이 부족합니다. 경계선을 위로 옮겨 보세요.');
- const i=d.items.length;d.items.push(e);d.tail+='\nGYO_KWORD '+i+'\n';let output=openGyo(serializeGyo(d));sameNotes(anchored,separateGridNotes(output));return output;
+ assert(e.y+e.h<=Math.min(frame.b,noteFloor(d,m,page,layout,wrap))+.01,'하단에 쓸 공간이 부족합니다. 각주 영역과 구획을 확인하세요.');
+ const i=d.items.length;d.items.push(e);d.tail+='\nGYO_KWORD '+i+'\n';let output=openGyo(serializeGyo(d));sameNotes(anchored,separateGridNotes(output));validatePinnedNotes(output,wrap);return output;
 }
 // R54.5 stores already-materialized coordinates: export uses pages and
 // objects, never reflow again. Output-only projection removes grid plan

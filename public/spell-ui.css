@@ -25,3 +25,30 @@
 .gy-spell-foot{position:static;height:auto;min-height:51px;flex-shrink:0;font-size:13px;box-sizing:border-box}
 .gy-spell-foot small{font-size:12px}
 .gy-spell-dialog .gy-spell-row{flex-shrink:0}
+
+/* Responsive spell review: footer occupies its own row, no overlay clipping. */
+.gy-spell-dialog[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;max-height:calc(100dvh - 32px);width:min(1000px,calc(100vw - 32px));height:min(670px,calc(100dvh - 32px));overflow:hidden}
+.gy-spell-dialog .gy-spell-head{padding:16px 22px 12px;min-height:0;align-items:center}
+.gy-spell-dialog .gy-spell-head h2{margin:0;font-size:20px}
+.gy-spell-dialog .gy-spell-tabs{padding:10px 22px}
+.gy-spell-dialog .gy-spell-status{padding:0 22px 9px}
+.gy-spell-dialog .gy-spell-grid{height:100%;min-height:0;grid-template-columns:minmax(200px,30%) minmax(0,1fr)}
+.gy-spell-dialog .gy-spell-detail{padding:14px 18px;min-height:0;overflow:auto}
+.gy-spell-dialog .gy-spell-detail h3{margin:8px 0}
+.gy-spell-dialog .gy-spell-preview{font-size:14px;line-height:1.65;padding:10px 13px;max-height:140px;overflow:auto}
+.gy-occurrence-nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.gy-occurrence-nav .gy-field-label{margin-right:auto}.gy-occurrence-nav button{padding:5px 8px;font-size:12px}
+.gy-spell-dialog .gy-candidate-list{margin:10px 0;gap:6px}.gy-spell-dialog .gy-candidate-list .gy-spell-candidate{padding:5px 9px;font-weight:500}
+.gy-spell-controls{position:sticky;bottom:-14px;background:#fff;padding:8px 0 12px;border-top:1px solid #eef0eb}
+.gy-spell-editline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.gy-spell-editline .gy-manual{flex:1 1 130px;width:auto;min-width:100px;margin:0}
+.gy-spell-dialog .gy-spell-actions{margin-top:8px;gap:6px;flex-wrap:wrap}.gy-spell-dialog button:disabled{opacity:.48;cursor:default}
+.gy-spell-dialog .gy-spell-foot{position:static;padding:9px 22px;min-height:0;display:flex;gap:8px;align-items:center;justify-content:space-between;box-sizing:border-box}
+@media(max-width:620px){.gy-spell-dialog .gy-spell-grid{grid-template-columns:minmax(100px,32%) minmax(0,1fr)}.gy-spell-dialog .gy-spell-detail{padding:8px}.gy-spell-dialog .gy-spell-controls{bottom:-8px}.gy-spell-dialog .gy-spell-row{padding:8px 6px}}
+
+@media(max-width:620px){
+ .gy-spell-dialog .gy-spell-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(76px,22%) minmax(0,1fr)}
+ .gy-spell-dialog .gy-spell-list{display:flex;gap:5px;align-items:start;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid #efeeeb}
+ .gy-spell-dialog .gy-spell-row{flex:0 0 min(155px,47%);width:auto;min-width:100px}
+ .gy-spell-dialog .gy-spell-head,.gy-spell-dialog .gy-spell-tabs,.gy-spell-dialog .gy-spell-foot{padding-left:12px;padding-right:12px}
+ .gy-spell-dialog .gy-spell-status{padding-left:12px;padding-right:12px}
+ .gy-spell-dialog .gy-spell-controls{position:sticky;bottom:-8px}
+}

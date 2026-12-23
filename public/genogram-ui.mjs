@@ -12,7 +12,7 @@ function input(value,type='text'){let i=el('input');i.type=type;if(type==='check
 function button(label,fn){let b=el('button','bordered');b.textContent=label;b.onclick=fn;return b}
 function heading(label){let h=el('h3');h.textContent=label;return h}
 function png(svg,w,h){return new Promise((resolve,reject)=>{let im=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));im.onload=()=>{URL.revokeObjectURL(url);let c=document.createElement('canvas');c.width=Math.ceil(w/25.4*300);c.height=Math.ceil(h/25.4*300);let cx=c.getContext('2d');cx.fillStyle='white';cx.fillRect(0,0,c.width,c.height);cx.drawImage(im,0,0,c.width,c.height);c.toBlob(async b=>b?resolve(new Uint8Array(await b.arrayBuffer())):reject(Error('가계도 이미지 생성 실패')),'image/png')};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('가계도 이미지 생성 실패'))};im.src=url})}
-export async function genogramDialog(host,source=null,{onBusy=()=>{},simple=false}={}){
+export async function genogramDialog(host,source=null,{onBusy=()=>{},onState=()=>{},simple=false}={}){
  let state=source?await api({source}):await api({sample:0,simple:!!simple}),selected=state.focus||state.people[0]?.id,manual=false,busy=false,guideOpen=false,guideUI={q:"",g:"",index:0},opened=new Set(),scrollPerson=null,sampleChoice=0;
  let shell=el('div','geno-shell'),toolbar=el('div','geno-toolbar'),left=el('section','geno-left'),center=el('section','geno-center'),right=el('section','geno-right'),error=el('p','geno-error');error.hidden=true;host.append(toolbar,error,shell);shell.append(left,center,right);
  function setBusy(v){busy=v;toolbar.inert=v;shell.inert=v;host.setAttribute("aria-busy",String(v));onBusy(v)}
@@ -39,7 +39,7 @@ export async function genogramDialog(host,source=null,{onBusy=()=>{},simple=fals
    let home=fold('이름을 붙인 가구','home'),hs=select([[0,'새 가구'],...state.homes.map(h=>[h.id,h.name||'가구 '+h.id])],0),hn=input(''),hp=input(''),members=el('div','geno-home-members'),cs=state.people.map(x=>{let c=input(false,'checkbox'),l=el('label','geno-check');l.append(c,document.createTextNode(x.name||'인물 '+x.id));members.append(l);return[x.id,c]});
    hs.onchange=()=>{let h=state.homes.find(x=>x.id===Number(hs.value));hn.value=h?.name||'';hp.value=h?.period||'';for(let [id,c] of cs)c.checked=h?.members.includes(id)||false};home.append(field('가구 선택',hs),field('가구 이름',hn),field('기간',hp),members,button('가구 적용',()=>apply(line('home',hs.value,hex(hn.value),hex(hp.value),cs.filter(([id,c])=>c.checked).map(([id])=>id).join(',')))),button('가구 삭제',()=>{if(Number(hs.value))apply(line('removeHome',hs.value))}));right.append(home)
   }
-  right.append(ds);if(guideOpen){right.replaceChildren();mountGenogramGuide(right,{simple:state.display.simple,catalog:state.catalog,ui:guideUI,onClose:()=>{guideOpen=false;draw()}})}else right.scrollTop=prevScroll;
+  right.append(ds);if(guideOpen){right.replaceChildren();mountGenogramGuide(right,{simple:state.display.simple,catalog:state.catalog,ui:guideUI,onClose:()=>{guideOpen=false;draw()}})}else right.scrollTop=prevScroll;onState(state);
  }
  draw();return {state:()=>state,pending:()=>busy,png:(w,h)=>png(state.svg,w,h)}
 }

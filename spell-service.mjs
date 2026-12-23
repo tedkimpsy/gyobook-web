@@ -1,3 +1,4 @@
+import {clinicalFindingFilter} from './clinical-spell-lexicon.mjs';
 import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
 import {resolve,dirname} from 'node:path';
@@ -15,7 +16,7 @@ export class SpellService {
       const item=this.queue.shift();if(!item)return;
       clearTimeout(item.timer);
       try{const out=JSON.parse(line);if(out.revision!==item.token)throw Error('Worker revision mismatch');
-      if(out.error)throw Error('Spellcheck worker rejected request');out.revision=item.revision;item.resolve(out)}catch(e){item.reject(e)}
+      if(out.error)throw Error('Spellcheck worker rejected request');out.revision=item.revision;if(Array.isArray(out.findings))out.findings=clinicalFindingFilter(out.findings);item.resolve(out)}catch(e){item.reject(e)}
     });
     p.on('error',()=>this.#fail(p));p.on('exit',()=>this.#fail(p));p.stdin.on('error',()=>this.#fail(p));
   }

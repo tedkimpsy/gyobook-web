@@ -152,3 +152,55 @@ footer .page-view-controls{display:flex;align-items:center;gap:8px}footer .page-
 .design-config{display:grid;gap:12px}.design-preview{display:grid;place-items:center;border:1px solid #d8e0dc;border-radius:8px;background:#fff;min-height:68px;padding:8px}.design-preview-paper{position:relative;background:white;overflow:hidden;min-width:0}
 
 .save-as-fields{display:grid;gap:10px}.save-as-fields .hint{margin:0}.save-destination{font-size:13px;padding:8px 0;gap:8px}
+
+/* Detailed chart settings: chrome remains visible, fields scroll independently. */
+#modal-body:has(.native-chart-editor-layout){overflow-y:auto;scrollbar-gutter:stable;max-height:calc(92dvh - 110px)}
+.native-chart-editor-layout{align-items:start;gap:clamp(14px,1.5vw,22px)}
+.native-chart-editor{display:flex;flex-direction:column;min-height:0;min-width:0}
+.native-chart-editor>h2,.native-chart-editor>nav,.native-chart-editor>[role=status],.native-chart-editor>footer{flex:none}
+.native-chart-editor .chart-fields{display:grid;align-content:start;min-height:0;max-height:calc(92dvh - 320px);overflow:auto;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-color:#a8b9af #f2f5f2;scrollbar-gutter:stable;padding:2px 8px 14px 2px;scroll-padding-bottom:14px;gap:12px}
+.native-chart-editor .chart-fields label{min-width:0;align-content:start;line-height:1.4}
+.native-chart-editor .chart-fields small{line-height:1.45;word-break:keep-all;color:#69756c}
+.native-chart-editor .chart-fields[data-chart-tab=style]{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.native-chart-editor .chart-fields[data-chart-tab=style]>label:first-child,.native-chart-editor .chart-fields[data-chart-tab=style]>button{grid-column:1/-1}
+.native-chart-editor>[role=status]{margin:0;padding:7px 0;min-height:32px;line-height:1.4;word-break:keep-all;background:white}
+.native-chart-editor>footer{height:auto;min-height:44px;padding:8px 0 0;background:white;position:sticky;bottom:0;z-index:2;border-top:1px solid #e0e7e1}
+.native-chart-editor>footer button{min-height:36px;padding:7px 12px}
+.native-chart-preview{position:sticky;top:0;align-self:start}
+.native-chart-preview-paper{min-height:0;max-height:calc(92dvh - 210px);overflow:auto;align-content:center}
+.native-chart-preview-paper>svg{max-height:calc(92dvh - 248px);object-fit:contain}
+@media(max-width:850px){.native-chart-editor-layout{grid-template-columns:minmax(0,1fr)}.native-chart-preview{position:static;border-left:0;padding-left:0;border-top:1px solid #dce4dd;padding-top:14px}.native-chart-editor .chart-fields{max-height:calc(92dvh - 300px)}}
+@media(max-width:520px){.native-chart-editor .chart-fields[data-chart-tab=style]{grid-template-columns:minmax(0,1fr)}}
+
+/* clinical-responsive */
+#modal[open]:has(.clinical-shell),#modal[open]:has(.native-chart-editor-layout){display:flex;flex-direction:column;max-height:calc(100dvh - 32px)}
+#modal:has(.clinical-shell)>.dialog-head,#modal:has(.native-chart-editor-layout)>.dialog-head{flex:none}
+#modal:has(.clinical-shell)>.dialog-foot,#modal:has(.native-chart-editor-layout)>.dialog-foot{display:none}
+#modal:has(.clinical-shell)>#modal-body,#modal:has(.native-chart-editor-layout)>#modal-body{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;padding:22px 28px}
+.clinical-shell{min-width:0;margin:auto;width:100%}.clinical-shell h2{font-size:18px}.clinical-shell>p{line-height:1.5}
+.clinical-pane{grid-template-columns:minmax(320px,1fr) minmax(260px,.85fr)!important}
+.clinical-score-scroll{max-height:clamp(160px,calc(100dvh - 250px),420px);min-width:0;scrollbar-width:thin;scrollbar-color:#a8bcb0 transparent;scrollbar-gutter:stable}
+.clinical-preview{min-width:0}.clinical-shell [role=status]:empty{display:none}
+.clinical-actions{position:sticky;bottom:0;padding:10px 0 2px;border-top:1px solid #e3e8e5;background:white;z-index:3}
+#modal:has(.native-chart-editor-layout) .native-chart-editor{display:flex;flex-direction:column;min-height:0}
+#modal:has(.native-chart-editor-layout) .chart-fields{display:flex;flex-direction:column;max-height:clamp(120px,calc(100dvh - 300px),520px);min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#a8bcb0 transparent;scrollbar-gutter:stable;padding:0 4px 10px 0}
+#modal:has(.native-chart-editor-layout) .chart-fields>*{flex:none;min-width:0}
+#modal:has(.native-chart-editor-layout) .native-chart-editor footer{position:sticky;bottom:0;background:#fff;z-index:3;min-height:42px;border-top:1px solid #e4e8e5;padding-top:8px}
+#modal:has(.native-chart-editor-layout) .native-chart-preview-paper{max-height:calc(100dvh - 180px);overflow:auto;display:flex;align-items:center;justify-content:center;min-height:160px;scrollbar-width:thin}
+#modal:has(.native-chart-editor-layout) .native-chart-preview-paper>svg{max-height:calc(100dvh - 205px);object-fit:contain}
+.clinical-gallery .clinical-choice{display:flex;align-items:center;gap:8px;justify-content:space-between;white-space:normal;text-align:left;min-height:37px}
+.clinical-badge{flex:none;border:1px solid #d9e3dc;border-radius:5px;padding:3px 6px;font-size:11px;color:#456658;background:#f2f6f3;line-height:1.1}
+.clinical-gallery .template-preview{min-height:clamp(300px,55vh,540px);padding:12px;scrollbar-width:thin}.clinical-gallery .catalog{max-height:clamp(220px,calc(100dvh - 240px),520px);overflow:auto;scrollbar-gutter:stable}
+.mindmap-layout .mindmap-tree{max-height:clamp(180px,calc(100dvh - 430px),450px);overflow:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#a8bcb0 transparent;padding:0 5px 3px 0}
+.native-chart-editor .chart-fields::-webkit-scrollbar,.mindmap-layout .mindmap-tree::-webkit-scrollbar,.clinical-score-scroll::-webkit-scrollbar{width:9px;height:9px}.native-chart-editor .chart-fields::-webkit-scrollbar-thumb,.mindmap-layout .mindmap-tree::-webkit-scrollbar-thumb,.clinical-score-scroll::-webkit-scrollbar-thumb{border:2px solid white;border-radius:8px;background:#a8bcb0}.native-chart-editor .chart-fields::-webkit-scrollbar-track,.mindmap-layout .mindmap-tree::-webkit-scrollbar-track,.clinical-score-scroll::-webkit-scrollbar-track{background:#f2f5f2}.mindmap-layout .mindmap-row{gap:7px;min-height:37px;margin:2px 0;padding:1px 0}
+.mindmap-layout .mindmap-row input:not([type=radio]):not([type=color]){margin:0;padding:7px 9px;min-height:32px}
+.mindmap-layout .mindmap-row input[type=color]{height:32px;width:34px;margin:0}
+.mindmap-layout .mindmap-row button{margin:0;padding:6px 8px;min-height:32px}
+@media(max-width:1100px){#modal:has(.clinical-shell)>#modal-body,#modal:has(.native-chart-editor-layout)>#modal-body{padding:18px 20px}.clinical-pane{grid-template-columns:minmax(310px,1fr) minmax(240px,.8fr)!important}.clinical-gallery{grid-template-columns:minmax(300px,1fr) minmax(350px,1.2fr)}.mindmap-layout{grid-template-columns:minmax(320px,.9fr) minmax(360px,1.1fr);gap:18px}.mindmap-layout>section+section{padding-left:18px}}
+@media(max-width:780px){.clinical-pane,.clinical-gallery,.mindmap-layout,.native-chart-editor-layout{grid-template-columns:1fr!important}.clinical-score-scroll{max-height:300px}.native-chart-preview,.mindmap-layout>section+section{border-left:0;padding-left:0}.clinical-gallery .catalog{max-height:210px}}
+
+.chart-preview-state{margin:0 0 8px;padding:8px 10px;background:#f8f0de;color:#72531d;border:1px solid #ebddbc;border-radius:6px;font-size:12px;line-height:1.4;word-break:keep-all}.native-chart-preview-paper.chart-stale{opacity:.48}.native-chart-editor .row-tools{flex-wrap:wrap}.native-chart-editor .chart-fields[data-chart-tab=data]>small{color:#65746b;font-size:12px;line-height:1.4}
+
+.native-table-layout .table-seam{min-width:22px!important;width:22px;max-width:22px;min-height:22px!important;height:22px;max-height:22px;display:inline-grid;place-items:center;line-height:1;border-radius:50%;vertical-align:middle}.native-table-layout .table-seam-cell{vertical-align:middle}.native-table-layout .table-align-tools label{white-space:nowrap;gap:8px}.native-table-layout .table-align-tools select{min-width:110px}.table-preview-title{font-size:13px;font-weight:600;margin:0 0 9px;color:#35453e}.native-table-layout .visual-preview{padding:14px}.native-table-layout .visual-preview svg{display:block;max-width:100%;height:auto}
+
+.placement-row{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:16px;align-items:center;margin-bottom:14px;padding:0 0 10px;border-bottom:1px solid #e0e6e1}.placement-row .field{margin:0}.placement-row p,.placement-notice{font-size:13px;line-height:1.45;margin:8px 0;color:#4b655a}.placement-blocked{color:#975244!important}.placement-notice:empty{display:none}
