@@ -49,11 +49,28 @@ function v42Plan(d,w,measure){
  for(let i=0;i<4;i++){let j=7+i*2,labelW=Math.min(w*.28,2*Math.min(xs[i],w-xs[i])-.2);rect(j,xs[i]-dot*.5,ys[i]-dot*.5,dot,dot);text(j+1,xs[i]-labelW*.5,ys[i],labelW,compact?9.75:12.3);v[j+1].y=i===1?ys[i]+dot*.65+1.05:ys[i]-dot*.55-1.05-v[j+1].h-(i===2?Math.max(3.3,w*.036):0)}
  let end=text(15,l,plotEnd+Math.max(4.4,w*.031),span,compact?9.6:11.2);end=text(16,w*.021,end+Math.max(3.9,w*.029),w*.958,8.35);rect(0,0,0,w,end+2.6)
 }
-export function buildResponsiveV(source,width,{approved,measure=browserDiagramNeed}={}){
+// Narrow-column label-only optical clearance; curve geometry and text content remain unchanged.
+function clearV42Labels(v,w){
+ if(w>=172)return;
+ const path=v[5],nums=path.text.match(/-?\d+(?:\.\d+)?/g).map(Number),samples=[];
+ let x0=nums[0],y0=nums[1];for(let j=2;j<nums.length;j+=6){let [x1,y1,x2,y2,x3,y3]=nums.slice(j,j+6);
+ for(let i=0;i<=400;i++){let t=i/400,u=1-t;samples.push([path.x+path.w*(u*u*u*x0+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x3)/1000,path.y+path.h*(u*u*u*y0+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y3)/1000])}x0=x3;y0=y3}
+ const ix=[8,10,12,14],gap=1.05+path.stroke*mm*.5;
+ const ink=(e,dx=0,dy=0)=>{let width=Math.min(e.w,Array.from(e.text).reduce((z,c)=>z+(/\s/.test(c)?.34:1),0)*e.pt*mm),x=e.x+(e.w-width)/2+dx;return{x,y:e.y+dy,r:x+width,b:e.y+e.h+dy}}
+ const rectGap=(a,b,g)=>a.r+g>b.x&&b.r+g>a.x&&a.b+g>b.y&&b.b+g>a.y;
+ const can=(i,dx,dy)=>{let e=v[i],a=ink(e,dx,dy);if(a.x<path.x||a.r>path.x+path.w||a.y<path.y-1||a.b>path.y+path.h)return false;
+ if(samples.some(([x,y])=>x>a.x-gap&&x<a.r+gap&&y>a.y-gap&&y<a.b+gap))return false;
+ if([7,9,11,13].some(j=>rectGap(a,{x:v[j].x,y:v[j].y,r:v[j].x+v[j].w,b:v[j].y+v[j].h},1)))return false;
+ if(ix.some(j=>j!==i&&rectGap(a,ink(v[j]),1.2)))return false;
+ const guide=v[6];if(a.x<guide.x+gap&&a.r>guide.x-gap&&a.y<guide.y+guide.h+gap&&a.b>guide.y-gap)return false;
+ return true};
+ for(let i of ix){if(can(i,0,0))continue;let best=null;for(let dx=-8;dx<=8;dx+=.25)for(let dy=-13;dy<=10;dy+=.25){if(i===10&&dy<0||i!==10&&dy>0)continue;if(v[i].x+dx<0||v[i].x+v[i].w+dx>w)continue;if(!can(i,dx,dy))continue;let cost=dx*dx+dy*dy*1.15;if(!best||cost<best.cost)best={dx,dy,cost}}if(!best)throw Error('도해의 레이블이 겹칩니다. 더 넓은 단을 선택하세요.');v[i].x+=best.dx;v[i].y+=best.dy;}
+}
+export function buildResponsiveV(source,width,{approved,measure=browserDiagramNeed,clearNarrow=true}={}){
  assert(Number.isFinite(width)&&width>=38&&width<=297,'도해 너비 38–297mm');let d=openGyo(serializeGyo(source));const id=Math.abs(itemBlock(d,0));
  assert(d.pages===1&&d.items.every((e,i)=>e.page===0&&e.group===d.items[0].group&&Math.abs(itemBlock(d,i))===id),'원본 단일 도해가 필요합니다.');
  const original=d;const n=normalize(d,id,width);d=n.doc;let l=n.layout;
- if(id===665||id===690){const rows=decodeGroup(id,d.items);return portableDiagram(serializeGyo(d),d.items[0].group,patchTSV(id,rows),measure,{targetWidth:width,targetX:l.left,targetY:l.top,freshResize:true})}if(id===677)v42Plan(d,width,measure);
+ if(id===665||id===690){const rows=decodeGroup(id,d.items);const out=portableDiagram(serializeGyo(d),d.items[0].group,patchTSV(id,rows),measure,{targetWidth:width,targetX:l.left,targetY:l.top,freshResize:true,clearNarrow});return out}if(id===677){v42Plan(d,width,measure);if(clearNarrow)clearV42Labels(d.items,width);}
  else if(id===658&&d.items[0].data==="visual:reference:1")originalV23Plan(d,width,measure,original);else if(APPROVED.has(id)&&approved?.[id])approvedPlan(d,width,approved[id],measure);
  else throw Error('이 도해의 자동 너비 조정은 지원하지 않습니다.');
  for(let e of d.items){e.x+=l.left;e.y+=l.top;assert(e.x>=l.left-.06&&e.y>=l.top-.06&&e.x+e.w<=l.left+width+.06&&e.y+e.h<=(l.landscape?210:297)-l.bottom+.06,'도해가 쪽 또는 단 경계를 넘습니다.')}

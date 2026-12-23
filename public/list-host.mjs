@@ -55,6 +55,8 @@ export function listKey(doc,i,value,a,b,key,shift,measure){if(!plainList(doc.ite
  if(key==='Tab'){u.level=Math.max(0,Math.min(5,u.level+(shift?-1:1)))}else if(key==='Enter'){if(shift){u.text=value.slice(0,caret)+'\n'+value.slice(end);u.e.text=u.text;caret++;end=caret}else if(value===head&&a===b&&a===len){r.units[j]=body(u.e,'');caret=end=0}else{u.text=value.slice(0,caret);u.e.text=u.text;let np=n?`${n+1}.  `:head,right=unit({...u.e,text:np+value.slice(end)},'list',u.level);r.units.splice(j+1,0,right);renumber(r.units,j+2,t,n+1,1);j++;caret=end=np.length}}
  else if(key==='Backspace'&&a===b&&a<=len){if(u.level>0){u.level--;caret=end=len}else if(j>0&&r.units[j-1].kind==='list'&&listToken(r.units[j-1].e)===t){let prev=r.units[j-1];caret=end=prev.text.length;prev.text+=value.slice(len);prev.e.text=prev.text;r.units.splice(j,1);renumber(r.units,j,t,n+1,-1);j--}else{r.units[j]=body(u.e,value.slice(len));caret=end=0}}
  else return null;return pack(d,r.old,r.units,measure,j,caret,end)}
+/** Change only selected ordinary list item's paragraph metric; re-pack the native list run. */
+export function listMetric(doc,i,k,value,measure){if(!['pt','step'].includes(k)||!plainList(doc.items[i])||!plain(doc,i))return null;let d=clone(doc);guard(d);d.items[i][k]=value;let r=run(d,i);return pack(d,r.old,r.units,measure,r.current,prefixLength(d.items[i]));}
 export function relayoutList(doc,i,measure){if(!plainList(doc.items[i])||!plain(doc,i))return doc;let r=run(doc,i);return pack(doc,r.old,r.units,measure,r.current,prefixLength(doc.items[i])).doc}
 export function makeCheckbox(doc,pos,group){let i=doc.items.length,m=checkOptical(makeItem(pos),'확인할 내용',pos.w-8.5),side=m.side;let d={...doc,items:[...doc.items,makeItem({...pos,y:pos.y+m.dy,kind:1,w:side,h:side,fg:0x096a60,bg:0xffffff,group,idx:0}),makeItem({...pos,x:pos.x+side+3,w:pos.w-side-3,h:Math.max(7,side),text:'확인할 내용',group,idx:0})]};d.tail+='\nGYO_BLOCK '+i+' 108 0 100 -1\nGYO_BLOCK '+(i+1)+' 108 0 100 -1\n';d.meta=tailInfo(d.tail);return{doc:clone(d),index:i}}
 
@@ -67,7 +69,7 @@ export function checkboxPair(d,i){
 }
 function checkboxRun(d,i){let p=checkboxPair(d,i);if(!p)return null;let a=i,b=i;while(checkboxPair(d,a-2))a-=2;while(checkboxPair(d,b+2))b+=2;let pairs=[];for(let j=a;j<=b;j+=2)pairs.push(checkboxPair(d,j));let tail=[],sid=storyId(d.items[b+1]);if(sid&&canFlow(d,sid)){let t=storyItems(d,sid);if(t[0]?.i===b+1&&t.every(q=>plain(d,q.i)))tail=t}return{pairs,tail,current:(i-a)/2}}
 const reindexBlock=(line,i)=>line.replace(/^(\s*GYO_BLOCK\s+)\d+/,(_,a)=>a+i);
-function checkUnits(d,pairs,tail,units,target,caret,measure){
+function checkUnits(d,pairs,tail,units,target,caret,measure,adjustGap=false){
  let meta=guard(d),old=[...pairs.flatMap(p=>[{i:p.shapeIndex,e:p.shape},{i:p.i,e:p.label}]),...tail],ids=new Set(old.map(q=>q.i)),anchor=pairs[0].label,firstShape=pairs[0].shape;
  let frames0=frames(meta.sheets[anchor.page]||meta.layout),first=Math.max(0,frames0.findIndex(f=>anchor.y>=f.y-.01&&anchor.y<f.b+.01&&firstShape.x>=f.x-.01&&firstShape.x<f.x+f.w-.01));
  let result=[],targetOutput=-1,at=0,metadata=[],last=tail.at(-1)?.e??pairs.at(-1).label,bodyOffset=0;
@@ -85,12 +87,12 @@ function checkUnits(d,pairs,tail,units,target,caret,measure){
      if(h>slot.b-y+.001||later&&(pg>later.page||pg===later.page&&y+h>later.y+.001))fail('다음 개체와 순서를 유지하려면 체크박스 아래 공간을 먼저 확보하세요.');
      result.push(makeItem({...e,page:pg,x:slot.x,y,w,h,text:left.slice(0,cut),raw:undefined,original:undefined}));y+=h+1;bodyOffset+=cut;if(bodyOffset>=u.text.length){at++;bodyOffset=0}else break;continue
     }
-    let p=u.p,src=frames(meta.sheets[p.label.page]||meta.layout).find(f=>p.shape.x>=f.x-.01&&p.shape.x<f.x+f.w-.01&&p.label.y>=f.y-.01&&p.label.y<f.b+.01),indent=Math.max(0,p.shape.x-(src?.x??p.shape.x)),x=slot.x+indent,gap=p.label.x-p.shape.x-p.shape.w,w=Math.min(p.label.w,slot.w-indent-p.shape.w-gap);
+    let p=u.p,src=frames(meta.sheets[p.label.page]||meta.layout).find(f=>p.shape.x>=f.x-.01&&p.shape.x<f.x+f.w-.01&&p.label.y>=f.y-.01&&p.label.y<f.b+.01),indent=Math.max(0,p.shape.x-(src?.x??p.shape.x)),x=slot.x+indent,gap=p.label.x-p.shape.x-p.shape.w,m=checkOptical(p.label,u.text,p.label.w),side=adjustGap&&at===target?m.side:p.shape.w,w=Math.min(p.label.w+p.shape.w-side,slot.w-indent-side-gap);
     if(w<12)break;let h=Math.max(7,measure(u.text.endsWith('\n')?u.text+'\u200b':u.text,w,p.label.pt,p.label.step,p.label.bold));
     if(!Number.isFinite(h)||h<=0)fail('체크박스 높이를 계산할 수 없습니다.');if(y+h>slot.b+.001)break;
     if(later&&(pg>later.page||pg===later.page&&y+h>later.y+.001))fail('다음 개체와 순서를 유지하려면 체크박스 아래 공간을 먼저 확보하세요.');
     let k=result.length,g=u.group??p.label.group;
-    let m=checkOptical(p.label,u.text,w);result.push(makeItem({...p.shape,page:pg,x,y:y+m.dy,w:m.side,h:m.side,group:g,align:u.align??p.shape.align,raw:undefined,original:undefined}),makeItem({...p.label,page:pg,x:x+p.shape.w+gap,y,w,h,group:g,text:u.text,raw:undefined,original:undefined}));
+    result.push(makeItem({...p.shape,page:pg,x,y:y+m.dy,w:m.side,h:m.side,group:g,align:u.align??p.shape.align,raw:undefined,original:undefined}),makeItem({...p.label,page:pg,x:x+side+gap,y,w,h,group:g,text:u.text,raw:undefined,original:undefined}));
     metadata.push([k,p.lines[0]],[k+1,p.lines[1]]);if(at===target)targetOutput=k+1;at++;y+=h+1;
    }
    if(at>=units.length)break;
@@ -103,7 +105,7 @@ function checkUnits(d,pairs,tail,units,target,caret,measure){
  let indexes=replaceStory(d,old,result,meta);for(let [k,line] of metadata)d.tail+='\n'+reindexBlock(line,indexes[k]).trimEnd()+'\n';d.meta=tailInfo(d.tail);d=clone(d);
  return{doc:d,index:indexes[targetOutput],page:d.items[indexes[targetOutput]].page,caret}
 }
-export function checkboxLabelEdit(doc,i,value,a,b,action,shift,measure){
+export function checkboxLabelEdit(doc,i,value,a,b,action,shift,measure,adjustGap=false){
  let d=clone(doc),run=checkboxRun(d,i);if(!run)return null;guard(d);let units=run.pairs.map(p=>({p,text:p.label.text})),j=run.current,u=units[j];u.text=value;
  if(!boundsSafe(value,a)||!boundsSafe(value,b))fail('글자 경계');let caret=a;
  if(action==='Enter'){
@@ -112,5 +114,5 @@ export function checkboxLabelEdit(doc,i,value,a,b,action,shift,measure){
  }else if(action==='Backspace'){
   if(a!==b||a!==0||j===0)return null;let p=units[j-1];caret=p.text.length;p.text+=value;units.splice(j,1);j--;
  }else if(action!=='input')return null;
- if(run.tail.length)units.push({kind:'body',e:run.tail[0].e,text:run.tail.map(q=>q.e.text).join('')});return checkUnits(d,run.pairs,run.tail,units,j,caret,measure)
+ if(run.tail.length)units.push({kind:'body',e:run.tail[0].e,text:run.tail.map(q=>q.e.text).join('')});return checkUnits(d,run.pairs,run.tail,units,j,caret,measure,adjustGap)
 }

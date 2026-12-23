@@ -54,6 +54,18 @@ function revalueNative(doc,index,text){let m=readRich(doc,index),old=m.text;if(o
  for(let r of m.runs){let a=Math.max(r.from,old.length-suf),b=Math.min(r.to,old.length);if(a<b)push(text.length-old.length+a,text.length-old.length+b,r)}
  return writeRich(doc,index,text,out)
 }
+function clearV30Tag(out,w,measure){
+ if(w>=172)return out;
+ let items=out.items,frame=items[0],rows=decodeGroup(665,items);
+ for(let j=0;j<rows.length;j++){
+  const i=46+3*j,e=items[i];if(e.text!=='직면·해석')continue;
+  const line=1.1*e.pt*25.4/72,need=measure(e,i,out);if(need<=line+.001)continue;
+  const old={x:e.x,w:e.w,h:e.h},right=frame.x+frame.w-1.4,left=Math.max(frame.x+1.4,j?items[i-3].x+items[i-3].w+1.5:frame.x+1.4);
+  let cx=old.x+old.w/2,found=false;for(let width=old.w+.25;width<=right-left+.001;width+=.25){e.w=width;e.x=clamp(cx-width/2,left,right-width);if(measure(e,i,out)<=line+.001){found=true;break}}
+  if(!found)Object.assign(e,old);else {e.h=Math.max(2,line+.45);e.raw=undefined;e.original=undefined}
+ }
+ return openGyo(serializeGyo(out))
+}
 export function portableDiagram(bytes,group,patch,measure=browserDiagramNeed,options={}){
  let d=openGyo(bytes);assert(d.pages===1&&!d.images.length&&d.items.length&&d.items.every(e=>e.group===group&&e.page===0),'독립 단일 도해만 편집할 수 있습니다.');
  let id=Math.abs(itemBlock(d,0));assert([665,690].includes(id)&&d.items.every((e,i)=>Math.abs(itemBlock(d,i))===id&&e.data==='textbook:block:1'),'지원하지 않는 도해 구성');
@@ -74,7 +86,7 @@ export function portableDiagram(bytes,group,patch,measure=browserDiagramNeed,opt
  for(let [i,e] of out.items.entries())e.rich=hasRich(out,i);
  const p=plan(out,targetW,measure);if(id===665)continuum(p,rows);else curve(p,rows);
  for(let e of out.items){e.x+=targetX;e.y+=targetY;assert(e.x>=-.001&&e.y>=-.001&&e.x+e.w<=dim.w+.001&&e.y+e.h<=dim.h+.001,'도해가 쪽 범위를 벗어납니다.');delete e.rich}
- let result=openGyo(serializeGyo(out));decodeGroup(id,result.items);return result
+ let result=openGyo(serializeGyo(out));if(id===665&&options.clearNarrow!==false)result=clearV30Tag(result,targetW,measure);decodeGroup(id,result.items);return result
 }
 function diagramRows(e,i=-1,d=null){
  let p=document.createElement('div');Object.assign(p.style,{position:'fixed',left:'-9999px',visibility:'hidden',width:e.w*96/25.4+'px',fontFamily:(d&&i>=0?'"'+itemFont(d,i).replaceAll('"','')+'",':'')+'Pretendard,"Pretendard Variable","Malgun Gothic","Noto Sans CJK KR",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:d&&i>=0?nativeTypo(d,i,e).weight:e.bold?'700':'400',letterSpacing:d&&i>=0?nativeTypo(d,i,e).tracking:'normal',lineHeight:e.step,whiteSpace:'pre-wrap',wordBreak:d&&i>=0&&itemMeta(d,i,'GYO_KWORD')?'keep-all':'normal',overflowWrap:'anywhere',lineBreak:'strict',margin:'0',padding:'0'});document.body.append(p);

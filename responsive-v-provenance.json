@@ -1,6 +1,6 @@
 {
   "source": "User-owned R54.5 native Approved536::layout authored geometry and DiagramPortable native V30/V54 port; no new third-party dependency",
-  "runtime_scope": "V23/V30/V54 80–287mm; V42 >=172mm only, narrow original visual collision guard; 53 other pairs remain exact native172 snapshots",
+  "runtime_scope": "V23/V30/V42/V54 80–287mm; narrow V42 labels adjusted for curve clearance, V30 final tag width corrected, 172mm unchanged; other pairs exact native172 snapshots",
   "native_reference_widths": [
     82,
     172,
@@ -10,8 +10,9 @@
   "native_reference_comparisons": 32,
   "assets": {
     "public/approved-native-parts.json": "771ea745f8a1b59ac571fae8830e26575220ec31aefc338d2d693cecba2ed90a",
-    "public/responsive-v.mjs": "d223a52510277011b0064ba4bc5c92185b769b8f408a61258757d05d31d14f22",
-    "public/diagram-portable.mjs": "5e816fd335d2dcf6f90af42201fb9e1682536f9bfefe1033007e984c9f5eaf5b",
+    "public/responsive-v.mjs": "904ff773e4e17574477dd92f897961000cbc4be7001b0547c83bda11eaa47622",
+    "public/diagram-portable.mjs": "da2d0140ad8495a236ca4ee1695f98d02034d2fa422d26ff1a7b9346efe8d43d",
     "public/native-slash.json": "6df3aa411fd4911ab72e736bcc0520177309177c09840cca7412c89bf2248dbb"
-  }
+  },
+  "visual_verification": "V42 old/live 82/90/100/120/172 native PDF; V30 old/live 82/90/100/120/172, 82mm actual edit native PDF"
 }

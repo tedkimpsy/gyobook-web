@@ -1,8 +1,21 @@
-# Gyobook Web / 교재공방 Web R0.4.29
+# Gyobook Web / 교재공방 Web R0.4.30
 
-Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.29 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.30 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
 ## 최신 검토판 / Current stable review
+
+**Web R0.4.30** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.30). 실제 Windows Chrome에서 아래 수정 사항을 검증했습니다. 기존 950 GYO +72 자산, 128개 네이티브 삽입 자료는 원본 SHA를 그대로 유지합니다. 이번 임상 교정 6종은 `assets/clinical-corrected/`로 별도 보존하여 새 삽입과 미리보기에만 사용합니다. 이전 원고를 열어도 자동 변환하지 않습니다.
+
+- 글자 크기·굵기: 전체/부분/체크/혼합 등 12 실제 UI 사례, 체크 표시와 번호 크기·여백, 9/11.5/18pt에서 300dpi 확인. Undo/Redo, PDF 및 저장 후 재열기 검증.
+- 임상 차트 수평·수직선: T/TB 30개 후보 검사, PDF GYO 바이트 보존, 72,697 비스듬함/직선 검사 대상 중 116개의 SVG 표시 보정, 전체 나머지 72,581 선 유지. T51/52/58 및 TB51/52/58 여섯 원본 파생 라벨 교정 자료는 실제 갤러리/슬래시 삽입·재열기·PDF·Windows native 6/6 검증.
+- 시험지 보호: raw 문제/구판 답안 18종 × 9 경로 162/162 차단 유지. 정상 시험지 16종 × 학생/답안/교사용 48 PDF(64쪽), 학생용 합성 비밀 표식 0, 답안/교사용은 유지. 실제 Chrome UI20/20, JS0. Raw 문항은 무관한 삽입 버튼 대신 시험지로 시작 안내; raw 문항을 보통 PDF로 변환하는 우회는 허용하지 않습니다.
+- V42 82/90/100/120/172mm와 V30 좁은 폭 레이블 배치, 자동 화면 배율·다중 선택 및 드래그 Escape 개선. 모든 실제 물리 모니터 DPI, Mac IME, 115 기능 전부 및 실제 종이 인쇄는 검증 완료로 표기하지 않습니다.
+
+Use the local install instructions below. `python qa/smoke-review.py`, `python qa/native-slash-review.py`, `python qa/metadata-placement-review.py`, `python qa/image-geometry-review.py`, and `python qa/raw-exam-guidance-review.py` are synthetic local checks. No upload. Prior R0.4.29 stable source is preserved by its immutable tag.
+
+**Independent Linux gate (exact sealed R0.4.30):** all 836 archive files and canonical 1,022 / 128 native supplemental assets, plus six corrected assets and their six originals matched the checksums. Removed 10 Windows binaries; C++ and Hunspell build inputs matched the prior actual Linux builds byte-for-byte. Base four synthetic PDFs (10 pages), actual slash/V42 (1 page) and all six corrected clinical assets (6 pages) rendered at 300 DPI: 17 pages total. Nine restricted route cases sampled (228/531/819 × three endpoints) correctly rejected with actionable guidance and no internal GYO_EXAM message. Actual mobile paper width 365.09px at 390px viewport, slash/mobile JS errors 0. Windows independently executed the raw 162-case guard, 48 valid-edition PDF outputs (64 pages) and 20 actual UI checks including real Q41 student generation. These do not imply complete native parity. Future changes to 65-item/header handling are R0.4.31 and not present here.
+
+## R0.4.29 release verification (historical)
 
 **Web R0.4.29** — [고정 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.29). 원본 공개판은 웹 편집기 소스 및 합성 검수 자료이며 Windows 네이티브나 Electron 설치 패키지가 아닙니다.
 
@@ -74,3 +87,7 @@ Native slash root ordering, cascade/search and hover previews use the actual R54
 ## R0.4.29 changes
 
 Writing title size commit, copy/paste/duplicate for independent body paragraphs, chart validation, contextual spelling suggestions, clinical entry and exact alias search; prior behavior reverified where no defect reproduced. Exact raster-image PDF affine transforms and authored responsive native diagram paths within explicitly supported widths. The separate provenance manifest identifies the 27 authored part sources; no canonical bank files changed. See current review summary above for scoped evidence and limitations. R0.4.28 and prior tags remain immutable.
+
+## R0.4.30 changes
+
+Clinical straight-line SVG endpoints use exact GYO coordinates, with minimum view bounds independently preserved. Six user-authorized clinical label variants have separate SHA old/new provenance. Inspector typography and mixed selection, responsive V42/V30, safe drag and auto zoom improve usability. Raw protected-exam and legacy clinical answers retain fail-closed export guards and receive actionable guidance. Existing canonical templates and saved GYO are not rewritten. See current scoped evidence and explicit limitations above.

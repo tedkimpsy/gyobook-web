@@ -9,3 +9,5 @@
 - User-installed system fonts are not included.
 
 - R0.4.29 responsive diagram source: `public/approved-native-parts.json` derives from the original owner-authorized R54.5 Approved536 authored geometry; V30/V54 reuse the existing native diagram port. `responsive-v-provenance.json` records provenance, exact asset hashes and supported widths. These are project-native source assets under the owner’s public QA rights representation, not a new third-party library or blanket external redistribution license. Existing original attributions remain in place.
+
+R0.4.30: assets/clinical-corrected/manifest.json lists six original-user-authorized native template derivatives with exact original and corrected SHA-256. Canonical originals remain unchanged; previous source attribution retained. No new third-party runtime dependency.

@@ -1,0 +1,48 @@
+{
+  "source": "R54.5 derived corrected clinical labels, actual editable model; original canonical bank unmodified",
+  "scope": "new template insertion/preview only; previously saved user GYO not automatically modified",
+  "variants": {
+    "513": {
+      "code": "T51",
+      "originalPath": "templates/513.gyo",
+      "originalSha256": "e82b6c57f2030b9459c0380604b095f1a41d31b5dcd9cf3ea0adfe9f35be99a0",
+      "correctedPath": "assets/clinical-corrected/513.gyo",
+      "correctedSha256": "0ec46093f8a5a5efbed38d8c997ce526b02128a8df390b0b4a193185d54332d8"
+    },
+    "514": {
+      "code": "T52",
+      "originalPath": "templates/514.gyo",
+      "originalSha256": "079c6a5baeff42e499b6eb0cfa3920fdd6a6ab5e64f1b6787035127674f4b384",
+      "correctedPath": "assets/clinical-corrected/514.gyo",
+      "correctedSha256": "435a2e7e83cc5c17fd607c6422cda81e102ab17bed8875850979dcac8324c41c"
+    },
+    "520": {
+      "code": "T58",
+      "originalPath": "templates/520.gyo",
+      "originalSha256": "127b5cabc385e6db0b88701c1aeef8a13a85b78b746e3d47d8538201d105f474",
+      "correctedPath": "assets/clinical-corrected/520.gyo",
+      "correctedSha256": "40f8ed4832f61ccc9239b766b81d321d134cabd8af3d27b5813820d24dd80a02"
+    },
+    "906": {
+      "code": "TB51",
+      "originalPath": "templates/906.gyo",
+      "originalSha256": "c635c93fce9db8ee33ec9f0599aa1e5647ee6bfd42dba60492ddfe62f36ccc53",
+      "correctedPath": "assets/clinical-corrected/906.gyo",
+      "correctedSha256": "6aaface70a6f23bd936c0ade9c5d16fe8490b77590086329deab8ce0ad6d644f"
+    },
+    "907": {
+      "code": "TB52",
+      "originalPath": "templates/907.gyo",
+      "originalSha256": "01fa0f0696825aedd3bda91538bcbf455326176016aae581481f8906a702fc45",
+      "correctedPath": "assets/clinical-corrected/907.gyo",
+      "correctedSha256": "5740e25dd2886bc7cf56227ca0fe633109fcd9f502a8f9ad7ed3e7bf237bf0be"
+    },
+    "913": {
+      "code": "TB58",
+      "originalPath": "templates/913.gyo",
+      "originalSha256": "13bdd984c9952d2fb7825ca2b1605f32035ac48e24e98e2d37caae8858e442f4",
+      "correctedPath": "assets/clinical-corrected/913.gyo",
+      "correctedSha256": "6ae8bab9d70f7eb6b4607ff4771405a401abe8c17993d03a94399ba46d19688b"
+    }
+  }
+}
