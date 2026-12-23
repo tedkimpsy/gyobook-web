@@ -17,3 +17,8 @@ runtime/
 .env
 .env.*
 qa-output/
+
+# Synthetic optional source and canonical-layout QA output directories
+/qa/canonical-svg35/qa24-svg-final/
+/qa/canonical-svg35/edit-svg-copy-proof/
+/qa/typst-source35/integrated35-proof/

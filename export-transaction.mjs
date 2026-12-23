@@ -23,7 +23,7 @@ export async function executeExport({worker,request,signal,timeoutMs=240000,temp
   if(r.code!==0){let message='PDF 출력에 실패했습니다.';try{message=(await fsp.readFile(errFile,'utf8')).slice(0,1000)||message}catch{}throw Error(message)}
   const size=(await fsp.stat(out)).size;if(size<1||size>maxBytes)throw Error('PDF 출력 크기가 올바르지 않습니다.');const bytes=await fsp.readFile(out);if(signal?.aborted)throw aborted();
   if(request.preflight){let report=JSON.parse(bytes.toString('utf8'));if(!report||typeof report!=='object')throw Error('검수 보고서가 올바르지 않습니다.');return {report}}
-  if(!validPdf(bytes))throw Error('불완전한 PDF 출력이 차단되었습니다.');return {bytes,sha256:createHash('sha256').update(bytes).digest('hex')};
+  if(request.route==='typst-source'){if(bytes.length<22||bytes.readUInt32LE(0)!==0x04034b50||bytes.readUInt32LE(bytes.length-22)!==0x06054b50)throw Error('불완전한 Typst 원고 묶음이 차단되었습니다.')}else if(!validPdf(bytes))throw Error('불완전한 PDF 출력이 차단되었습니다.');return {bytes,sha256:createHash('sha256').update(bytes).digest('hex')};
  }finally{clearTimeout(timer);clearTimeout(watchdog);if(stop)signal?.removeEventListener('abort',stop);if(cleanup)await removePrivate(dir)}
 }
 export async function publishPdfNoReplace(dest,bytes,{signal,env=process.env}={}){

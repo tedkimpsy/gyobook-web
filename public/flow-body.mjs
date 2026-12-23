@@ -1,6 +1,6 @@
 import {noteStoryInfo,validateNoteText} from './note-story-editor.mjs';
 import {validateStoryLinks,safeLinkCut} from './story-links.mjs';
-import {applyAdaptive,nativeBoundary} from './korean-wrap.mjs';
+import {applyAdaptive,nativeBoundary,plainGraphemeSafe} from './korean-wrap.mjs';
 import {layout,dimensions,makeItem,itemFont,nativeTypo} from './gyo.mjs';
 import {baselineOffset} from './text-baseline.mjs';
 import {makeNativeRichMeter} from './native-rich-height.mjs';
@@ -22,7 +22,7 @@ function metrics(doc,e,index,mode='auto'){let p=null,family=itemFont(doc,index),
 export function flowOverflow(doc,mode='auto'){let result=[];for(let [i,e]of doc.items.entries()){let id=storyId(e);if(!id||!e.text||doc.meta.objectMap.get(i)?.has('GYO_TEXT')||doc.meta.objectMap.get(i)?.has('GYO_TEXT2'))continue;let m=metrics(doc,e,i,mode);try{let actual=m.height(e.text,true)*25.4/96;if(actual>e.h+.1)result.push({i,id,page:e.page,actual,stored:e.h})}finally{m.close()}}return result}
 function split(text,maxHeight,measure){
  if(measure(text)<=maxHeight)return text.length;
- const boundaries=[0,...Array.from(seg.segment(text),x=>x.index+x.segment.length)];let lo=0,hi=boundaries.length-1;while(lo<hi){let m=Math.ceil((lo+hi)/2);if(measure(text.slice(0,boundaries[m]))<=maxHeight)lo=m;else hi=m-1}
+ const boundaries=graphemeEnds(text);let lo=0,hi=boundaries.length-1;while(lo<hi){let m=Math.ceil((lo+hi)/2);if(measure(text.slice(0,boundaries[m]))<=maxHeight)lo=m;else hi=m-1}
  let end=boundaries[lo];if(!end)throw Error('본문 영역에 한 줄을 배치할 수 없습니다.');
  // When the next grapheme is within the same word, use last real separator on that line if possible.
  if(end<text.length&&!/\s/u.test(text[end])&&!/\s/u.test(text[end-1])){let prefix=text.slice(0,end),last=Math.max(prefix.lastIndexOf(' '),prefix.lastIndexOf('\n'),prefix.lastIndexOf('\t'));if(last>=0&&end-last<40&&last+1>0&&measure(prefix.slice(0,last+1))>=measure(prefix)-1)end=last+1}
@@ -31,7 +31,7 @@ function split(text,maxHeight,measure){
 // Compute all grapheme ends once per logical edit. Use the previous slot's
 // measured capacity solely as a search hint; each accepted boundary is still
 // measured using identical DOM/font metrics. No approximation survives commit.
-function graphemeEnds(text){return [0,...Array.from(seg.segment(text),q=>q.index+q.segment.length)]}
+function graphemeEnds(text){return plainGraphemeSafe(text)?Array.from({length:text.length+1},(_,i)=>i):[0,...Array.from(seg.segment(text),q=>q.index+q.segment.length)]}
 function upperBound(a,x){let l=0,h=a.length;while(l<h){let m=(l+h)>>>1;if(a[m]<=x)l=m+1;else h=m}return l}
 function splitAt(text,offset,ends,maxHeight,measure,hint){let start=upperBound(ends,offset)-1;if(ends[start]!==offset)throw Error('글자 경계를 보존할 수 없습니다.');let count=ends.length-1-start;if(!count)return 0;let guess=Math.max(1,Math.min(count,upperBound(ends,offset+Math.max(1,hint||1024))-1-start)),lo=0,hi=count,step=Math.max(1,Math.floor(guess/8));const fits=i=>i===0||measure(text.slice(offset,ends[start+i]))<=maxHeight;
  if(fits(guess)){lo=guess;if(lo===count)return text.length-offset;hi=Math.min(count,lo+step);while(fits(hi)){lo=hi;if(lo===count)return text.length-offset;step*=2;hi=Math.min(count,lo+step)}}else{hi=guess;lo=Math.max(0,hi-step);while(!fits(lo)){hi=lo;step*=2;lo=Math.max(0,hi-step)}}

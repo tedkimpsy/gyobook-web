@@ -1,4 +1,7 @@
 const seg=new Intl.Segmenter('ko',{granularity:'grapheme'});
+// Every code unit in this deliberately narrow BMP set is one grapheme.
+export function plainGraphemeSafe(text){return /^[\x09\x0a\x20-\x7e\u00b7\u2013\u2014\u2018-\u201d\u3000-\u3003\u3008-\u3011\u3014-\u301f\uac00-\ud7a3]*$/u.test(text)}
+export function* graphemeSegments(text){if(plainGraphemeSafe(text)){for(let index=0;index<text.length;index++)yield {index,segment:text[index]}}else yield* seg.segment(text)}
 const close=/^[)\]}>〉》」』】〕〗〙〛）］｝”’!?！？.,、。，．:;：；%％°…‥]/u;
 const open=/[(\[<{〈《「『【〔〖〘〚（［｛“‘]$/u;
 const suffixes=['로부터','로서','로써','에서의','들에게','들에서','에게는','로는','이면서','이지만','라서','이므로','으로부터','에게서','으로서','으로써','에서부터','이라고','이라는','이라고는','이라는','입니다','습니다','했습니다','하였습니다','했습니다','됩니다','였습니다','한다','하다','하였다','했다','된다','되다','이다','이었다','있다','없다','하고','하며','해서','하여','에는','에서는','으로는','으로','에서','에게','까지','부터','처럼','보다','마저','조차','이라도','라도','의','은','는','이','가','을','를','에','도','만','와','과','로','께'];
@@ -11,7 +14,7 @@ export function wrapMetrics(el){
  let node=el.firstChild;if(!node||node.nodeType!==3)return {...fallback};
  let text=node.textContent,st=getComputedStyle(el),r=el.getBoundingClientRect(),left=r.left+parseFloat(st.paddingLeft||0)+parseFloat(st.borderLeftWidth||0),width=r.width-parseFloat(st.borderLeftWidth||0)-parseFloat(st.borderRightWidth||0)-parseFloat(st.paddingLeft||0)-parseFloat(st.paddingRight||0),edge=left+width;
  if(width<=0)return {...fallback};let groups=new Map(),range=document.createRange();
- for(let p of seg.segment(text)){if(p.segment==='\n'||p.segment==='\r\n')continue;range.setStart(node,p.index);range.setEnd(node,p.index+p.segment.length);let rect=range.getBoundingClientRect(),key=Math.round(rect.top*10)/10,g=groups.get(key);if(!g){g={start:p.index,end:p.index,right:left,inkEnd:p.index};groups.set(key,g)}g.end=p.index+p.segment.length;if(!/^\s+$/u.test(p.segment)){g.right=Math.max(g.right,rect.right);g.inkEnd=g.end}}
+ for(let p of graphemeSegments(text)){if(p.segment==='\n'||p.segment==='\r\n')continue;range.setStart(node,p.index);range.setEnd(node,p.index+p.segment.length);let rect=range.getBoundingClientRect(),key=Math.round(rect.top*10)/10,g=groups.get(key);if(!g){g={start:p.index,end:p.index,right:left,inkEnd:p.index};groups.set(key,g)}g.end=p.index+p.segment.length;if(!/^\s+$/u.test(p.segment)){g.right=Math.max(g.right,rect.right);g.inkEnd=g.end}}
  let rows=[...groups.values()].map(x=>({...x,text:text.slice(x.start,x.end),gap:Math.max(0,edge-x.right)/width,overflow:Math.max(0,x.right-edge)/width}));
  let gaps=[],wordSplits=0,orphans=0,shortFragments=0,badPunctuation=0,overflow=0;
  for(let i=0;i<rows.length;i++){let row=rows[i],next=rows[i+1],q=row.text.trim();overflow+=row.overflow>.005?1:0;if(next&&!/[\r\n]/.test(text.slice(row.end,next.start))){
@@ -46,7 +49,7 @@ export function applyInputWrap(node,source,widthMm,mode='auto'){
  node.style.wordBreak=chooseWrapPolicy(node,source,widthMm,mode);node.style.overflowWrap='anywhere';node.style.lineBreak='strict';
 }
 // Reference-only translation of native safeio.rs boundary (width fit supplied by caller).
-export function nativeBoundary(text,fit){if(fit>=text.length)return text.length;let cut=fit,space=Math.max(text.lastIndexOf(' ',fit-1),text.lastIndexOf('\t',fit-1));if(space>=0&&(space+1)*4>fit*3)cut=space+1;let bs=new Set([0,...Array.from(seg.segment(text),x=>x.index+x.segment.length)]);while(cut>0){let ink=cut;while(ink>0&&/[ \t\u3000]/.test(text[ink-1]))ink--;if(ink&&open.test(text[ink-1]))cut=ink-1;else if(!bs.has(cut)||close.test(text.slice(cut)))cut--;else break}return cut||Array.from(seg.segment(text))[0]?.segment.length||0}
+export function nativeBoundary(text,fit){if(fit>=text.length)return text.length;let cut=fit,space=Math.max(text.lastIndexOf(' ',fit-1),text.lastIndexOf('\t',fit-1));if(space>=0&&(space+1)*4>fit*3)cut=space+1;let simple=plainGraphemeSafe(text),bs=simple?null:new Set([0,...Array.from(seg.segment(text),x=>x.index+x.segment.length)]);while(cut>0){let ink=cut;while(ink>0&&/[ \t\u3000]/.test(text[ink-1]))ink--;if(ink&&open.test(text[ink-1]))cut=ink-1;else if((!simple&&!bs.has(cut))||close.test(text.slice(cut)))cut--;else break}return cut||(simple?Math.min(1,text.length):Array.from(seg.segment(text))[0]?.segment.length)||0}
 
 export function freezeNativeDiagramRows(el){
  if(el.childElementCount||!el.textContent)return;
@@ -55,4 +58,16 @@ export function freezeNativeDiagramRows(el){
  Object.assign(q.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',margin:'0',padding:'0',border:'0',boxSizing:'border-box',whiteSpace:'pre-wrap',wordBreak:'normal',overflowWrap:'anywhere'});document.body.append(q);
  let rows=[];try{for(const line of source.replace(/\r/g,'').split('\n')){if(!line){rows.push('');continue}q.textContent=line;let t=q.firstChild,r=new Range(),row='',y=null;for(const g of new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(line)){r.setStart(t,g.index);r.setEnd(t,g.index+g.segment.length);let z=r.getBoundingClientRect().top;if(y!==null&&Math.abs(z-y)>1&&row){rows.push(row);row=''}y=z;row+=g.segment}rows.push(row)}}finally{q.remove()}
  el.textContent=rows.join('\n');el.style.whiteSpace='pre';el.style.overflowWrap='normal';el.style.wordBreak='normal';
+}
+
+export function canonicalPlainLinePlan(el,meta){
+ const text=el.textContent,st=getComputedStyle(el),probe=document.createElement('div'),width=meta.w*96/25.4,size=meta.pt*96/72,advance=size*meta.step;
+ if(!(width>0&&size>0&&advance>0)||text.length>24000)return null;
+ Object.assign(probe.style,canonicalStyle(el,meta.w),{width:width+'px',fontSize:size+'px',lineHeight:String(meta.step),letterSpacing:el.style.letterSpacing||'normal',wordBreak:st.wordBreak,textAlign:st.textAlign,textRendering:st.textRendering,overflowWrap:'anywhere',lineBreak:st.lineBreak,whiteSpace:'pre-wrap',boxSizing:'border-box',padding:0,border:0,margin:0});
+ probe.textContent=text;document.body.append(probe);const ref=probe.cloneNode(false),mark=document.createElement('span');Object.assign(ref.style,{width:'auto',whiteSpace:'pre',textAlign:'left'});ref.textContent='H';Object.assign(mark.style,{display:'inline-block',width:'0px',height:'0px',verticalAlign:'baseline'});ref.append(mark);document.body.append(ref);
+ try{
+ let rr=ref.getBoundingClientRect(),baseline=mark.getBoundingClientRect().top-rr.top,range=document.createRange();range.selectNodeContents(ref.firstChild);let refTop=range.getBoundingClientRect().top-rr.top,origin=probe.getBoundingClientRect(),node=probe.firstChild,at=0,last=-1,plan=[],requiredHeight=0,ctx=document.createElement('canvas').getContext('2d');
+ ctx.font=[st.fontStyle,st.fontWeight,size+'px',st.fontFamily].join(' ');for(let row of wrapMetrics(probe).lines){if(row.start<at||text.slice(at,row.start).trim())return null;range.setStart(node,row.start);range.setEnd(node,row.end);let rect=range.getBoundingClientRect(),idx=Math.max(0,Math.round((rect.top-origin.top-refTop)/advance));if(idx<=last||!Number.isFinite(idx))return null;let target=idx*advance+size*(.12+1448/2048),m=ctx.measureText(row.text.trim());if(!Number.isFinite(m.actualBoundingBoxDescent)||target+m.actualBoundingBoxDescent>meta.h*96/25.4+.1||target-m.actualBoundingBoxAscent+meta.y*96/25.4<-.25)return null;requiredHeight=Math.max(requiredHeight,target+m.actualBoundingBoxDescent);plan.push({start:row.start,end:row.end,text:row.text,idx,x:rect.left-origin.left,y:target,baselineOffset:target-baseline});at=row.end;last=idx}
+ if(text.slice(at).trim()||!plan.length)return null;return {text,rows:plan,width,size,advance,baseline,requiredHeight}
+ }finally{probe.remove();ref.remove()}
 }

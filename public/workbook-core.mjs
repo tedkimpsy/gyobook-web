@@ -57,19 +57,22 @@ export function workbookReady(d){try{if(!d.meta.keyMap.has('GYO_ANSWERS')&&!d.me
 
 export function workbookCapability(d){try{const {teacher}=inspect(d),groups=collect(d);if(d.images.length)return {enabled:false,reason:'이미지가 있는 보호 문서의 워크북 투영은 추가 검증이 필요합니다.'};return groups.length||[...teacher.values()].some(Boolean)?{enabled:true,reason:''}:{enabled:false,reason:'Windows에서 작성한 일반 워크북 문항 또는 교사용 쪽이 포함된 문서를 먼저 여세요. 빈 문서는 일반 문서 편집을 사용하세요.'}}catch(e){return {enabled:false,reason:e.message}}}
 
-export function appendWorkbookQuestion(d,source,values={},local=0){
+export function appendWorkbookQuestion(d,source,values={},local=0,placement='new',targetPage=d.pages-1){
  inspect(d);collect(d);check(!Object.keys(values).length,'문항 내용은 검증된 편집 도구로 입력하세요.');check(!d.images.length,'이미지가 포함된 보호 문서는 추가 검증이 필요합니다.');check([0,1,2].includes(local),'문항 배치 설정 오류');
  const raw=collect(source);check(raw.length===1&&source.pages===1&&source.images.length===0&&raw[0].ids.length===source.items.length,'원본 문항 구조 오류');let g=raw[0];
- let c=openGyo(serializeGyo(d));const offset=c.items.length,empty=c.pages===1&&!offset,pg=empty?0:c.pages++,gid=Math.max(0,...c.items.map(e=>e.group))+1;
- for(let i of g.ids){let e=clone(source.items[i]);e.page=pg;e.group=gid;if(e.idx===610&&values.stem!==undefined)e.text=String(values.stem);if(e.idx===613&&values.answer!==undefined)e.text=String(values.answer);if(e.idx===615&&values.explain!==undefined)e.text=String(values.explain);c.items.push(e)}
+ let c=openGyo(serializeGyo(d));const offset=c.items.length,empty=c.pages===1&&!offset,gid=Math.max(0,...c.items.map(e=>e.group))+1;check(['new','continue'].includes(placement),'문항 삽입 위치 오류');let pg=empty?0:-1,shift=0,continued=false;
+ if(!empty&&placement==='continue'&&Number.isInteger(targetPage)&&targetPage>=0&&targetPage<c.pages&&!inspect(d).teacher.get(targetPage)){const l=layout(d,targetPage),dim=dimensions(d,targetPage),sourceDim=dimensions(source,0),items=c.items.filter(e=>e.page===targetPage),top=Math.min(...source.items.map(e=>e.y)),bottom=Math.max(...source.items.map(e=>e.y+e.h)),after=Math.max(l.top,...items.map(e=>e.y+Math.max(0,e.h)))+(items.length?Math.max(3,l.gap):0);if(l.columns===1&&Math.abs(dim.w-sourceDim.w)<.01&&Math.abs(dim.h-sourceDim.h)<.01&&after+bottom-top<=dim.h-l.bottom+.001&&source.items.every(e=>e.x>=0&&e.x+e.w<=dim.w+.001)&&items.every(e=>e.y>=0&&e.y+e.h<=dim.h+.001)){pg=targetPage;shift=after-top;continued=true}}
+ let newPage=pg<0;if(newPage)pg=c.pages++;
+
+ for(let i of g.ids){let e=clone(source.items[i]);e.page=pg;e.y+=shift;e.group=gid;if(e.idx===610&&values.stem!==undefined)e.text=String(values.stem);if(e.idx===613&&values.answer!==undefined)e.text=String(values.answer);if(e.idx===615&&values.explain!==undefined)e.text=String(values.explain);c.items.push(e)}
  for(let [j,i] of g.ids.entries()){c.tail+='\n'+remapIndexedRecord(itemMeta(source,i,'GYO_BLOCK'),offset+j).trim()+'\n';let e=source.items[i];if(e.idx>=611&&e.idx<=615&&local)c.tail+='GYO_QANSWER '+(offset+j)+' '+local+'\n';}
- if(!empty)c.tail+='\n'+layoutRow(pg,layout(source,0))+'\n';
- c=openGyo(serializeGyo(c));let result=setWorkbookPlacement(c,workbookSettings(d).placement);collect(result);return {doc:result,page:pg,selection:result.items.findIndex((e,i)=>i>=offset&&e.idx===610)};
+ if(newPage)c.tail+='\n'+layoutRow(pg,layout(source,0))+'\n';
+ c=openGyo(serializeGyo(c));let result=setWorkbookPlacement(c,workbookSettings(d).placement);collect(result);return {doc:result,page:pg,continued,selection:result.items.findIndex((e,i)=>i>=offset&&e.idx===610)};
 }
 export function editWorkbookQuestion(d,index,values,local=0,fits=()=>false){
  inspect(d);let groups=collect(d),g=groups.find(g=>g.ids.includes(index));check(g,'문항을 선택하세요.');check([0,1,2].includes(local),'문항 배치 설정 오류');
  let c=openGyo(serializeGyo(d));
- for(let [role,k] of [[610,'stem'],[613,'answer'],[615,'explain']])if(values[k]!==undefined){let i=g.roles.get(role),e=c.items[i],v=String(values[k]);check(v.length<=4000&&(![610].includes(role)||v.trim()),'문항 내용을 확인하세요.');check(fits(e,v),'문항의 기존 영역을 넘습니다. 문장을 줄이거나 새 문항에 나누어 입력하세요.');check(!itemMeta(d,i,'GYO_TEXT')&&!itemMeta(d,i,'GYO_TEXT2')||v===e.text,'서식 있는 글자의 범위 재배치는 추가 검증이 필요합니다.');e.text=v;e.raw=undefined;e.original=undefined;}
+ for(let [role,k] of [[610,'stem'],[613,'answer'],[615,'explain']])if(values[k]!==undefined){let i=g.roles.get(role),e=c.items[i],v=String(values[k]);if(role===610){let prefix=ordinalPrefix(d,g,groups.length);if(prefix)v=prefix+v.replace(/^\d{1,3}(?:\. {3}| {3})/,'')}check(v.length<=4000&&(![610].includes(role)||v.trim()),'문항 내용을 확인하세요.');check(fits(e,v),'문항의 기존 영역을 넘습니다. 문장을 줄이거나 새 문항에 나누어 입력하세요.');check(!itemMeta(d,i,'GYO_TEXT')&&!itemMeta(d,i,'GYO_TEXT2')||v===e.text,'서식 있는 글자의 범위 재배치는 추가 검증이 필요합니다.');e.text=v;e.raw=undefined;e.original=undefined;}
  for(let role=611;role<=615;role++){let i=g.roles.get(role);c.tail=c.tail.replace(new RegExp('(?:^|\\n)GYO_QANSWER '+i+' [012](?=\\r?\\n|$)','g'),'');if(local)c.tail+='\nGYO_QANSWER '+i+' '+local+'\n'}
  let result=openGyo(serializeGyo(c));collect(result);return result;
 }

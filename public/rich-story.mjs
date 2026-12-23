@@ -5,9 +5,18 @@ import {makeNativeRichMeter} from './native-rich-height.mjs';
 import {storyId,storyItems} from './flow-body.mjs';
 import {readDocumentMeta} from './document-meta.mjs';
 import {pageFrames} from './mixed-flow.mjs';
-import {openGyo,serializeGyo,makeItem,itemFont} from './gyo.mjs';
+import {openGyo,serializeGyo,makeItem,itemFont,Scanner} from './gyo.mjs';
 
-const allowed=new Set(['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO','GYO_TEXT','GYO_TEXT2']);
+const allowed=new Set(['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO','GYO_TEXT','GYO_TEXT2','GYO_SKIN','GYO_ROLE','GYO_FONT','GYO_KWORD','GYO_GAP']);
+const inherited=new Set(['GYO_ROLE','GYO_FONT','GYO_KWORD']);
+function typedStoryMeta(d,cells){let seen=new Set(),rows=new Map(cells.map(c=>[c.i,[]])),gap=null,skins=[];for(let r of d.meta.rows){if(!inherited.has(r.k)&&r.k!=='GYO_GAP'&&r.k!=='GYO_SKIN')continue;let sc=new Scanner(r.line);sc.token();let id=sc.number(),key=r.k+':'+id;if(!Number.isInteger(id)||seen.has(key))throw Error('Invalid rich story metadata');seen.add(key);
+ if(r.k==='GYO_SKIN'){let pt=sc.number(),step=sc.number(),fg=sc.number(),bold=sc.number(),f=sc.q();if(id<1||id>8||pt<6||pt>48||step<1.05||step>3||!Number.isInteger(fg)||fg<0||fg>0xffffff||![0,1].includes(bold)||f.length>96||/[\x00-\x1f"\\\x7f]/.test(f))throw Error('Invalid paragraph style');skins.push(r.line)}
+ else{let c=rows.get(id),e=d.items[id];if(!c||!e)throw Error('Invalid story item');if(r.k==='GYO_ROLE'){let n=sc.number();if(e.idx!==-3||!Number.isInteger(n)||n<1||n>5)throw Error('Invalid paragraph role')}
+ if(r.k==='GYO_FONT'){let f=sc.q();if(!f||f.length>96||/[\x00-\x1f"\\\x7f]/.test(f))throw Error('Invalid inherited font')}
+ if(r.k==='GYO_GAP'){let g=sc.number();if(gap!==null||id!==cells.at(-1).i||e.idx!==-3||g<0||g>30)throw Error('Invalid paragraph gap');gap=g}else c.push({k:r.k,suffix:r.line.trim().replace(/^\S+\s+\d+/, '')})}
+ sc.skip();if(sc.p!==r.line.length)throw Error('Trailing rich story metadata')}
+ let sig=[...rows.values()].map(r=>JSON.stringify(r.sort((a,b)=>a.k.localeCompare(b.k))));if(sig.some(s=>s!==sig[0]))throw Error('Mixed paragraph style in logical story');return {rows:rows.get(cells[0].i),gap};}
+
 const baseKeys=['pt','step','bold','align','fg','bg','stroke','idx','type','group','kind'];
 const normalize=d=>openGyo(serializeGyo(d));
 export function richStoryInfo(d,i){
@@ -16,10 +25,11 @@ export function richStoryInfo(d,i){
  const cells=storyItems(d,id);
  if(cells.length!==d.items.length||!cells.length||cells.some(({e})=>e.kind!==0||e.type||e.group||baseKeys.some(k=>e[k]!==first[k])))return null;
  if(cells.some(({e},j)=>j&&e.page<cells[j-1].e.page))return null;
+ let meta;try{meta=typedStoryMeta(d,cells)}catch{return null}
  let offset=0, runs=[],text='',at=0;
  for(const {e,i:j} of cells){if(j===i)at=offset;let m=readRich(d,j);for(let r of m.runs)runs.push({...r,from:r.from+offset,to:r.to+offset});offset+=m.text.length;text+=m.text}
  if(text.length>100000||runs.length>10000)return null;
- return {id,cells,at,text,runs,multi:cells.length>1,rich:cells.some(({i:j})=>hasRich(d,j))};
+ return {id,cells,at,text,runs,meta,multi:cells.length>1,rich:cells.some(({i:j})=>hasRich(d,j))};
 }
 export function wholeRichStory(d,i){
  let info=richStoryInfo(d,i);if(!info)throw Error('연속 문단의 서식과 주석을 안전하게 분리할 수 없습니다.');
@@ -60,7 +70,7 @@ export function layoutRichStory(d,i,virtual,caret=0){
   }
  }finally{el.remove()}
  if(!done||!plan.length)throw Error('서식을 포함한 문단의 조판 공간이 부족합니다.');
- let tail=d.meta.rows.filter(x=>x.k!=='GYO_TEXT'&&x.k!=='GYO_TEXT2').map(x=>x.line).join(''),out={...d,items:plan,pages:Math.max(d.pages,...plan.map(e=>e.page+1)),tail};
+ let tail=d.meta.rows.filter(x=>x.k!=='GYO_TEXT'&&x.k!=='GYO_TEXT2'&&!inherited.has(x.k)&&x.k!=='GYO_GAP').map(x=>x.line.trim()).join('\n')+'\n';for(let j=0;j<plan.length;j++)for(let row of info.meta.rows)tail+=row.k+' '+j+row.suffix+'\n';if(info.meta.gap!==null)tail+='GYO_GAP '+(plan.length-1)+' '+info.meta.gap+'\n';let out={...d,items:plan,pages:Math.max(d.pages,...plan.map(e=>e.page+1)),tail};
  for(let j=0;j<plan.length;j++)out=writeRich(out,j,plan[j].text,styles[j]);
  return {doc:normalize(out),target:target??{index:plan.length-1,page:plan.at(-1).page,position:plan.at(-1).text.length}};
 }
