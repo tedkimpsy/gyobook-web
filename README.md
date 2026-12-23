@@ -1,6 +1,6 @@
-# Gyobook Web / 교재공방 Web R0.4.22
+# Gyobook Web / 교재공방 Web R0.4.23
 
-Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.22 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.23 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
 ## Start locally
 - Prerequisites: Node.js 24.x, Python 3.12, Typst 0.15.1 for formula/annotation preview and optional features, and Chrome/Chromium. Python packages are pinned in requirements-portable.txt. Install with python -m pip install -r requirements-portable.txt, then python -m playwright install chromium. For non-default executables set GYO_NODE, GYO_PYTHON, GYO_TYPST and GYO_CHROME. No third-party browser/Python/Electron runtime bundles are redistributed here.
@@ -14,7 +14,10 @@ Public repository for independent QA of the Gyobook Web editor. This is the stab
 
 Recommended testing: Korean paragraph wrapping and caret; chart and diagram editing; table merge/split; grouping and per-object editing; page flow and exam role separation; save/reopen GYO; 300 DPI PDF physical layout; cancellation/overwrite; visual quality and usability. Explicitly distinguish observed pass, failure and untested.
 
-Independent reproducibility: fresh Linux R0.4.22 source+bank checkout verified 1,024 hashes, rebuilt common engines, actual H2/DVPRS empty1p and populated2p save/reopen byte-identical and physical A4 PDF; archive API336 + UI modal, no JS errors in that scoped run. Independent Windows review checkout smoke 4 cases/10 pages, student answer/explanation secrets absent, signed NPS minus/plus labels preserved. Full Windows/Mac/Linux/115 feature parity is not asserted.
+Previous R0.4.22 tagged baseline reproducibility: fresh Linux R0.4.22 source+bank checkout verified 1,024 hashes, rebuilt common engines, actual H2/DVPRS empty1p and populated2p save/reopen byte-identical and physical A4 PDF; archive API336 + UI modal, no JS errors in that scoped run. Independent Windows review checkout smoke 4 cases/10 pages, student answer/explanation secrets absent, signed NPS minus/plus labels preserved. Full Windows/Mac/Linux/115 feature parity is not asserted.
 
 ## Rights and scope
 The project owner makes this source available for public review/testing. No general open-source license is assigned to the project's own application source by this repository. Third-party components retain their existing licenses and attribution; see THIRD-PARTY-NOTICES.md and included license documents. No personal records, credentials, access logs, proprietary system fonts, or large third-party runtime bundles are included. This is a review source, not a signed installer or commercial product distribution.
+
+## R0.4.23 changes
+Latest stable core updates: mixed one/two/three-column document flow, footnote and reference anchors, list/rich editing, path-node and timeline editors, genogram and grid handling. The original bank is unchanged (950 GYO, 72 assets). Additional synthetic fixtures are qa/r0423-*.gyo. The prior source is preserved by tag web-r0.4.22.

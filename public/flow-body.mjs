@@ -18,6 +18,7 @@ function split(text,maxHeight,measure){
 }
 export function reflowStory(doc,id,text,caret,affinity="forward",mode='auto'){
  if(!canFlow(doc,id))throw Error('현재 문서의 본문을 안전하게 자동 배치할 수 없습니다.');
+ if(doc.meta.keyMap.has('GYO_NOTE')){if(/[\uE001-\uF8FF]/.test(text))throw Error('본문에 주석 표시를 직접 붙여 넣을 수 없습니다. 주석 메뉴를 이용하세요.');mode='keep'}
  let old=storyItems(doc,id),base=old[0].e,first=old[0].i,newItems=[],left=text,offset=0,target=null,meta=readDocumentMeta(doc),ex=e=>storyId(e)===id;
  // Determine the original starting frame; preserve explicit start y, but move down past any fixed obstacle.
  let f=pageFrames(meta,base.page),dist=q=>Math.hypot(Math.max(q.x-base.x,0,base.x-q.x-q.w),Math.max(q.y-base.y,0,base.y-q.b));let startFrame=f.reduce((j,q,i)=>dist(q)<dist(f[j])?i:j,0);

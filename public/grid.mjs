@@ -1,6 +1,7 @@
 // R54.5 page_layout.h + GridRegions / GridCanvas geometry.
 // Physical millimeters; preview always copies prior layout; mutation on apply only.
 import {frames,validateLayout,readDocumentMeta,serializeDocumentMeta} from './document-meta.mjs';
+import {indexNotes} from './notes.mjs';
 import {indexedRecordPattern,remapIndexedRecord,openGyo,serializeGyo,itemBlock,makeItem} from './gyo.mjs';
 const clone=x=>structuredClone(x),bad=m=>{throw Error(m)},assert=(ok,m)=>{if(!ok)bad(m)};
 const dims=p=>p.landscape?{w:297,h:210}:{w:210,h:297};
@@ -67,15 +68,21 @@ export function lowerFrame(layout){const r=regions(layout);if(r.length<2||r.at(-
 
 // Apply to ordinary text flow without silently rescaling or moving pinned
 // artwork. A host with full BookFlow block rebuild can inject its own reflow.
+// Accept combined notes/grid only when authored note anchors are unique and reside
+// on untouched pages without a custom region grid. Never move or rewrite anchors.
+export function separateGridNotes(doc,target=-1){const m=readDocumentMeta(doc),names=Object.keys(m.notes);if(!names.length)return [];assert(!(m.exam||Object.keys(m.teacher).length),'시험지 주석과 단 편집은 별도 작업이 필요합니다.');const counts=new Map();for(let [i,e] of doc.items.entries()){if(e.kind||e.type)continue;for(let [j,c] of Array.from(e.text).entries()){let id=c.charCodeAt(0)-0xe000;if(!m.notes[id])continue;assert(!counts.has(id),'중복된 주석 연결을 확인하세요.');let l=m.sheets[e.page]??m.layout;assert(e.page!==target&&!l.regions.length,'주석이 연결된 페이지의 단·영역은 아직 지원하지 않습니다. 다른 페이지를 선택하세요.');counts.set(id,{page:e.page,index:i,text:e.text,x:e.x,y:e.y,w:e.w,h:e.h,group:e.group});}}assert(counts.size===names.length,'연결되지 않은 주석이 있습니다. 주석을 확인하세요.');return indexNotes(doc,m).order.map(r=>({id:r.id,number:r.number,end:r.end,body:r.body,page:r.page,...counts.get(r.id),index:undefined}));}
+function sameNotes(before,after){assert(JSON.stringify(before)===JSON.stringify(after),'주석 연결 또는 정렬이 변경되어 작업을 중단합니다.')}
 export function applyGrid(source,page,layout,{wrap,isFlow}={}){
  const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d);assert(Number.isInteger(page)&&page>=0&&page<d.pages,'Invalid page');finish(layout);
  assert(!(m.exam||Object.keys(m.teacher).length),'시험지는 정해진 시험지 레이아웃을 사용합니다.');
  assert(!d.items.some(e=>e.page===page&&(/^(cover:|toc:)/.test(e.data))),'고정 표지·목차는 임의 재배치하지 않습니다.');
- assert(!m.other.some(e=>/^\s*GYO_(?:TEXT2?|BOOKREF|QANSWER|ROLE|SPARK_CELL|NOTE)\b/.test(e))&&!Object.keys(m.notes).length,'범위가 연결된 문서에는 원본 BookFlow 범위 변환이 필요합니다.');
+ const anchored=separateGridNotes(d,page);assert(!m.other.some(e=>/^\s*GYO_(?:TEXT2?|BOOKREF|QANSWER|ROLE|SPARK_CELL|NOTE)\b/.test(e)),'범위가 연결된 문서에는 원본 BookFlow 범위 변환이 필요합니다.');
  const old=m.sheets[page]??m.layout,nextFrames=frames(layout);
  const flow=isFlow??((e,i)=>!e.kind&&!e.type&&(e.idx===-3||e.data.startsWith('flow:')||itemBlock(d,i)===1));
  const selected=d.items.map((e,i)=>({e,i})).filter(({e})=>e.page===page);
  const moving=selected.filter(({e,i})=>flow(e,i));
+ assert(!moving.some(({e})=>e.group&&d.items.some(f=>f.group===e.group&&f.page!==page)),'페이지를 가로지르는 연결 개체는 단독 배치하지 않습니다.');
+ assert(!anchored.length||!selected.some(({e})=>e.data?.startsWith('webflow:v1:')),'연속 본문은 기존 연결 구조를 보존해야 합니다. 현재는 독립 문단의 단 편집을 지원합니다.');
  assert(!moving.some(({e})=>e.group&&selected.some(({e:f})=>f.group===e.group&&(f.kind||f.type))),'복합 블록 재조립이 필요합니다.');
  const ordered=moving.sort((a,b)=>{let x=cellAt(old,a.e.x,a.e.y),y=cellAt(old,b.e.x,b.e.y);return x.r-y.r||x.c-y.c||a.e.y-b.e.y||a.e.x-b.e.x||a.i-b.i});
  const order=[],merged=new Set();
@@ -145,12 +152,12 @@ export function applyGrid(source,page,layout,{wrap,isFlow}={}){
  const indexed=new Set(['GYO_FONT','GYO_BLOCK','GYO_KWORD','GYO_GAP','GYO_TYPO','GYO_SIZED','GYO_FILL_COLUMN','GYO_COLUMN_END','GYO_CELL','GYO_GENOGRAM','GYO_QORD','GYO_QANSWER','GYO_ROLE','GYO_BOOKREF','GYO_TEXT','GYO_TEXT2','GYO_SPARK_CELL']);
  m.other=m.other.flatMap(line=>{let k=line.trimStart().split(/\s+/,1)[0];if(!indexed.has(k))return [line];let match=indexedRecordPattern(k).exec(line);if(!match)return [line];let a=remap.get(Number(match[2]));assert(a,'잘못된 원본 개체 메타데이터');if(!a.length)return [];if(a.length>1&&!['GYO_FONT','GYO_BLOCK','GYO_KWORD','GYO_GAP','GYO_TYPO','GYO_SIZED'].includes(k))bad('분할할 블록의 추가 메타데이터는 원본 엔진 처리가 필요합니다.');return a.map(i=>remapIndexedRecord(line,i))});
  d.items=items;
- m.sheets[page]=clone(layout);d.tail=serializeDocumentMeta(d,m);return openGyo(serializeGyo(d))
+ m.sheets[page]=clone(layout);d.tail=serializeDocumentMeta(d,m);let output=openGyo(serializeGyo(d));sameNotes(anchored,separateGridNotes(output));return output
 }
 export function insertLowerText(source,page,text,{wrap,pt=11.5}={}){
- const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d),layout=m.sheets[page]??m.layout,frame=lowerFrame(layout);
+ const d=openGyo(serializeGyo(source)),m=readDocumentMeta(d),layout=m.sheets[page]??m.layout,frame=lowerFrame(layout),anchored=separateGridNotes(d,page);
  assert(!m.exam&&frame,'여러 단 위쪽과 전폭 하단이 있는 잡지형 쪽을 선택하세요.');
- assert(typeof wrap==='function'&&typeof text==='string'&&text.trim(),'본문 입력 및 실측 줄배치 필요');
+ assert(typeof wrap==='function'&&typeof text==='string'&&text.trim()&&!/[\uE001-\uF8FF]/.test(text),'본문 입력 및 실측 줄배치 필요');
  assert(!d.items.some(e=>e.page===page&&(/^(cover:|toc:)/.test(e.data))),'고정 서식에는 삽입하지 않습니다.');
  let y=frame.y;
  for(let e of d.items)if(e.page===page&&e.y>=frame.y-.01&&e.w>0)y=Math.max(y,e.y+e.h+layout.gap)
@@ -158,7 +165,7 @@ export function insertLowerText(source,page,text,{wrap,pt=11.5}={}){
  assert(rows.join('')===text.replace(/[\r\n]/g,''),'원문 손상');
  e.h=(1.1+Math.max(0,rows.length-1)*e.step)*pt*25.4/72+.25;
  assert(e.y+e.h<=frame.b+.01,'하단에 쓸 공간이 부족합니다. 경계선을 위로 옮겨 보세요.');
- const i=d.items.length;d.items.push(e);d.tail+='\nGYO_KWORD '+i+'\n';return openGyo(serializeGyo(d));
+ const i=d.items.length;d.items.push(e);d.tail+='\nGYO_KWORD '+i+'\n';let output=openGyo(serializeGyo(d));sameNotes(anchored,separateGridNotes(output));return output;
 }
 // R54.5 stores already-materialized coordinates: export uses pages and
 // objects, never reflow again. Output-only projection removes grid plan

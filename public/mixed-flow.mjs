@@ -1,3 +1,5 @@
+import {indexNotes} from './notes.mjs';
+import {readReferences,linkManifest} from './reference-core.mjs';
 import {frames,readDocumentMeta} from './document-meta.mjs';
 import {tailInfo,pageVisible} from './gyo.mjs';
 export function pageFrames(meta,pg){let p=meta.sheets[pg]||meta.layout;return frames(p)}
@@ -12,9 +14,28 @@ export function pageSlots(doc,meta,pg,exclude=()=>false){
 export function bestSlot(doc,pg,point,h=7){let meta=readDocumentMeta(doc),slots=pageSlots(doc,meta,pg).filter(s=>s.b-s.y>=h);if(!slots.length)return null;
  let score=s=>Math.hypot(Math.max(s.x-point.x,0,point.x-s.x-s.w),Math.max(s.y-point.y,0,point.y-s.b));let s=slots.reduce((a,b)=>score(a)<=score(b)?a:b);return{page:pg,x:s.x,y:s.y,w:s.w,h}
 }
-export function canMixedFlow(doc,id,storyId){if(doc.meta.keyMap.has('GYO_EXAM')||doc.meta.keyMap.has('GYO_NOTE')||doc.meta.keyMap.has('GYO_BOOKREF'))return false;let a=doc.items.map((e,i)=>({e,i})).filter(({e})=>storyId(e)===id);if(!a.length||a.some(({e,i})=>e.group!==0||doc.meta.objectMap.has(i)))return false;try{readDocumentMeta(doc);return true}catch{return false}}
+export function canMixedFlow(doc,id,storyId){
+ if(doc.meta.keyMap.has('GYO_EXAM'))return false;
+ let a=doc.items.map((e,i)=>({e,i})).filter(({e})=>storyId(e)===id);
+ if(!a.length||a.some(({e,i})=>e.group!==0||doc.meta.objectMap.has(i)))return false;
+ try{
+  let m=readDocumentMeta(doc),first=Math.min(...a.map(({e})=>e.page)),ids=new Set(a.map(({i})=>i));
+  // Bounded extension: only a new independent story physically after every note/caption/link/TOC anchor.
+  // Earlier anchored page geometry cannot be moved or encroached on; long-note continuation pages are export-only.
+  if(doc.meta.keyMap.has('GYO_NOTE')){
+   if(doc.meta.keyMap.has('GYO_GRID')||doc.meta.keyMap.has('GYO_TEXT')||doc.meta.keyMap.has('GYO_TEXT2')||a.some(({e})=>/[\uE001-\uF8FF]/.test(e.text)))return false;
+   let notes=indexNotes(doc,m).order;
+   if(notes.some(n=>ids.has(n.index)||n.page>=first))return false;
+  }
+  if(doc.meta.keyMap.has('GYO_BOOKREF')||doc.items.some(e=>e.data==='toc:live:1')){
+   let r=readReferences(doc);linkManifest(doc);
+   if([...r.refs.keys()].some(i=>ids.has(i)||doc.items[i].page>=first)||doc.items.some(e=>e.data==='toc:live:1'&&e.page>=first))return false;
+  }
+  return true;
+ }catch{return false}
+}
 const indexKeys=new Set(['GYO_GENOGRAM','GYO_FILL_COLUMN','GYO_QORD','GYO_QANSWER','GYO_KWORD','GYO_SIZED','GYO_ROLE','GYO_TYPO','GYO_FONT','GYO_COLUMN_END','GYO_CELL','GYO_BLOCK','GYO_GAP','GYO_TEXT','GYO_TEXT2','GYO_SPARK_CELL','GYO_BOOKREF']);
-const globalKeys=new Set(['GYO_FOLIO','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_STYLE','GYO_SKIN','GYO_DESIGN','GYO_MASTER','GYO_FOOTER']);
+const globalKeys=new Set(['GYO_FOLIO','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_STYLE','GYO_SKIN','GYO_DESIGN','GYO_MASTER','GYO_FOOTER','GYO_NOTE']);
 // Keep all non-story objects in original order; replace old story records in-place,
 // append additional slots, remap known index metadata only when removal shifts indices.
 export function replaceStory(doc,old,newItems,plannedMeta){let ids=new Set(old.map(x=>x.i)),mapping=new Map(),items=[],targetIndexes=[],j=0;
