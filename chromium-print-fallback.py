@@ -12,6 +12,11 @@ with sync_playwright() as p:
   if not key or key in seen:continue
   ink=session.send("DOM.querySelector",{"nodeId":node,"selector":".baseline-ink"})["nodeId"]
   fonts=session.send("CSS.getPlatformFontsForNode",{"nodeId":ink or node})["fonts"]
+  # CDP reports no platform fonts on the enclosing SVG/object node, even
+  # when actual vector text is rendered. Inspect its text/span children.
+  if not fonts:
+   for child in session.send("DOM.querySelectorAll",{"nodeId":ink or node,"selector":"text,tspan,.rich-run"})["nodeIds"]:
+    fonts+=session.send("CSS.getPlatformFontsForNode",{"nodeId":child})["fonts"]
   if not fonts:continue
   seen.add(key)
   if not any(key in (norm(f.get("familyName","")),norm(f.get("postScriptName",""))) or (key=="pretendard" and f.get("isCustomFont") and norm(f.get("postScriptName","")) in {"pretendardregular","pretendardmedium","pretendardsemibold","pretendardbold"}) for f in fonts):

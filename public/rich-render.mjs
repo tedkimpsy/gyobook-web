@@ -1,6 +1,14 @@
 import {readRich,spans,PALETTE} from './rich-core.mjs';
 export function hasRich(doc,index){let m=doc.meta.objectMap.get(index);return !!(m?.has('GYO_TEXT')||m?.has('GYO_TEXT2'))}
 export const hasAnyRich=doc=>doc.meta.keyMap.has('GYO_TEXT')||doc.meta.keyMap.has('GYO_TEXT2');
+// Only require the base face in PDF preflight if a visible source character
+// actually uses it. Explicit run face metadata is checked independently.
+export function richUsesBaseFont(doc,index,baseFace){
+ if(!hasRich(doc,index))return true;
+ let m=readRich(doc,index),norm=x=>String(x||'').trim().toLowerCase(),base=norm(baseFace);
+ return spans(m).some(r=>m.text.slice(r.from,r.to).trim()&&(!r.face||norm(r.face)===base))
+}
+
 const color=n=>'#'+(n>>>0).toString(16).padStart(6,'0');
 const htmlEscape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function style(run,base,zoom=1,pt=false){

@@ -1,8 +1,20 @@
-# Gyobook Web / 교재공방 Web R0.4.36.1
+# Gyobook Web / 교재공방 Web R0.4.37
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
-## 최신 검토판 / Current stable review
+## 최신 안정판 / Current stable review
+
+**Web R0.4.37** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.37). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각각 22개 유지. Windows와 Linux에서 실제 편집·저장·PDF 검증한 범위의 개선판입니다.
+
+- 일반/혼합 서식 텍스트의 탭, 양방향 문자, 이모지 처리 및 입력·선택·클립보드 검증, 설치된 로컬 글꼴 적용 및 누락 글꼴 차단. 사용자 글꼴 rich 5쪽의 같은 렌더러 재투영 약 43.5M 픽셀 차이 0. 화면 확대와 PDF의 공통 좌표 계획을 사용합니다. 실제 모니터의 안티앨리어싱까지 동일하다는 뜻은 아닙니다.
+- 차트 K31 좁은 폭 125mm의 원형 연결 그림 범례: 21 라벨 × 5 확대율 위치 검증. 좁은 배치에서 표에 표시되는 연결 3/7을 명시하고 7개 연결의 데이터 및 그림은 유지. 130mm 이상에서는 7개 모두 오른쪽 표에 표시. 기존 42개 기본 차트의 CLI 상태와 SVG/오류 출력은 이전판과 바이트 동일(기존 K41 실패 상태도 동일). 프로젝트 자체 빌드 chart_cli.exe만 갱신; [source/binary provenance](chart-engine-provenance-37.json).
+- 가계도 7종 × 5 확대율의 모델 SVG 및 저장, 차트 실제 이동·크기 조절·Undo/Redo·재열기, 보호된 수식 위치 유지. 42개 차트 × 5 화면(210), 3,990개 라벨 검증.
+- **독립 Linux 게이트:** 원본 archive 908/908 SHA, 공통 C++ 엔진/Hunspell 실제 재빌드, 설치 글꼴 102 anchor/36 클릭, emoji 36/RTL 240/tab 264 검사, rich 6쪽 및 긴 문서5쪽 동일 렌더러 재투영 픽셀 차이0; 일반 smoke10쪽, 클리핑 복구3쪽, 워크북 역할 분리60쪽. 기존 학생용 PDF의 정답·해설 보호와 원문 보존 유지.
+- 115 기능군 검수는 [functional-spec-web-115.csv](functional-spec-web-115.csv)에 명시된 범위만 해당합니다. 모든 편집 조합, 전체 Mac 네이티브, 물리 프린터, 실제 DPI 및 입력장치의 검증을 완료했다는 의미가 아닙니다. 새 시험지 마법사 보완은 후속판 검증 중입니다.
+
+Run the existing Windows or Linux launcher using the installation steps below (including the optional source-built Hunspell probe and Typst for source/formula features). Existing smoke, body-clipping and workbook-role tests remain available under `qa/`; the ordinary PDF route does not require Typst. This source review repository is not the Electron runnable distribution.
+
+## 최신 검토판 / Previous stable review (R0.4.36.1)
 
 **Web R0.4.36.1** · [불변 소스 태그 / immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.36.1). 원본 GYO950+자산72(1,022개), native128/special14/counselling11과 임상 교정 파생22 및 원본22 SHA 유지. R0.4.36은 독립 Linux 검수에서 rich 텍스트 기준선이 −0.75pt 달라 공개하지 않았습니다. .36.1은 실제 `textRendering`을 복제해 공통 기준선을 측정하며 상수 위치 보정을 하지 않습니다.
 

@@ -111,10 +111,27 @@ inline bool circular(const Spec& input,const Graph& data,Frame f,Scene& s,Issue&
  }
  if(!std::isfinite(total)||total<=0.)return fail(err,L"연결 값의 합계가 표시할 수 있는 범위를 벗어났습니다.");
  for(const auto& name:g.names)labelW=std::max(labelW,textW(name,8.8));
- const bool side=f.w>=111.&&f.h>=35.;
+ bool side=f.w>=111.&&f.h>=35.;
  if(textW(input.yLabel,7.6)+9.>f.w)return fail(err,L"자료 출처를 한 줄에 맞게 줄이거나 차트 폭을 넓혀 주세요.");
  const double foot=input.yLabel.empty()?0.:5.6;
- const double tableWidth=side?std::clamp(std::max((labelW*.8+6.)/.33,f.w*.404),44.,std::min(90.,f.w*.48)):f.w;
+ double tableWidth=side?std::clamp(std::max((labelW*.8+6.)/.33,f.w*.404),44.,std::min(90.,f.w*.48)):f.w;
+ // Chord's side key can be narrower than the full-width stacked key,
+ // including when the chart itself is wider. Preserve the actual unit.
+ if(side&&chord&&!input.xLabel.empty()){
+  const auto compactHeading=std::wstring(L"이동량(")+input.xLabel+L")";
+  const double required=(textW(compactHeading,7.)+1.7)/.34;
+  if(required>tableWidth){
+   const double cap=std::min(90.,f.w*.48);
+   const double candidate=std::max(tableWidth,required+.1);
+   // The circle and node labels take priority over a cramped side key.
+   const double dw=f.w-candidate-6.;
+   const double fn=dw>=75.?8.8:7.6;
+   const double rad=(dw-2.*(labelW*fn/8.8+1.5)-11.)*.5;
+   if(candidate<=cap&&rad>=8.)tableWidth=candidate;
+   else{side=false;tableWidth=f.w;}
+  }
+ }
+
  const double rowH=side?std::clamp((f.h-foot-19.)/std::max(4,m),5.1,9.3):5.1;
  const bool key=side||f.h>=65.;
  const int capacity=key?std::max(0,int(((side?f.h-19.:f.h-50.)-foot)/rowH+.00001)):0;

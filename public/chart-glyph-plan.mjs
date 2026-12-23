@@ -26,3 +26,8 @@ export function resolveChartGlyphPlan(svg){
 export function chartGlyphPrintScript(){
  return "<script>const resolveChartGlyphPlan="+resolveChartGlyphPlan.toString()+";window.__gyoChartGlyphReady=Promise.all([document.fonts.load('400 12px GyoChartPretendard'),document.fonts.load('700 12px GyoChartPretendard')]).then(()=>document.fonts.ready).then(()=>{for(const svg of document.querySelectorAll('svg[data-gyo-chart-glyph]')){resolveChartGlyphPlan(svg);svg.dataset.gyoChartGlyph='ready'}return true});</script>";
 }
+
+// The source chart viewBox is already physical millimetres. Use a unit CSS
+// viewport plus the exact source affine, retaining the original viewBox clip.
+export function chartPhysicalViewport(viewBox,scale){let v=String(viewBox??'').trim().split(/[ ,]+/).map(Number);if(v.length!==4||v[0]!==0||v[1]!==0||!v.every(Number.isFinite)||!(v[2]>0&&v[3]>0&&scale>0))return null;return 'position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;transform:scale('+(v[2]*scale)+','+(v[3]*scale)+')'}
+export function chartPhysicalMarkup(svg,scale){let m=String(svg).match(/<svg\b[^>]*\bviewBox="([^"]+)"/),style=m&&chartPhysicalViewport(m[1],scale);return style?svg.replace('<svg ','<svg preserveAspectRatio="none" style="'+style+'" '):svg}
