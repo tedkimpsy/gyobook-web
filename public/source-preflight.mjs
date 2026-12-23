@@ -4,6 +4,11 @@ import {rasterSize} from './image-print-fit.mjs';
 import {applyAdaptive} from './korean-wrap.mjs';
 import {alignNativeBaseline} from './text-baseline.mjs';
 import {classifyExport} from './export-policy.mjs';
+import {bandsState,runningElements} from './running-bands.mjs';
+import {rawRows} from './raw-rows.mjs';
+import {projectNotes} from './notes.mjs';
+import {hasReferences,isTocMarker} from './reference-projection.mjs';
+import {linkManifest,tocProjection} from './reference-core.mjs';
 const PX=96/25.4;
 const defaultBlockers=new Set(['GYO_BOOKREF','GYO_DESIGN','GYO_TEXT','GYO_TEXT2','GYO_SPARK_CELL']);
 const hasExplicit=(d,i)=>!!itemMeta(d,i,'GYO_FONT');
@@ -41,5 +46,35 @@ export async function scanSource(d,{mode='proof',wrap='auto',unsupportedKeys=def
  }
  }finally{box.remove()}
  for(let p=0;p<d.pages;p++){if(!visible[p])add(-1,'empty','info','빈 페이지','의도한 빈 쪽인지 확인하세요.',p);let a=ink[p].sort((a,b)=>a.y-b.y),seen=new Set();for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length&&a[j].y<a[i].b-.40;j++){let x=a[i],y=a[j];if(x.i!==y.i&&Math.min(x.r,y.r)-Math.max(x.x,y.x)>.55&&Math.min(x.b,y.b)-Math.max(x.y,y.y)>.4&&!seen.has(y.i)){seen.add(y.i);add(y.i,'overlap','warn','글 겹침 의심','다른 문자 영역과 겹칩니다. 실제 출력에서 의도한 배치인지 확인하세요.');}}}
+ // Verify generated output components using the same read-only projections used by screen/PDF.
+ if(!policy.restricted){
+  if(hasReferences(d)){
+   try{let manifest=linkManifest(d),toc=tocProjection(d);if(manifest.references.length)add(-1,'references','info','연결된 그림·표 참조 '+manifest.references.length+'건','실제 출력 참조 대상이 확인되었습니다.');if(toc.sheets.length)add(-1,'toc','info','자동 목차 '+toc.sheets.length+'쪽','연결된 제목 '+manifest.toc.length+'건 · 출력 미리보기에서 확인하세요.')}
+   catch(e){add(-1,'references','block','목차·상호참조 출력 확인 필요',e.message==='Broken cross-reference'?'연결된 그림·표 캡션이 없습니다.':e.message)}
+  }
+  if(d.meta.keyMap.has('GYO_NOTE')){
+   try{let p=projectNotes(d,{wrap:rawRows}),n=p.index.order.length;
+    if(p.clash>=0)add(-1,'notes','block','각주 공간 부족','본문을 위로 옮기거나 미주로 바꾸세요.',p.clash);
+    if(p.limit)add(-1,'notes','block','주 전용 출력 페이지 한도 초과','주 내용 또는 문서 분량을 줄이세요.');
+    if(!p.limit&&p.clash<0)add(-1,'notes','info','각주·미주 '+n+'개 · 추가 출력 '+p.sheets.length+'쪽',p.continued?'일부 각주가 출력 끝에서 이어집니다. PDF 미리보기에서 확인하세요.':'본문 번호와 주 위치를 실제 출력 미리보기에서 확인하세요.');
+   }catch(e){add(-1,'notes','block','각주·미주 출력 확인 필요',e.message)}
+  }
+  let bands=null;try{bands=bandsState(d)}catch(e){add(-1,'bands','block','머리말·꼬리말 형식 확인 필요',e.message)}
+  if(bands&&(bands.folio||bands.masters.length||bands.footers.length||d.meta.keyMap.has('GYO_DESIGN'))){
+   let byPage=Array.from({length:d.pages},()=>[]);for(let [i,e] of d.items.entries())byPage[e.page].push({i,e});let count=0;
+   for(let pg=0;pg<d.pages;pg++){
+    if(signal?.aborted)throw new DOMException('검수 취소','AbortError');
+    if(pg%30===0)await new Promise(r=>setTimeout(r,0));
+    let generated;try{generated=runningElements(d,pg,bands)}catch(e){add(-1,'bands','block','머리말·꼬리말 출력 확인 필요',e.message,pg);continue}
+    count+=generated.filter(e=>e.kind===0&&e.text).length;
+    let {w,h}=dimensions(d,pg),folio=generated.find(e=>e.kind===0&&/^\d{2,4}$/.test(e.text)&&e.x===w-46&&e.y===h-15&&e.w===27&&e.h===5);
+    if(!folio)continue;
+    let hit=(x,y,r,b)=>Math.min(folio.x+folio.w,r)-Math.max(folio.x,x)>.01&&Math.min(folio.y+folio.h,b)-Math.max(folio.y,y)>.01,seen=new Set();
+    for(let a of ink[pg])if(hit(a.x,a.y,a.r,a.b)&&!seen.has(a.i)){seen.add(a.i);add(a.i,'folio-overlap','warn','자동 쪽 번호와 글 겹침 의심','인쇄 쪽 번호와 실제 글 위치를 확인하세요.')}
+    for(let {i,e} of byPage[pg])if(!seen.has(i)&&(e.kind===5||e.kind&&e.bg>=0)&&hit(e.x,e.y,e.x+e.w,e.y+e.h)){seen.add(i);add(i,'folio-overlap','warn','자동 쪽 번호와 그림·채움 겹침 의심','인쇄 쪽 번호와 개체 배치를 확인하세요.')}
+   }
+   if(count)add(-1,'bands','info','자동 쪽 번호·머리말·꼬리말 '+count+'개','실제 생성된 출력 구성입니다. 인쇄 미리보기에서 확인하세요.');
+  }
+ }
  return {issues,mode,limit,pages:d.pages,objects:d.items.length,roleRestricted:policy.restricted};
 }

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "177",
+    "sourceSha": "9b24c8cf9f5cc57baabfe1d76a7d05cedebd32ee7ce478d1e4e9c75eda4fa94d",
+    "sha": "15b2c9b3a6651abd211d021029d3ebbc1b14a71705053721417078eaed822191",
+    "sourceUnchanged": true,
+    "label": "좌석 번호 정렬 수정형",
+    "changes": [
+      {
+        "label": "①",
+        "oldX": 65.925,
+        "newX": 63.39,
+        "dx": -2.5349999999999966
+      },
+      {
+        "label": "②",
+        "oldX": 85.42500000000001,
+        "newX": 82.7925,
+        "dx": -2.6325000000000074
+      },
+      {
+        "label": "③",
+        "oldX": 102.0,
+        "newX": 103.17,
+        "dx": 1.1700000000000017
+      },
+      {
+        "label": "④",
+        "oldX": 119.55000000000001,
+        "newX": 122.7675,
+        "dx": 3.217499999999987
+      },
+      {
+        "label": "⑤",
+        "oldX": 138.075,
+        "newX": 142.26749999999998,
+        "dx": 4.1924999999999955
+      }
+    ],
+    "expectedTextUnchanged": true,
+    "binarySuffixExact": true,
+    "sourceImageExpectedSha": "133b1d9967e80e15a80672a6876e8228320545b061156c893f1d91aca99be930"
+  }
+]

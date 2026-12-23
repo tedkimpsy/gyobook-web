@@ -318,3 +318,7 @@ footer .page-view-controls{display:flex;align-items:center;gap:8px}footer .page-
 @media(min-width:901px){.score-shell .profile-editor-side{scrollbar-gutter:stable;scrollbar-width:auto;scrollbar-color:auto;padding-right:6px}.score-shell .profile-editor-side::-webkit-scrollbar{width:8px}.score-shell .profile-editor-side::-webkit-scrollbar-track{background:#f7faf8;border-radius:4px}.score-shell .profile-editor-side::-webkit-scrollbar-thumb{background:#a9bdb2;border-radius:4px}}
 
 .score-shell .profile-columns{position:relative}.score-scroll-rail{position:absolute;width:4px;background:#eef3f0;border-radius:2px;pointer-events:none;z-index:1}.score-scroll-rail>span{display:block;width:4px;background:#a9bdb2;border-radius:2px}.score-scroll-rail[hidden]{display:none}@media(min-width:901px) and (max-height:900px){.score-shell .profile-columns{max-height:min(calc(62vh - 42px),618px)}}
+
+/* Atomic ordinary-flow reflow: keep the previous committed layout visible and identify it explicitly. */
+body.flow-reflow-visible #status{background:#e7f0eb;border-radius:5px;padding:2px 7px;white-space:nowrap}
+body.flow-reflow-visible #status{color:#2e655a;font-weight:600}

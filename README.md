@@ -1,8 +1,19 @@
-# Gyobook Web / 교재공방 Web R0.4.52.1
+# Gyobook Web / 교재공방 Web R0.4.53
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.53** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.53). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 유지. 별도 개선본32(이전31+신규1).
+- 대형문서 첫 입력 반응: 순수 일반 단일 story의 실제 첫 paint 이후 cooperative private reflow, atomic 최신 commit, 이전 화면 유지. 실제 입력90/8 workflow와 interrupted recovery, queued Save/history/rapid input/IME/scroll/navigation/Escape/cross-page selection, source/caret exact. Windows 81p first visible rAF p50/p95 11.3/15.2ms, delayed indicator1/30, rare ack11.1ms, rapid1.61–19.93ms; 전체 commit6.55s. Full source3 hash identical,243p prior native/PDF exact 및 final source SHA exact. 물리60fps나 전체 reflow 단축 보장하지 않음.
+- 전체 검수: 자동 쪽 번호와 글/이미지/채움 충돌 누락 수정, 공통 PDF projection의 머리말/꼬리말/각주/미주/TOC/참조 read-only 검사. 실제 lowPPI101.6 mixed, valid refs/notes/bands, TOC4 headings, manual folio no false positive. 실제6 UI/source Cancel exact, PDF1+1+3+5p, invalid broken refs/footer HTTP400, native strict4/4.
+- 선택적 개선본177: 원본 이미지 위 번호5 anchor 조정, 동일 원본 이미지 SHA, 실제 preview/append/save/reopen/PDF4p 독립 후보 pixel0, 원본3쪽 pixel0, 변경 번호 strip만. 기존 사용자 문서 자동 변경 없음.
+- 가계도 native actual workflow10/10, standard/simple 대표12 states, catalogue 관계/기호/건강77/77 source/native exact, native GED exports2. 임상30 원본 full cell2796 (eligible2208), native 5915 field records exact 및 실제 시각 검사.
+- R0.4.52 미공개, .52.1의 deterministic 선택형 Typst source-only metrics와 일반 PDF 경로 유지. 115개 엄격 수용 기준78 verified / 35 verified_limited /2 partial ([matrix](functional-spec-web-115.csv)). 구현률이 아닙니다. 실제 macOS·물리 모니터/IME 후보창/용지 출력 별도.
+
+Independent Linux final gate passed on exact 989-member source: normal90 actual inputs and three document source bytes exact, 8 atomic workflows and interrupted recovery restored caret337, actual first visible 81p p50/p95 10.7/18.4ms under concurrent load (full wall19.487s, indicator17 transitions; no speed guarantee or physical monitor claim), actual B14 six workflows, valid PDF/invalid guards, standard/simple advanced genograms, seat177 and X22 540/540, deterministic rich12 and prior baseline/role/clip safety. Windows public staged baseline4/10p and historic clip400/repaired3p4,420/source exact. Earlier .52.1 engine and optional Typst source preserved.
+
+## 이전 버전 / Previous stable review (R0.4.52.1)
 
 **Web R0.4.52.1** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.52.1). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 유지. 별도 개선본31(이전28+신규3).
 - **선택형 편집 가능한 Typst 원고:** native 차트42×색/흑백84 실제 원고 ZIP 컴파일. 원본 .social 자료 정확 보존, 전체84 텍스트 exact·PDF raster 이미지0, 5,106 editable Typst 벡터/텍스트 primitives, 실제 PDF3,404 vector objects. 휴대용 글꼴 원본 native70/84 300DPI pixel0; K14–19 총12건 이전 의도된 축/외곽선 수정, K36 색/흑백2건은 Windows native Gulim의 ∝ 대비 Typst 기본 대체글꼴 차이. 명시적 시스템 글꼴 선택과 로컬 Gulim 확인 후 actual 두 건 native pixel0; 독점 글꼴 파일 복사 없음, 기본 휴대용 유지. 설치 글꼴 없으면 차단/휴대용 안내. 일반 PDF 경로와 별도.
