@@ -23,13 +23,23 @@ export async function makeRecovery(host){
  }
  async function reset(next=null){generation++;clearTimeout(timer);await queue.catch(()=>{});try{if(hasDraft)await deleteDraft(id)}catch(e){error(e)};source=next;lastSignature='';hasDraft=false}
  async function orphans(){let active=new Set((await navigator.locks.query()).held.map(x=>x.name));return (await recoveryList()).filter(r=>r.id!==id&&!active.has('gyobook-recovery-'+r.id)).sort((a,b)=>b.when-a.when)}
- async function restore(r){
-  // Read and validate before deleting orphan. Replacing current document requires explicit host confirmation.
-  if(!await host.restore(r))return false;
-  await reset(r.source??null);await capture();if(hasDraft)await deleteDraft(r.id);return hasDraft;
+ async function claim(r,action){
+  if(r.id===id)return false;
+  return navigator.locks.request('gyobook-recovery-'+r.id,{ifAvailable:true},async lock=>{
+   if(!lock){host.warn('다른 창에서 사용 중인 복구 사본입니다.');return false}
+   const fresh=(await recoveryList()).find(x=>indexedDB.cmp(x.id,r.id)===0);
+   if(!fresh||!Object.is(fresh.when,r.when)){host.warn('복구 사본이 변경되었습니다. 목록을 다시 열어 주세요.');return false}
+   return action(fresh);
+  });
  }
+ async function restore(r){return claim(r,async fresh=>{
+  // Retain the orphan and current manuscript on any validation or restore failure.
+  if(!await host.restore(fresh))return false;
+  await reset(fresh.source??null);await capture();if(hasDraft)await deleteDraft(fresh.id);return hasDraft;
+ })}
+ async function discard(r){return claim(r,async fresh=>{await deleteDraft(fresh.id);return true})}
  async function downloaded(){clearTimeout(timer);await capture(generation,true)}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')capture()});setInterval(()=>capture(),5000);
  async function clearPending(){if(!host.snapshot())await reset(source);else schedule()}
- return {schedule,capture,reset,orphans,restore,downloaded,clearPending,discard:deleteDraft};
+ return {schedule,capture,reset,orphans,restore,downloaded,clearPending,discard};
 }

@@ -1,8 +1,20 @@
-# Gyobook Web / 교재공방 Web R0.4.53
+# Gyobook Web / 교재공방 Web R0.4.54
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.54** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.54). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22, 별도 개선본32 유지. 원본 사용자 문서 자동 변경 없음.
+- 자동 복구 원고 보호: 기존 stale/corrupt pending shape가 복구 오류에도 현재 문서를 바꾸던 실제 P1 수정. 6 malformed/stale record 비활성+명시적 삭제, 현재 name/hash/history 정확. 다른 실제 탭 lock 사본 목록 제외 및 stale list 뒤 lock 획득 시 복구·삭제 거부. 유효 최신 pending 일반/주석 story 실제 복구/저장 native strict2, 주석 metadata/geometry exact. Explicit decline source exact.
+- 왼쪽 탐색: native 목차 rail과 쪽/블록 세 탭. 실제 mouse/Arrow/Enter 및 명령28062 쓰기→목차/자유→쪽, 보호 교사 문서는 숫자 쪽만 보여줌, source/hash exact. 실제 property13pt/1.8/history, native table apply/edit/cancel/history/reopen/PDF4p, JS0.
+- 보고서71/73/74/75/76/77 ×3폭18 실제: 내측 invalid overflow여도 outer Apply 활성, 77 late-rAF focus 가로채기 실제 오류 수정. invalid disabled, cancel/source/valid/history/reopen/native18p269 records exact0 & PDF.
+- Uniform styled sole story role1 implicit/4/5 실제90 key source/caret exact. Windows first rAF p50/p95 4.2/14.3,7.6/16.1,6.3/15.4ms, indicator0/30 각각; rapid/UndoRedo/paste50p caret56/217 scroll0; 실제 interrupted recovery caret6773 exact, native strict5/PDF232p211,656 nonspace ordered exact. 14 foreign/malformed/protected guards 유지. Notes/refs/rich/linked/foreign 구조 미확장. 전면 reflow 및 물리60fps 보장 아님.
+- 차트 대표 K01/28/33/34/42 실제 invalid/cancel/data/흑백/크기/선/direction/history/reopen/PDF, 실제 방향9. 원본 차트 source 및 engine SHA 유지.
+- 115개 엄격 수용 기준79 verified /34 verified_limited /2 partial ([matrix](functional-spec-web-115.csv)); 구현률이 아닙니다. 물리 macOS·모니터/IME 후보창/용지 출력, worst full reflow 별도. X05/X29 partial 유지. .55 추가 후보는 미포함.
+
+Independent Linux final: normalized actual .53 source → .54 role1/4/5 all three GYO byte exact. Separately importing the original Windows synthetic source retains its prior prefix intentionally (rather than recalculating upstream geometry as earlier .53 did); all 264 actual PDF pages have exact ordered source text, and prior 66 pages / 574,420,968 RGB pixel positions at 300 DPI are identical. This is not a claim that all imported raw .53/.54 geometry or bytes are identical. X22 540/540, rich12 native same-engine pixels0, recovery/outline/report18 and baseline gates pass. Windows staged smoke verified before release. No physical device/print trial.
+
+## 이전 버전 / Previous stable review (R0.4.53)
 
 **Web R0.4.53** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.53). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 유지. 별도 개선본32(이전31+신규1).
 - 대형문서 첫 입력 반응: 순수 일반 단일 story의 실제 첫 paint 이후 cooperative private reflow, atomic 최신 commit, 이전 화면 유지. 실제 입력90/8 workflow와 interrupted recovery, queued Save/history/rapid input/IME/scroll/navigation/Escape/cross-page selection, source/caret exact. Windows 81p first visible rAF p50/p95 11.3/15.2ms, delayed indicator1/30, rare ack11.1ms, rapid1.61–19.93ms; 전체 commit6.55s. Full source3 hash identical,243p prior native/PDF exact 및 final source SHA exact. 물리60fps나 전체 reflow 단축 보장하지 않음.

@@ -1,7 +1,7 @@
 import {noteStoryInfo,validateNoteText} from './note-story-editor.mjs';
 import {validateStoryLinks,safeLinkCut} from './story-links.mjs';
 import {applyAdaptive,nativeBoundary,plainGraphemeSafe} from './korean-wrap.mjs';
-import {layout,dimensions,makeItem,itemFont,nativeTypo,itemMeta,itemBlock,selectivePlainModel,tailInfo,appendItem,newGroup,remapIndexedRecord} from './gyo.mjs';
+import {layout,dimensions,makeItem,itemFont,nativeTypo,itemMeta,itemBlock,selectivePlainModel,tailInfo,appendItem,newGroup,remapIndexedRecord,Scanner} from './gyo.mjs';
 import {baselineOffset,alignPlainNativeRows} from './text-baseline.mjs';
 import {makeNativeRichMeter} from './native-rich-height.mjs';
 import {footnoteReservation} from './notes.mjs';
@@ -248,8 +248,16 @@ export function reflowStory(doc,id,text,caret,affinity='forward',mode='auto'){
 // measured normally; never regenerate already laid-out, untouched pages.
 // Scope excludes linked objects, notes, styling, grids and protected roles.
 // Any old unsafe frame remains subject to the ordinary PDF preflight.
+// Only uniform, fully inherited ordinary paragraph roles using the bundled
+// face qualify. Rich/protected/linked/foreign objects remain excluded.
+function uniformStyledFlow(doc,a){if(a.length<80||!doc.meta.keyMap.has('GYO_SKIN')||[...doc.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO','GYO_SKIN','GYO_ROLE','GYO_FONT'].includes(k)))return false;
+ try{let roles=doc.meta.keyMap.get('GYO_ROLE')||[],fonts=doc.meta.keyMap.get('GYO_FONT')||[],role=roles.length?itemMeta(doc,a[0].i,'GYO_ROLE')?.trim().split(/\s+/)[2]:'1';if(!/^[145]$/.test(role||'')||roles.length!==0&&roles.length!==a.length||fonts.length!==0&&fonts.length!==a.length)return false;
+ let rules=new Map();for(let line of doc.meta.keyMap.get('GYO_SKIN')){let s=new Scanner(line);s.token();let id=s.number(),pt=s.number(),step=s.number(),fg=s.number(),bold=s.number(),face=s.q();if(!Number.isInteger(id)||id<1||id>8||rules.has(id)||pt<6||pt>48||step<1.05||step>3||!Number.isInteger(fg)||fg<0||fg>0xffffff||![0,1].includes(bold)||face.length>96||s.s.slice(s.p).trim())return false;rules.set(id,{pt,step,fg,bold,face})}
+ let rule=rules.get(+role);if(!rule||rule.face!==''&&rule.face!=='Pretendard')return false;return a.every(({i,e})=>{let m=doc.meta.objectMap.get(i),font=itemMeta(doc,i,'GYO_FONT');return e.kind===0&&!e.group&&!e.type&&e.idx===-3&&e.pt===rule.pt&&e.step===rule.step&&e.bold===rule.bold&&[...(m?.keys()??[])].every(k=>k==='GYO_ROLE'||k==='GYO_FONT')&&(roles.length?itemMeta(doc,i,'GYO_ROLE')?.trim()===('GYO_ROLE '+i+' '+role):!itemMeta(doc,i,'GYO_ROLE'))&&itemFont(doc,i)==='Pretendard'&&(rule.face?font?.trim()===('GYO_FONT '+i+' "Pretendard"'):!font)})&&canFlow(doc,a[0].e.data)
+ }catch{return false}
+}
 function plainEditStart(doc,a,i,mode,deletePrevious){
- let at=a.findIndex(x=>x.i===i);if(mode!=='auto'||a.length<4||at<0||doc.items.length!==a.length||doc.images.length||[...doc.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO'].includes(k)))return -1;
+ let at=a.findIndex(x=>x.i===i);if(mode!=='auto'||a.length<4||at<0||doc.items.length!==a.length||doc.images.length||[...doc.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO'].includes(k))&&!uniformStyledFlow(doc,a))return -1;
  let m=readDocumentMeta(doc),frameOrder=-1,first=a[0].e,style=['pt','step','bold','align','fg','bg','stroke','idx'];
  if(m.layout.regions.length||m.layout.columns<1||a.some(({e})=>e.kind||e.type||e.group||e.data!==first.data||!e.text||style.some(k=>e[k]!==first[k])))return -1;
  for(let j=0;j<a.length;j++){let e=a[j].e,f=pageFrames(m,e.page),k=f.findIndex(x=>Math.abs(x.x-e.x)<.0001&&Math.abs(x.w-e.w)<.0001&&e.y>=x.y-.0001&&e.y+e.h<=x.b+.0001);
