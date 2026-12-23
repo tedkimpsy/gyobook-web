@@ -1,8 +1,8 @@
 import {noteStoryInfo,validateNoteText} from './note-story-editor.mjs';
 import {validateStoryLinks,safeLinkCut} from './story-links.mjs';
 import {applyAdaptive,nativeBoundary,plainGraphemeSafe} from './korean-wrap.mjs';
-import {layout,dimensions,makeItem,itemFont,nativeTypo} from './gyo.mjs';
-import {baselineOffset} from './text-baseline.mjs';
+import {layout,dimensions,makeItem,itemFont,nativeTypo,itemMeta,itemBlock,selectivePlainModel} from './gyo.mjs';
+import {baselineOffset,alignPlainNativeRows} from './text-baseline.mjs';
 import {makeNativeRichMeter} from './native-rich-height.mjs';
 import {readDocumentMeta} from './document-meta.mjs';
 import {pageFrames,pageSlots,canMixedFlow,replaceStory} from './mixed-flow.mjs';
@@ -19,7 +19,17 @@ export function clearFlowMetrics(){measureCache.clear();measuredChars=0}
 if(typeof document!=='undefined'&&document.fonts){for(let event of ['loading','loadingdone','loadingerror'])document.fonts.addEventListener(event,clearFlowMetrics)}
 function metrics(doc,e,index,mode='auto'){let p=null,family=itemFont(doc,index),role=Number(doc.meta.objectMap.get(index)?.get('GYO_ROLE')?.trim().split(/\s+/)[2]||1),skin=(doc.meta.keyMap.get('GYO_SKIN')||[]).some(line=>Number(line.trim().split(/\s+/)[1])===role),ty=nativeTypo(doc,index,e),precision=getComputedStyle(document.getElementById('paper')||document.body).textRendering,styleKey=JSON.stringify([family,e.w,e.pt,e.bold,e.step,mode,skin,ty.weight,ty.tracking,precision]);const create=()=>{p=document.createElement('div');Object.assign(p.style,{position:'fixed',left:'-10000px',top:0,visibility:'hidden',width:e.w*96/25.4+'px',fontFamily:'"'+family+'",Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:ty.weight,letterSpacing:ty.tracking,textRendering:precision,lineHeight:String(e.step),whiteSpace:'pre-wrap',tabSize:'48px',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});document.body.append(p)};return {height:(t,adapt=false,limit=Infinity)=>{let key=t.length<=32000&&document.fonts?.status!=='loading'?styleKey+(adapt?'A':'R')+t:null;if(key!==null&&measureCache.has(key)){let v=measureCache.get(key);measureCache.delete(key);measureCache.set(key,v);return v}if(!p)create();p.style.wordBreak='keep-all';p.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';if(adapt)applyAdaptive(p,p.textContent,e.w,mode);let v=Math.max(p.scrollHeight,p.getBoundingClientRect().height)+Math.max(0,baselineOffset(p));if(v>limit)return v;v=Math.max(v,makeNativeRichMeter(t,[],e,family,!!doc.meta.objectMap.get(index)?.get('GYO_KWORD'),{integerAdvances:'upper',weight:ty.weight,tracking:ty.tracking}).height(0,t.length,e.w)*96/25.4);if(key!==null){measureCache.set(key,v);measuredChars+=key.length;while(measureCache.size>MAX_MEASURE_ENTRIES||measuredChars>MAX_MEASURE_CHARS){let k=measureCache.keys().next().value;measuredChars-=k.length;measureCache.delete(k)}}return v},close:()=>p?.remove()}}
 
-export function flowOverflow(doc,mode='auto'){let result=[];for(let [i,e]of doc.items.entries()){let id=storyId(e);if(!id||!e.text||doc.meta.objectMap.get(i)?.has('GYO_TEXT')||doc.meta.objectMap.get(i)?.has('GYO_TEXT2'))continue;let m=metrics(doc,e,i,mode);try{let actual=m.height(e.text,true)*25.4/96;if(actual>e.h+.1)result.push({i,id,page:e.page,actual,stored:e.h})}finally{m.close()}}return result}
+// Placement uses a conservative native upper meter. Portable output preflight instead
+// may accept the exact same canonical plain SVG projection that the portable exporter
+// actually paints, only when all source characters and physical ink fit are proven.
+// Never reinterpret a fallback, protected, explicit-font or unsupported object this way.
+function portablePlainFlowFits(doc,e,i,mode){
+ if(!storyId(e)||e.kind!==0||e.type||e.group||Math.abs(itemBlock(doc,i))!==0||itemFont(doc,i)!=='Pretendard'||itemMeta(doc,i,'GYO_FONT')||!plainGraphemeSafe(e.text)||e.text.split(/\r?\n/).some(t=>/^https?:\/\//i.test(t.trim())))return false;
+ const ty=nativeTypo(doc,i,e),p=document.createElement('div');Object.assign(p.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',width:e.w*96/25.4+'px',height:e.h*96/25.4+'px',fontFamily:'Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:ty.weight,letterSpacing:ty.tracking,lineHeight:String(e.step),textAlign:['left','center','right'][e.align]||'left',textRendering:'geometricPrecision',whiteSpace:'pre-wrap',tabSize:'48px',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});
+ p.textContent=e.text;p.dataset.canonicalPlain=JSON.stringify({screen:false,x:e.x,y:e.y,w:e.w,h:e.h,pt:e.pt,step:e.step,outputShift:0,selective:selectivePlainModel(doc,i),explicitFont:null});document.body.append(p);
+ try{applyAdaptive(p,e.text,e.w,mode);return alignPlainNativeRows(p)&&p.dataset.nativePlainRows!==undefined&&p.textContent===e.text}catch{return false}finally{p.remove()}
+}
+export function flowOverflow(doc,mode='auto',portable=false){let result=[];for(let [i,e]of doc.items.entries()){let id=storyId(e);if(!id||!e.text||doc.meta.objectMap.get(i)?.has('GYO_TEXT')||doc.meta.objectMap.get(i)?.has('GYO_TEXT2'))continue;let m=metrics(doc,e,i,mode);try{let actual=m.height(e.text,true)*25.4/96;if(actual>e.h+.1&&!(portable&&portablePlainFlowFits(doc,e,i,mode)))result.push({i,id,page:e.page,actual,stored:e.h})}finally{m.close()}}return result}
 function split(text,maxHeight,measure){
  if(measure(text)<=maxHeight)return text.length;
  const boundaries=graphemeEnds(text);let lo=0,hi=boundaries.length-1;while(lo<hi){let m=Math.ceil((lo+hi)/2);if(measure(text.slice(0,boundaries[m]))<=maxHeight)lo=m;else hi=m-1}

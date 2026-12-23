@@ -1,8 +1,20 @@
-# Gyobook Web / 교재공방 Web R0.4.40
+# Gyobook Web / 교재공방 Web R0.4.41
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.41** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.41). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각22개 유지. 원본 Windows R54.5와 사용자 GYO는 수정하지 않았습니다.
+- **직접 편집:** 글자 크기 4–100pt, 행간 .8–4, 증가/감소 .5pt/.05, 문단 간격0/12.34/30mm, invalid31, 초기화 및 취소·Undo/Redo. 고정 텍스트 높이 맞춤 및 다른 개체 충돌 차단, native 4 cases18 source/geometry fields. 그룹 내부 구성요소 전환 시 미확정 텍스트/수치 보존, 원본 수동 그룹 이미지/글자/도형 범위, 특수 블록 보호. 실제 2/5개 그룹 및 native3; path 편집점 frame 밖 이동/숫자 오류 차단, curve/add/delete/history·native16.
+- **비동기 승인과 취소:** 차트 Apply 직후 validation 도중 Cancel하면 늦은 서버 콜백이 다시 삽입하던 문제 해결. 실제 1,200ms 지연, Cancel→다른 모달→이전 결과 후 현재 모달 유지/원본 byte exact. 정상 Apply/Undo/PDF. 수정이 시작된 atomic Apply는 처리 중 닫기/취소/Escape 잠금, 오류 후 복원. 시험지 invalid/Cancel 및 정상 적용, 미저장 문서 선택, 모달 drag viewport. 개별 PDF 출력 취소는 유지합니다. 일부 짧은 모달의 Tab 경계에서 브라우저 기본 포커스 순환이 BODY를 잠시 경유하는 현상은 별도 .42 검증에서 보완할 예정이며, 모든 접근성 조합 통과를 주장하지 않습니다.
+- **보기/미리보기:** 세로/가로×75/100/150/200, 원점/20mm grid/중앙선/여백/쓰기·자유·맞쪽·맞춤, GYO bytes exact, 보기 보조 도구 on/off PDF10쪽87,033,480픽셀 차이0. 문서 기본 디자인 헤더/꼬리말(개별 쪽 override) preview 390/768/1024/1440, 세 theme/기본 reset, native PDF 동일.
+- **그림 주석:** Typst 없이도 실제 원본 이미지와 편집 가능한 주석의 공통 PDF preview. 너비172/82mm preview/PDF 2,823,495픽셀 차이0, 새 삽입/수정, 부족 공간 명시/새 페이지 선택, 파일 읽기 중 Apply 차단, 최신 파일만 사용, native T20 기존 anchor 복원/다른24개 source object 보존, Undo/Redo/재열기.
+- **출력 사전 검사:** 이전 .39/.40 Linux 정상3쪽 rich 문서의 GUI false-positive clipping 보완. 정상 actual UI3쪽과 기존 direct PDF 26,110,044픽셀 차이0; 실제 오래된 clipping source page1/2는 계속 GUI 차단·direct400, 취소 원본 byte exact. 갤러리200 actual UI 선택/검색/source/native strict200, 일부 portable PDF 장기 검수 별도 및 보호 S08 기대대로 차단.
+- 115개 인수 기준 상태는 49 verified / 25 verified_limited / 41 partial. 기능 구현율이 아니며 [functional-spec-web-115.csv](functional-spec-web-115.csv) 참고. 실제 Mac/모니터/물리 IME/종이 인쇄 및 모든 복합 편집 조합을 검증했다고 주장하지 않습니다.
+
+Run the existing Windows or Linux launcher using the installation and Hunspell build instructions below. Optional Typst formula/source features have separate dependencies; ordinary PDF output does not require Typst. This is public QA-review source, not the Electron runtime distribution.
+
+## 이전 버전 / Previous stable review (R0.4.40)
 
 **Web R0.4.40** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.40). 원본 GYO 950종 + 자산 72개(1,022개 SHA 유지), native 128, special 14, 상담 11, 임상 원본/교정본 각22개 유지. 원본 R54.5와 사용자 기존 GYO는 수정하지 않습니다.
 - **쪽 보기:** 표지 오른쪽 단독, 이후 2–3쪽 맞쪽 묶음, 마지막 여백, 별도 여러 쪽 보기/썸네일 키보드 이동, 실제 혼합 A4 10쪽·50/100/150/200% 12 caret/selection·크기 전환 및 scroll. 같은 엔진 화면 projection PDF10쪽87,033,480픽셀 차이0. 원본 native35개·10쪽 검사.
