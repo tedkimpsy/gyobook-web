@@ -1,6 +1,10 @@
-# Gyobook Web / 교재공방 Web R0.4.57.1
+# Gyobook Web / 교재공방 Web R0.4.57.2
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
+
+## R0.4.57.2 (2026-12-24 KST)
+
+The runtime review badge now displays its actual release version. No document, renderer, layout, template, asset, or feature code has changed from R0.4.57.1.
 
 ## R0.4.57.1 reference and final software QA (2026-12-24 KST)
 
