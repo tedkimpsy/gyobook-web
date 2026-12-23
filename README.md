@@ -1,8 +1,21 @@
-# Gyobook Web / 교재공방 Web R0.4.46
+# Gyobook Web / 교재공방 Web R0.4.47
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.47** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.47). 원본 GYO950/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본·교정본 각22. 기존 R54.5 및 사용자 원본 문서는 자동 변경하지 않습니다.
+- **시험지:** 일반 문서 prefix에 긴 Q41/Q45 문항, 1·2단 기존 문서 보존, 문제/정답/해설 global0/1/2×local0/1/2, 교사 prefix 표시/숨김 및 4 역할 PDF·해설 쪽번호. Native source strict와29개 비정상·보호 경로 차단. 순수 Q41 재검증, 학생/교사/정답 이전 픽셀 동일. 시험지 내부 교사 전용 쪽 보호.
+- **수식:** 원본 native parser 대조82,468 입력 수용/오류/Typst 출력 불일치0; BMP65,536 변수 문자 집합 비교, guided Greek 대·변형. 실제26 수식7p native/PDF. 무한대 글리프 시각 폭 보정은 .48 별도 범위.
+- **편집 기록:** 실제 문단/개체/표/시험지/마법사 각10회, 50 Undo+50 Redo 모든 중간 GYO exact; 재열기와 복원PDF8p 69,626,784 pixels0 @300DPI, native10. 콜아웃 7preset×3형21 실제 입력·수정·invalid·Cancel/UndoRedo·재열기/native21, stroke 기본값 정규화 외 geometry/source/meta exact 및 PDF 내용 텍스트 동일.
+- **예제/서식:** 원본 SHA+ID+기존 이름 일치한 추가11 표시명 교정, 검색/preview/취소, 누적46. 전체323 actual 예제 GUI·원본/native 및 Web 4p씩 PDF·개별 시각 검수, worksheet61 실제 수정/native/Web PDF. 원본 유산 디자인 자체와 기능 결함 구분/자동 변경 없음. H3/H4/글머리/자동 번호 preview390/1440 및 slash/전체명령16 actual.
+- **PDF 미리보기:** 혼합 방향10쪽 선택1–4 탐색/확대·저장4p 34,813,392 pixels0, 범위2–3 재실행·Cancel/source exact. 물리 출력 별도.
+- **S02 누락 교정:** archive224 원본52문자 중 ‘할까?’ PDF 누락. Native idx−1 단일 고정 행의 실제 글꼴 폭이 물리 frame보다 클 때만 원본 native와 같은 수평 맞춤; 원본 GYO/14pt/172.2mm frame/행 위치 보존. actual direct/append×auto/keep/adaptive6 전체 문자열, 대표14 자료56페이지 기존 PDF pixel0, 해당 문장46,528 픽셀 교정, 기존3페이지 unchanged.
+- 1268/1268 no-op browser 및 parser GYO exact 유지. 115개 기준: 71 verified / 31 verified_limited / 13 partial ([matrix](functional-spec-web-115.csv)). 실제 Mac/물리 모니터·IME/60fps/종이 인쇄 및 모든 복합 조판 검증 완료를 주장하지 않습니다.
+
+**Independent Linux final gate:** exact934 source entries and canonical1,022 hashes. Core smoke10p, clip3p historic400/repaired4,420, workbook60p, chart42, preflight3p, restore7. S02 direct3+append3 full native character/source SHA exact, three actual screen modes single row and same physical baseline origin [53.859375,130.4375]pt as PDF (delta0/0; native ink endpoint comparison remains separate), unchanged save. Archive alias46, preview16 and Cancel actual; formula26 actual7p; mixed exam five outputs and 3×3 role matrix, all29 guards; 50 edits +50 Undo +50 Redo across five categories each intermediate exact, restored8p raster exact and reopen. Windows staging smoke10p and clipping3p exact. No physical paper.
+
+## 이전 버전 / Previous stable review (R0.4.46)
 
 **Web R0.4.46** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.46). 원본 GYO950/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본·교정본 각22. 기존 R54.5와 사용자 원본 문서를 변경하지 않습니다.
 - **시작 화면:** feature/chart 503·빈 데이터·느린 정상·누락 글꼴, 실제 5 DPR ×30조건. 실패 시 편집기 부분 화면을 노출하지 않고 한국어 재시도, 성공 시 전체 편집기. Windows native/portable/unavailable 구분 추가4조건, 물리 모니터가 아닌 브라우저 에뮬레이션.

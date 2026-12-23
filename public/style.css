@@ -307,3 +307,5 @@ footer .page-view-controls{display:flex;align-items:center;gap:8px}footer .page-
 .flow-cross-selected{outline:1px solid #6b9dc4!important;background-color:rgba(86,150,207,.13)!important}
 
 .flow-cross-partial{outline:1px dashed #6b9dc4!important}
+
+.exam-teacher-badge{font-size:10px;font-weight:600;color:#766239;border:1px solid #dfd3b9;border-radius:4px;padding:2px 4px;margin-left:auto;white-space:nowrap}

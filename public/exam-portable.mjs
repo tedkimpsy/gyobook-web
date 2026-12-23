@@ -1,5 +1,5 @@
 import {blank,makeItem,openGyo,serializeGyo,itemBlock,itemMeta,layout} from './gyo.mjs';
-import {examShadow,examOptions,modeOf,teacher} from './exam-layout.mjs';
+import {examShadow,examOptions,modeOf,teacher,splitExam,combineExam} from './exam-layout.mjs';
 const mm=25.4/72,pad=2.5,gap=10*1.7*mm,assert=(x,m)=>{if(!x)throw Error(m)};
 const clone=e=>makeItem({...e,raw:undefined,original:undefined});
 export const lineHeight=(e,n)=>(1.1+Math.max(0,n-1)*e.step)*e.pt*mm;
@@ -49,7 +49,7 @@ export function examHeadings(opts,page,measure){
  assert(need(title,measure)<=title.h+.01&&(!meta.text||need(meta,measure)<=meta.h+.01),'시험지 제목 또는 설명이 머리말 영역을 벗어났습니다.');
  return [...(meta.text?[meta]:[]),title,makeItem({page,kind:3,x:14,y:25.4,w:182,h:0,stroke:.7,fg:0x222426})]
 }
-export function layoutPortableExam(d,opts,measure){
+export function layoutPortableExam(d,opts,measure){let b=splitExam(d);if(b.extra)return combineExam(b.prefix,layoutPortableExam(b.suffix,opts,measure),b.opts.start,b.teacherPages,b.opts.placement,b.folio);
  examShadow(d,{draft:true});assert([1,2].includes(opts.columns)&&typeof opts.title==='string'&&opts.title.trim()&&opts.title.length<=68&&typeof opts.metadata==='string'&&opts.metadata.length<=110&&!/[\x00-\x1f\x7f]/.test(opts.title+opts.metadata),'시험지 설정 오류');
  examHeadings(opts,0,measure);let out=blank();out.pages=1;out.tail='\nGYO_FOLIO 1\nGYO_EXAM '+opts.columns+' '+JSON.stringify(opts.title)+' '+JSON.stringify(opts.metadata)+'\nGYO_LAYOUT 14 14 30.5 22 6 8 '+opts.columns+'\n';
  let col=0,pg=0,y=30.5,width=opts.columns===1?182:87,group=0;
@@ -63,7 +63,16 @@ export function layoutPortableExam(d,opts,measure){
  }
  let result=openGyo(serializeGyo(out));examShadow(result);return result
 }
-export function projectPortableExam(d,mode,measure){
+export function projectPortableExam(d,mode,measure,sourceOffset=0){
+ let bundle=splitExam(d);if(bundle.extra){
+  if(mode==='key'||!bundle.opts.start){let out=projectPortableExam(bundle.suffix,mode,measure,bundle.opts.start);if(bundle.opts.start&&!bundle.folio){out.tail=out.tail.replace('GYO_FOLIO 1\n','');return openGyo(serializeGyo(out))}return out;}
+  for(let e of bundle.prefix)assert(!e.text||need(e,measure)<=e.h+.001,'시험지 앞 일반 쪽의 텍스트 높이를 확인하세요.');let keep=[],map=new Map();for(let pg=0;pg<bundle.opts.start;pg++)if(!((mode==='student'||mode==='document'&&bundle.opts.placement===2)&&bundle.teacherPages.get(pg))){map.set(pg,keep.length);keep.push(pg)}
+  let out=projectPortableExam(bundle.suffix,mode,measure,keep.length);let result=blank();result.pages=keep.length+out.pages;result.tail='\n'+(bundle.folio?'GYO_FOLIO 1\n':'')+'GYO_LAYOUT 19 19 25 25 4 8 1\n';
+  result.items=[...bundle.prefix.filter(e=>map.has(e.page)).map(e=>makeItem({...e,page:map.get(e.page),raw:undefined,original:undefined})),...out.items.map(e=>makeItem({...e,page:e.page+keep.length,raw:undefined,original:undefined}))];
+  for(let i=0;i<out.pages;i++){let l=layout(out,i);result.tail+='GYO_SHEET '+(i+keep.length)+' '+[l.left,l.right,l.top,l.bottom,l.gap,l.gutter,l.columns].join(' ')+'\n'}
+  return openGyo(serializeGyo(result))
+ }
+
  assert(['student','teacher','key','document'].includes(mode),'시험지 출력 형식 오류');examShadow(d);
  let opts=examOptions(d),gs=groups(d),out=blank(),body=mode!=='key',start=body?d.pages:0;
  out.pages=start;out.tail='\nGYO_FOLIO 1\nGYO_LAYOUT '+(body?'14 14 30.5 22 6 8 '+opts.columns:'20 20 25 23 6 8 1')+'\n';
@@ -93,7 +102,7 @@ export function projectPortableExam(d,mode,measure){
  function next(){pg=out.pages++;assert(out.pages<=2000,'정답지 쪽수 한도');if(body)out.tail+='GYO_SHEET '+pg+' 20 20 25 23 6 8 1\n';y=25;place(text(pg===start?'정답과 해설':'정답과 해설 (계속)',17,1));y+=7}
  function flowText(e,label){let rows=lines(e,measure),heading=text(label,10,1);if(y+need(heading,measure)+lineHeight(e,1)+3>274)next();let first=pg;place(heading);let row=0;while(row<rows.length){let count=0;while(row+count<rows.length&&y+lineHeight(e,count+1)+.8<=274)count++;if(!count){next();place(text(label+' (계속)',10,1));continue}let f=makeItem({...e,text:rows.slice(row,row+count).join('\n')});assert(y+need(f,measure)+.5<=274.005,'정답·해설 줄배치 실패');place(f);row+=count;if(row<rows.length){next();place(text(label+' (계속)',10,1))}}return first}
  next();
- for(let g of keys){let title=g.stem.text.split(/\r?\n/)[0],heading=text(g.ordinal+'. '+title+'  ('+(g.page+1)+'쪽)',11.5,1),copy=role=>{let x=g.parts.find(e=>e.idx===role);return makeItem({...text(x.text),bold:x.bold,fg:x.fg})},answer=copy(613),explain=copy(615),ah=text('정답',10,1),eh=text('해설',10,1);
+ for(let g of keys){let title=g.stem.text.split(/\r?\n/)[0],heading=text(g.ordinal+'. '+title+'  ('+(g.page+sourceOffset+1)+'쪽)',11.5,1),copy=role=>{let x=g.parts.find(e=>e.idx===role);return makeItem({...text(x.text),bold:x.bold,fg:x.fg})},answer=copy(613),explain=copy(615),ah=text('정답',10,1),eh=text('해설',10,1);
   if(boxes)for(let e of [answer,explain,ah,eh]){e.x+=3;e.w-=6}
   let all=[heading,ah,answer,eh,explain].reduce((s,e)=>s+need(e,measure),boxes?23:16),want=all<=227?all:need(heading,measure)+need(ah,measure)+lineHeight(answer,1)+4;
   if(y+want>274)next();assert(y+need(heading,measure)+.5<=274,'문항 제목이 너무 깁니다.');place(heading);y+=2;
@@ -101,6 +110,6 @@ export function projectPortableExam(d,mode,measure){
   else{flowText(answer,'정답');y+=2;explainPage=flowText(explain,'해설');y+=6}
   if(!refs.has(g.page))refs.set(g.page,[]);refs.get(g.page).push([g.ordinal,explainPage,pg])
  }
- if(body)for(let [page,x] of refs){let note=makeItem({page,x:14,w:182,h:0,y:0,pt:9,step:1.5,align:2,fg:0x37645b,text:x.map(([n,a,b])=>n+'번 해설 '+(a+1)+(a===b?'':'–'+(b+1))+'쪽').join('   ·   ')});note.h=need(note,measure)+.5;note.y=275-note.h;if(note.y>=30.5&&!out.items.some(e=>e.page===page&&e.y+e.h>note.y-1&&e.y<276&&e.w>0))push(note)}
+ if(body)for(let [page,x] of refs){let note=makeItem({page,x:14,w:182,h:0,y:0,pt:9,step:1.5,align:2,fg:0x37645b,text:x.map(([n,a,b])=>n+'번 해설 '+(a+1+sourceOffset)+(a===b?'':'–'+(b+1+sourceOffset))+'쪽').join('   ·   ')});note.h=need(note,measure)+.5;note.y=275-note.h;if(note.y>=30.5&&!out.items.some(e=>e.page===page&&e.y+e.h>note.y-1&&e.y<276&&e.w>0))push(note)}
  return openGyo(serializeGyo(out))
 }
