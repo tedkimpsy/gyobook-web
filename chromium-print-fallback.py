@@ -24,4 +24,11 @@ with sync_playwright() as p:
  overflow=page.evaluate(r'''()=>Array.from(document.querySelectorAll('[data-flow-story]')).flatMap(n=>{let box=n.getBoundingClientRect(),ink=n.querySelector('.baseline-ink')||n,w=document.createTreeWalker(ink,NodeFilter.SHOW_TEXT),t,bottom=-Infinity;while(t=w.nextNode()){let a=t.data.search(/\S/u),b=t.data.replace(/\s+$/u,'').length;if(a<0||b<=a)continue;let r=document.createRange();r.setStart(t,a);r.setEnd(t,b);for(let q of r.getClientRects())bottom=Math.max(bottom,q.bottom)}return bottom>box.bottom+.25?[{page:n.dataset.flowStory,overflow:Math.round((bottom-box.bottom)*100)/100}]:[]})''')
  if overflow:
   print("Flow clipped: "+",".join(str(x["page"])+"p" for x in overflow),file=sys.stderr);b.close();sys.exit(3)
+ if page.locator('[data-wisc-cell]').count():
+  helper=(pathlib.Path(__file__).parent/'public'/'wisc-cell-fit.mjs').read_text(encoding='utf8')
+  helper=re.sub(r'^import .*?;\s*', '', helper, flags=re.M)
+  helper=re.sub(r'^export ', '', helper, flags=re.M)
+  bad=page.evaluate('()=>{'+helper+";return Array.from(document.querySelectorAll('[data-wisc-cell]')).filter(n=>!wiscOneLine(n.dataset.wiscValue,Number(n.dataset.wiscWidth),getComputedStyle(n))).map(n=>n.dataset.wiscCell)}")
+  if bad:
+   print("WISC clipped: "+",".join(bad),file=sys.stderr);b.close();sys.exit(4)
  page.pdf(path=str(out),print_background=True,prefer_css_page_size=True,display_header_footer=False);b.close()

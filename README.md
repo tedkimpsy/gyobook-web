@@ -1,8 +1,20 @@
-# Gyobook Web / 교재공방 Web R0.4.54
+# Gyobook Web / 교재공방 Web R0.4.55
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.55** — [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.55). Canonical GYO950/assets72 SHA1,022, native128, special14/counsel11/clinical22, refined32 unchanged. No automatic conversion of original template or GYO.
+
+- 임상 WISC T53/T54/TB53/TB54 과다 셀 문구의 실제 PDF 잘림 방지: 실제 측정 영역을 넘는 입력은 행/필드 경고 및 초과 차단, 자동 축소/기하 변경 없음. 합성 232 valid fields, valid prior PDF34,813,392 RGB pixels0 at300DPI, source/history/reopen exact. 과거 잘린 원고는 원형 보존, export/API400, 짧게 정리한 뒤 성공. Native original untouched.
+- 일반 고정 본문 write/free 172/82/33mm, explicit LF, Korean/Latin 1–4줄: 실제 18 PDF pages 300DPI pixel0, source/glyph plans exact, GYO_SIZED h34 유지, 13pt fit/20pt collision block. Caret/Escape.
+- ReportList73 주요 특징 우클릭, 전용 근거 추가/삭제, selected-row 뒤 추가, 키보드 Arrow/Enter/ShiftF10, 새 셀의 실제 focus, title disabled, 보호/공간 guard 및 UndoRedo/reopen, native strict3 documents 18 fields, PDF2.
+- 실제 23p 중간 story 30회 first rAF controlled Windows p50/p95 6.8/15.1ms, source/caret exact; prior .54 commands7 exact, queued CtrlS / simulated CDP IME exact; threshold8, native6 and portable138p216,745 chars exact. Imported shifted prefix retained and forged clipping guard400, nonuniform synchronous23p exact. Physical IME, monitor, paper, whole suffix calculation are not measured speed guarantees.
+- 기능 점검표115: 80 verified / 33 verified_limited / 2 partial; no claim native desktop/Mac physical input/output parity. [Acceptance matrix](functional-spec-web-115.csv).
+  
+Independent Linux exact final: medium30 source/caret/model bytes exact, first rAF p50/p95 8.1/14.4ms (tested configuration; not a speed guarantee), seven user commands baseline SHA exact and queued Save/simulated composition pass; write/free nine cases each 300DPI identical, WISC232 + preflight8, contextual report editing, baseline10p/historic 400 / repaired 4420 exact/workbook60p/chart42/restore7, X22 540/540 and rich12 exact all pass. Windows staged smoke verified before publication.
+
+## 이전 안정판 / Previous stable review (R0.4.54)
 
 **Web R0.4.54** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.54). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22, 별도 개선본32 유지. 원본 사용자 문서 자동 변경 없음.
 - 자동 복구 원고 보호: 기존 stale/corrupt pending shape가 복구 오류에도 현재 문서를 바꾸던 실제 P1 수정. 6 malformed/stale record 비활성+명시적 삭제, 현재 name/hash/history 정확. 다른 실제 탭 lock 사본 목록 제외 및 stale list 뒤 lock 획득 시 복구·삭제 거부. 유효 최신 pending 일반/주석 story 실제 복구/저장 native strict2, 주석 metadata/geometry exact. Explicit decline source exact.

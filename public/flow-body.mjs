@@ -124,7 +124,7 @@ function reflowStoryCore(...args){let g=reflowStorySteps(...args),r;while(!(r=g.
 // until the host explicitly adopts a complete result for its current revision.
 export function createAtomicFlowTask(original,i,value,caret,mode='auto'){
  let id=storyId(original.items[i]),a=id?storyItems(original,id):[],start=plainEditStart(original,a,i,mode,false);
- if(start<0||a.length<80||a.length-start<12||!plainGraphemeSafe(value)||!a.every(x=>plainGraphemeSafe(x.e.text)))return null;
+ if(start<0||a.length-start<12||!plainGraphemeSafe(value)||!a.every(x=>plainGraphemeSafe(x.e.text)))return null;
  let doc=cloneLinkedFlow(original),full='',before=0;for(let {e,i:j}of a){if(j===i){before=full.length;full+=value}else full+=e.text}
  let epoch=flowFontEpoch,g=reflowStorySteps(doc,id,full,before+caret,'forward',mode,()=>false,start,true,true),cancelled=false,complete=false;
  return {original,doc,value,before,id,advance(maxSlots=Infinity,budget=Infinity){if(cancelled)throw Error('flow-task-cancelled');if(flowFontEpoch!==epoch)throw Error('flow-font-change');let t=performance.now(),r,n=0;do{r=g.next();if(r.value?.completed!==undefined)n++;if(r.done){complete=true;return {done:true,result:r.value,doc}}}while(n<maxSlots&&performance.now()-t<budget);return {done:false,progress:r.value}},
