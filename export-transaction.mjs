@@ -4,12 +4,22 @@ const validPdf=b=>Buffer.isBuffer(b)&&b.length>=32&&b.subarray(0,5).toString()==
 export function pythonPath(env=process.env){return env.GYO_PYTHON||(process.platform==='win32'?'python':'python3')}
 export function jobMode(env=process.env){let mode=env.GYO_JOB_MODE||'portable';if(!['portable','native'].includes(mode))throw Error('Unsupported job mode');if(mode==='native'&&(process.platform!=='win32'||!fs.existsSync(path.join(root,'job-supervisor.exe'))))throw Error('Native Windows job helper unavailable');return mode}
 let capabilityCache=null;
-export function portableCapabilities(env=process.env){let py=pythonPath(env),config=[py,env.GYO_CHROME||'',env.GYO_JOB_MODE||'portable',env.PLAYWRIGHT_BROWSERS_PATH||''].join('|');if(capabilityCache?.config===config)return capabilityCache.value;let r=spawnSync(py,[path.join(root,'runtime-probe.py')],{encoding:'utf8',timeout:15000,windowsHide:true,env});let value;try{value=JSON.parse(r.stdout);if(r.status!==0)value.ok=false}catch{value={ok:false,error:'Python/Playwright runtime unavailable'}};capabilityCache={config,value};return value}
-async function removePrivate(dir){for(let i=0;i<12;i++){try{await fsp.rm(dir,{recursive:true,force:true});return}catch(e){if(i===11)throw Error('PDF 임시 파일 정리에 실패했습니다.');await sleep(100*(i+1))}}}
+export function portableCapabilities(env=process.env){
+ const py=pythonPath(env),config=JSON.stringify([py,env.GYO_CHROME||'',env.GYO_JOB_MODE||'portable',env.PLAYWRIGHT_BROWSERS_PATH||'']);
+ const previous=capabilityCache?.config===config?capabilityCache:null;
+ if(previous&&(previous.value.ok||Date.now()<previous.retryAt))return previous.value;
+ const r=spawnSync(py,[path.join(root,'runtime-probe.py')],{encoding:'utf8',timeout:15000,windowsHide:true,env});let value;
+ try{value=JSON.parse(r.stdout);if(!value||typeof value.ok!=='boolean')throw Error();if(r.status!==0)value.ok=false}
+ catch{value={ok:false,reason:r.error?.code==='ETIMEDOUT'?'timeout':'unavailable',error:'Python/Playwright runtime unavailable'}}
+ // A busy system or a newly installed runtime should recover without a server restart.
+ const failures=value.ok?0:Math.min((previous?.failures||0)+1,5);
+ capabilityCache={config,value,failures,retryAt:value.ok?0:Date.now()+Math.min(60000,5000*2**(failures-1))};return value;
+}
+import {removePrivate} from './export-cleanup.mjs';
 async function runEmergency(py,supervisor,state){return await new Promise(resolve=>{let p=spawn(py,[supervisor,'--emergency',state],{stdio:'ignore',windowsHide:true});p.once('error',()=>resolve(false));p.once('close',code=>resolve(code===0))})}
 export async function executeExport({worker,request,signal,timeoutMs=240000,tempBase=os.tmpdir(),env={},maxBytes=256*1024*1024}){
  if(signal?.aborted)throw aborted();const merged={...process.env,...env},mode=jobMode(merged),py=pythonPath(merged),supervisor=path.join(root,'portable-supervisor.py');
- let caps=mode==='portable'?portableCapabilities(merged):null;if(mode==='portable'&&!caps.ok)throw Error('PDF 출력 엔진 구성 요소가 설치되지 않았습니다.');if(caps){merged.GYO_CHROME=caps.browser;merged.GYO_PRINT_BROWSER='playwright'}let node=merged.GYO_NODE||process.execPath;
+ let caps=mode==='portable'?portableCapabilities(merged):null;if(mode==='portable'&&!caps.ok)throw Error(caps.reason==='timeout'?'PDF 출력 엔진 확인 시간이 초과됐습니다. 잠시 후 다시 시도하세요.':'PDF 출력에 필요한 Python·Playwright·Chromium과 설치 경로를 확인하세요.');if(caps){merged.GYO_CHROME=caps.browser;merged.GYO_PRINT_BROWSER='playwright'}let node=merged.GYO_NODE||process.execPath;
  let dir=await fsp.mkdtemp(path.join(tempBase,'gyobook-export-')),timer=null,watchdog=null,stop=null,cleanup=true;
  try{
   const tmp=path.join(dir,'temp');await fsp.mkdir(tmp);const out=path.join(dir,'result.bin'),errFile=path.join(dir,'error.txt'),cancelFile=path.join(dir,'cancel'),state=path.join(dir,'supervisor-state.json');

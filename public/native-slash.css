@@ -23,3 +23,13 @@
  .gy-native-slash .native-slash-more{flex:none}
  .gy-native-slash .native-slash-more[hidden]{display:block!important;visibility:hidden;pointer-events:none}
 }
+
+/* Mobile previews have different intrinsic heights. Reserve their own row so pointer/keyboard targets stay still without disabling scrolling. */
+@media(max-width:620px){
+ .gy-native-slash{height:min(472px,calc(100dvh - 24px));box-sizing:border-box}
+ .gy-native-slash .native-slash-content{flex:1 1 auto;min-height:0}
+ .gy-native-slash .native-slash-list{flex:1 1 0;min-height:0;max-height:none}
+ .gy-native-slash .native-slash-preview{flex:0 0 min(98px,21dvh);min-height:0;max-height:none;box-sizing:border-box}
+ .gy-native-slash .native-slash-more{flex:none}
+ .gy-native-slash .native-slash-more[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+}

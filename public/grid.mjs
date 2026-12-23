@@ -1,3 +1,6 @@
+import {captionPair} from './flow-attachments.mjs';
+import {tailInfo} from './gyo.mjs';
+import {readReferences,renumberReferences} from './reference-core.mjs';
 // R54.5 page_layout.h + GridRegions / GridCanvas geometry.
 // Physical millimeters; preview always copies prior layout; mutation on apply only.
 import {frames,validateLayout,readDocumentMeta,serializeDocumentMeta} from './document-meta.mjs';
@@ -78,6 +81,19 @@ function sameNotes(before,after){assert(JSON.stringify(before)===JSON.stringify(
 export function noteFloor(doc,m,page,layout,wrap){let refs=indexNotes(doc,m).order.filter(r=>r.page===page&&!r.end);if(!refs.length)return Infinity;assert(typeof wrap==='function','각주 실측 줄배치 필요');let W=dims(layout).w,H=dims(layout).h,w=W-layout.left-layout.right,bottom=Math.min(H-layout.bottom,m.folio?H-16.5:Infinity)-2;let measure=(text,pt=9)=>{let e=makeItem({page,x:layout.left,y:0,w,pt,step:1.42,text}),rows=wrap(e,-1,doc);assert(Array.isArray(rows)&&rows.join('')===text.replace(/[\r\n]/g,''),'각주 줄배치 원문 불일치');return (1.1+Math.max(0,rows.length-1)*e.step)*pt*25.4/72+.3};let total=refs.reduce((a,r)=>a+measure(r.number+'.  '+r.body),0)+1.8*Math.max(0,refs.length-1),cap=Math.max(22,(bottom-layout.top)*.28),hint=measure('각주가 문서 끝에서 이어집니다.',8)+1.8;let reserve=Math.min(total,cap);if(total>cap)reserve=Math.max(hint+4.1,reserve);return bottom-4.1-reserve-8;}
 function validatePinnedNotes(doc,wrap){if(!doc.meta.keyMap.has('GYO_NOTE'))return;let p=projectNotes(doc,{wrap});assert(p.clash<0,'각주 영역과 고정 개체가 겹칩니다. 원본 위치를 유지하므로 구획을 조정하세요.');assert(!p.limit,'각주 출력 페이지 한도');}
 export function applyGrid(source,page,layout,{wrap,isFlow,measurePair,reflow}={}){
+ // The only detachable metadata here is an actual native figure caption whose
+ // positive key belongs to an explicit two-member image group. Never strip a
+ // connected reference, protected note, exam, free caption or unrelated field.
+ if(source.meta.keyMap.has('GYO_BOOKREF')){
+  const refs=readReferences(source).refs,bindings=[];let valid=refs.size>0;
+  for(const [idx,r]of refs){const pair=captionPair(source,idx);if(!pair||pair.caption!==idx||r.links.size||r.id<=0){valid=false;break}const e=source.items[idx],im=source.items[pair.image];bindings.push({group:e.group,id:r.id,stamp:[e.page,e.x,e.y,e.w,e.h,e.text,im.page,im.x,im.y,im.w,im.h,im.data]})}
+  if(valid&&source.items.some(e=>gridStoryId(e))&&new Set(source.items.map(gridStoryId).filter(Boolean)).size===1){
+   const tmp=openGyo(serializeGyo(source));tmp.tail=tmp.tail.split('\n').filter(l=>!/^\s*GYO_BOOKREF(?:\s|$)/.test(l)).join('\n');tmp.meta=tailInfo(tmp.tail);
+   const next=applyGrid(tmp,page,layout,{wrap,isFlow,measurePair,reflow});
+   for(const b of bindings){const g=next.items.map((e,i)=>({e,i})).filter(x=>x.e.group===b.group);const cap=g.find(x=>x.e.kind===0),pic=g.find(x=>x.e.kind===5);assert(g.length===2&&cap&&pic,'그림과 캡션 연결을 보존할 수 없습니다.');const e=cap.e,im=pic.e;assert(JSON.stringify([e.page,e.x,e.y,e.w,e.h,e.text,im.page,im.x,im.y,im.w,im.h,im.data])===JSON.stringify(b.stamp),'고정 그림 또는 캡션 위치가 달라졌습니다.');next.tail+='\nGYO_BOOKREF '+cap.i+' '+b.id+' 0\n'}
+   next.meta=tailInfo(next.tail);const result=renumberReferences(next);for(const [idx,r]of readReferences(result).refs)assert(!!captionPair(result,idx)&&bindings.some(b=>b.id===r.id),'캡션 연결을 보존할 수 없습니다.');return result;
+  }
+ }
  const gen=populatedMixed(source,page);if(gen&&typeof measurePair==='function'){const f=frames(layout),rr=regions(layout),same=rr.length===gen.rows.length&&rr.every((r,j)=>r.weights.length===gen.rows[j].cells.length);let rows=gen.rows;if(!same){rows=rr.map(r=>({cells:r.weights.map(()=>[]),weights:r.weights.slice(),gutter:r.gutter,want:0}));let k=0,y=f[0].y;for(let i of gen.rows.flatMap(r=>r.cells.flat())){while(k<f.length){let q=f[k],u=gen.units.get(i),h=u.body?measurePair({...source.items[i],w:q.w}):Math.max(.25,u.box.h);if((u.body||u.box.w+.5<=q.w)&&Number.isFinite(h)&&h>0&&y+h<=q.b-.3){rows[q.r].cells[q.c].push(i);y+=h+layout.gap;break}k++;if(k<f.length)y=f[k].y}assert(k<f.length,'원래 크기를 유지하며 새 구역에 배치할 공간이 부족합니다.')}}return layoutPopulatedMixed(source,page,gen,rows,clone(layout),measurePair,false)}
  const mix=mixedSideInfo(source,page);if(mix&&mix.mode==='pair'&&typeof measurePair==='function')return layoutMixed(source,page,mix,clone(layout),mix.bodyFirst,frames(layout).length===1,measurePair,false);
   const populated=multiRows(source,page);if(populated&&typeof measurePair==='function'){const f=frames(layout),rr=regions(layout),same=rr.length===populated.rows.length&&rr.every((r,j)=>r.weights.length===populated.rows[j].cells.length);let rows=populated.rows;if(!same){rows=rr.map(r=>({cells:r.weights.map(()=>[]),weights:r.weights.slice(),gutter:r.gutter,want:0}));let k=0,y=f[0].y;for(let i of populated.rows.flatMap(r=>r.cells.flat())){while(k<f.length){let q=f[k],h=measurePair({...source.items[i],w:q.w});assert(Number.isFinite(h)&&h>0,'본문 높이 측정이 필요합니다.');if(y+h<=q.b-.3){rows[q.r].cells[q.c].push(i);y+=h+layout.gap;break}k++;if(k<f.length)y=f[k].y}assert(k<f.length,'본문 전체를 새 단에 배치할 공간이 부족합니다. 구역 크기를 조정하세요.')}}return layoutMulti(source,page,populated,rows,clone(layout),measurePair,false)}

@@ -5,6 +5,24 @@ import {openGyo,blank,makeItem,serializeGyo,itemBlock,itemMeta,layout,dimensions
 const validCounts={41:[11],42:[8],43:[7],44:[7],45:[11],46:[10],130:[24],131:[34],132:[17],133:[29,23],134:[29,22],135:[25],136:[26],137:[26],138:[23],139:[18]};
 const allowed=new Set(['GYO_FOLIO','GYO_EXAM','GYO_LAYOUT','GYO_BLOCK','GYO_QANSWER']);
 const q=JSON.stringify;
+// Q42's stored O/X responses are not user-editable labels. The leading circle
+// can look identical to the answer O. Render only the exact fixed choice slots
+// with a square; never rewrite the source or other user text.
+export function examChoiceText(e,block){return Math.abs(block)===42&&e.kind===0&&e.idx===0&&e.data==='textbook:block:1'?e.text.replace(/^○([ \t]+[OX])$/,'□$1'):e.text}
+// Only the fixed two Q42 answer slots have no user-managed positional meaning.
+// Keep them a readable pair in both column widths; the physical source geometry
+// remains untouched and arbitrary content, user-edited labels and other
+// templates are never moved. The narrower hit area avoids overlapping choices.
+const q42Choice=(e,block)=>Math.abs(block)===42&&e.kind===0&&e.idx===0&&e.align===0&&e.data==='textbook:block:1'?/^[○□][ \t]+([OX])$/.exec(e.text)?.[1]:undefined;
+export function examChoicePosition(d,i,e=d.items[i]){
+ let choice=q42Choice(e,itemBlock(d,i));if(!choice||!e.group||e.w<12)return e;
+ let mate=d.items.find((a,j)=>a.page===e.page&&a.group===e.group&&a.w>=12&&Math.abs(a.y-e.y)<.01&&q42Choice(a,itemBlock(d,j))===(choice==='O'?'X':'O'));
+ if(!mate)return e;let left=choice==='O'?e:mate,right=choice==='X'?e:mate;if(right.x-left.x<=28.001)return e;
+ return {...e,x:choice==='X'?left.x+28:left.x,w:Math.min(e.w,24)};
+}
+export function examChoiceProjection(bytes){let d=openGyo(bytes),changed=false;
+ const edits=d.items.map((e,i)=>{let q=examChoicePosition(d,i,e);return {text:examChoiceText(e,itemBlock(d,i)),x:q.x,w:q.w}});
+ for(let [i,e] of d.items.entries()){let q=edits[i];if(q.text!==e.text||q.x!==e.x||q.w!==e.w){Object.assign(e,q);changed=true}}return changed?serializeGyo(d):bytes}
 function fail(m){throw Error('시험지 분리 검증 중지: '+m)}
 export function project(input){
  const d=openGyo(input);if(d.images.length||d.meta.rows.some(r=>!allowed.has(r.k)))fail('지원하지 않는 메타데이터/이미지');
@@ -39,7 +57,7 @@ export function project(input){
  }
  list.sort((a,b)=>a.p-b.p||a.col-b.col||a.y-b.y||a.x-b.x);
  if(!list.length)fail('문항 없음');
- const s=blank();s.pages=d.pages;s.tail='\nGYO_FOLIO 1\n';s.items=d.items.filter(e=>!(e.idx>=611&&e.idx<=615)&&e.idx!==620).map(e=>makeItem({...e,raw:undefined,original:undefined,data:'',group:0,idx:0,type:0}));
+ const s=blank();s.pages=d.pages;s.tail='\nGYO_FOLIO 1\n';s.items=d.items.map((e,i)=>({e,i})).filter(({e})=>!(e.idx>=611&&e.idx<=615)&&e.idx!==620).map(({e,i})=>makeItem({...examChoicePosition(d,i,e),text:examChoiceText(e,itemBlock(d,i)),raw:undefined,original:undefined,data:'',group:0,idx:0,type:0}));
  for(let p=0;p<d.pages;p++){
    s.items.push(makeItem({page:p,x:14,y:7.7,w:182,h:4.15,pt:8.7,step:1.2,fg:0x49545c,text:sub}),makeItem({page:p,x:14,y:13.5,w:182,h:9,pt:17.3,step:1.2,bold:1,text:title}),makeItem({page:p,kind:3,x:14,y:25.4,w:182,h:0,stroke:.7,fg:0x222426}),makeItem({page:p,x:14,y:282,w:182,h:5,pt:9,align:1,text:String(p+1)}));
  }

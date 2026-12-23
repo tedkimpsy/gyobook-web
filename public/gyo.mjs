@@ -33,7 +33,7 @@ export function tailInfo(tail){
  }
  return meta;
 }
-export function layout(doc,pg){let sheet=doc.meta.sheet.get(pg);if(sheet)return sheet;let start=doc.meta.keyMap.get('GYO_EXAM_START')?.[0]?.trim().match(/^GYO_EXAM_START (\d+)$/),exam=doc.meta.keyMap.get('GYO_EXAM')?.[0]?.trim().match(/^GYO_EXAM ([12]) /);if(start&&exam&&+start[1]>0&&pg>=+start[1])return {left:14,right:14,top:30.5,bottom:22,gap:6,gutter:8,columns:+exam[1],landscape:false};return doc.meta.layout||{left:19,right:19,top:25,bottom:25,gap:4,gutter:8,columns:1,landscape:false}}
+export function layout(doc,pg){let sheet=doc.meta.sheet.get(pg);if(sheet)return sheet;let start=doc.meta.keyMap.get('GYO_EXAM_START')?.[0]?.trim().match(/^GYO_EXAM_START (\d+)$/),exam=doc.meta.keyMap.get('GYO_EXAM')?.[0]?.trim().match(/^GYO_EXAM ([12]) /);if(exam&&(doc.meta.keyMap.get('GYO_TEACHER_PAGE')??[]).some(r=>new RegExp('^GYO_TEACHER_PAGE '+pg+' [01]$').test(r.trim())))return {left:19,right:19,top:25,bottom:25,gap:4,gutter:8,columns:1,landscape:false};if(start&&exam&&+start[1]>0&&pg>=+start[1])return {left:14,right:14,top:30.5,bottom:22,gap:6,gutter:8,columns:+exam[1],landscape:false};return doc.meta.layout||{left:19,right:19,top:25,bottom:25,gap:4,gutter:8,columns:1,landscape:false}}
 export function dimensions(doc,pg){return layout(doc,pg).landscape?{w:297,h:210}:{w:210,h:297}}
 export function itemMeta(doc,i,k){return doc.meta.objectMap.get(i)?.get(k)}
 export function itemFont(doc,i){const line=itemMeta(doc,i,'GYO_FONT');if(!line)return 'Pretendard';try{let s=new Scanner(line);s.token();s.number();return s.q().replace(/^Pretendard(?: .*)?$/,'Pretendard')}catch{return 'Pretendard'}}

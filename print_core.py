@@ -88,7 +88,10 @@ def watermark(p,text,opacity,font):
  if not text:return
  require(isinstance(text,str) and len(text)<=64 and not any(ord(c)<32 or ord(c)==127 for c in text),"워터마크는 64자 이하로 입력하세요.")
  require(number(opacity,5,35),"워터마크 불투명도는 5~35%로 설정하세요.")
- if any(ord(c)>127 for c in text): require(font,"워터마크에 사용할 글꼴을 선택하세요. 한글이 포함된 글꼴 파일(TTF, OTF, TTC)이 필요합니다.")
+ if not font and any(ord(c)>127 for c in text):
+  bundled=pathlib.Path(__file__).resolve().parent/"fonts"/"Pretendard-Regular.otf"
+  require(bundled.is_file(),"워터마크에 사용할 한글 글꼴을 선택하세요.")
+  font=bundled
  f=fitz.Font(fontfile=str(font)) if font else fitz.Font("hebo")
  require(all(f.has_glyph(ord(c)) for c in text),"선택한 글꼴에 워터마크의 일부 문자가 없습니다. 다른 글꼴을 선택하세요.")
  size=min(46,p.rect.width*.8/max(.1,f.text_length(text,fontsize=1)));require(size>=10,"워터마크가 너무 깁니다. 문구를 줄여 주세요.")

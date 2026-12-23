@@ -1,5 +1,7 @@
 import {blank,makeItem,openGyo,serializeGyo,itemBlock,itemMeta,layout} from './gyo.mjs';
-import {examShadow,examOptions,modeOf,teacher,splitExam,combineExam} from './exam-layout.mjs';
+import {assembleExam} from './exam-interleaves.mjs';
+import {examChoiceText,examChoicePosition} from './exam.mjs';
+import {mixedExamParts,examShadow,examOptions,modeOf,teacher,splitExam,combineExam} from './exam-layout.mjs';
 const mm=25.4/72,pad=2.5,gap=10*1.7*mm,assert=(x,m)=>{if(!x)throw Error(m)};
 const clone=e=>makeItem({...e,raw:undefined,original:undefined});
 export const lineHeight=(e,n)=>(1.1+Math.max(0,n-1)*e.step)*e.pt*mm;
@@ -49,7 +51,7 @@ export function examHeadings(opts,page,measure){
  assert(need(title,measure)<=title.h+.01&&(!meta.text||need(meta,measure)<=meta.h+.01),'시험지 제목 또는 설명이 머리말 영역을 벗어났습니다.');
  return [...(meta.text?[meta]:[]),title,makeItem({page,kind:3,x:14,y:25.4,w:182,h:0,stroke:.7,fg:0x222426})]
 }
-export function layoutPortableExam(d,opts,measure){let b=splitExam(d);if(b.extra)return combineExam(b.prefix,layoutPortableExam(b.suffix,opts,measure),b.opts.start,b.teacherPages,b.opts.placement,b.folio);
+export function layoutPortableExam(d,opts,measure){let m=mixedExamParts(d);if(m){examShadow(d,{draft:true});let n=assembleExam(m.seq.map(b=>b.pages?{doc:layoutPortableExam(m.slice(b.pages),opts,measure)}:b),{...opts,placement:m.opts.placement},m.folio);examShadow(n);return n}let b=splitExam(d);if(b.extra)return combineExam(b.prefix,layoutPortableExam(b.suffix,opts,measure),b.opts.start,b.teacherPages,b.opts.placement,b.folio);
  examShadow(d,{draft:true});assert([1,2].includes(opts.columns)&&typeof opts.title==='string'&&opts.title.trim()&&opts.title.length<=68&&typeof opts.metadata==='string'&&opts.metadata.length<=110&&!/[\x00-\x1f\x7f]/.test(opts.title+opts.metadata),'시험지 설정 오류');
  examHeadings(opts,0,measure);let out=blank();out.pages=1;out.tail='\nGYO_FOLIO 1\nGYO_EXAM '+opts.columns+' '+JSON.stringify(opts.title)+' '+JSON.stringify(opts.metadata)+'\nGYO_LAYOUT 14 14 30.5 22 6 8 '+opts.columns+'\n';
  let col=0,pg=0,y=30.5,width=opts.columns===1?182:87,group=0;
@@ -64,8 +66,17 @@ export function layoutPortableExam(d,opts,measure){let b=splitExam(d);if(b.extra
  let result=openGyo(serializeGyo(out));examShadow(result);return result
 }
 export function projectPortableExam(d,mode,measure,sourceOffset=0){
+ const m=mixedExamParts(d);if(m){examShadow(d);let pp=new Map(),ordinary=new Map(m.seq.filter(b=>!b.pages).map(b=>[b.pg,b])),kid=mode==='student'||mode==='key'||mode==='document'&&m.opts.placement===2,keep=[];for(let pg=0;pg<d.pages;pg++){let o=ordinary.get(pg);if(o?.teacher&&kid)continue;pp.set(pg,keep.length);keep.push(pg)}
+  let ref=i=>i<m.qpages.length?pp.get(m.qpages[i]):keep.length+i-m.qpages.length;
+  let q=projectPortableExam(m.base,mode,measure,ref);if(mode==='key'){if(!m.folio)q.tail=q.tail.replace('GYO_FOLIO 1\n','');return openGyo(serializeGyo(q))}
+  const result=blank();result.pages=keep.length+q.pages-m.qpages.length;result.tail='\n'+(m.folio?'GYO_FOLIO 1\n':'')+'GYO_LAYOUT 19 19 25 25 4 8 1\n';
+  for(let pg of keep){let o=ordinary.get(pg);if(!o)continue;for(let e of o.items){assert(!e.text||need(e,measure)<=e.h+.001,'설명 쪽의 문단이 아래쪽을 벗어났습니다.');result.items.push(makeItem({...clone(e),page:pp.get(pg)}))}}
+  for(let e of q.items)result.items.push(makeItem({...clone(e),page:ref(e.page)}));for(let i=0;i<q.pages;i++){let l=layout(q,i);result.tail+='GYO_SHEET '+ref(i)+' '+[l.left,l.right,l.top,l.bottom,l.gap,l.gutter,l.columns].join(' ')+'\n'}
+  return openGyo(serializeGyo(result))
+ }
+ const refPage=i=>typeof sourceOffset==='function'?sourceOffset(i):i+sourceOffset;
  let bundle=splitExam(d);if(bundle.extra){
-  if(mode==='key'||!bundle.opts.start){let out=projectPortableExam(bundle.suffix,mode,measure,bundle.opts.start);if(bundle.opts.start&&!bundle.folio){out.tail=out.tail.replace('GYO_FOLIO 1\n','');return openGyo(serializeGyo(out))}return out;}
+  if(mode==='key'||!bundle.opts.start){let offset=bundle.opts.start;if(mode==='key')offset-=[...bundle.teacherPages.values()].filter(Boolean).length;let out=projectPortableExam(bundle.suffix,mode,measure,offset);if(bundle.opts.start&&!bundle.folio){out.tail=out.tail.replace('GYO_FOLIO 1\n','');return openGyo(serializeGyo(out))}return out;}
   for(let e of bundle.prefix)assert(!e.text||need(e,measure)<=e.h+.001,'시험지 앞 일반 쪽의 텍스트 높이를 확인하세요.');let keep=[],map=new Map();for(let pg=0;pg<bundle.opts.start;pg++)if(!((mode==='student'||mode==='document'&&bundle.opts.placement===2)&&bundle.teacherPages.get(pg))){map.set(pg,keep.length);keep.push(pg)}
   let out=projectPortableExam(bundle.suffix,mode,measure,keep.length);let result=blank();result.pages=keep.length+out.pages;result.tail='\n'+(bundle.folio?'GYO_FOLIO 1\n':'')+'GYO_LAYOUT 19 19 25 25 4 8 1\n';
   result.items=[...bundle.prefix.filter(e=>map.has(e.page)).map(e=>makeItem({...e,page:map.get(e.page),raw:undefined,original:undefined})),...out.items.map(e=>makeItem({...e,page:e.page+keep.length,raw:undefined,original:undefined}))];
@@ -76,12 +87,12 @@ export function projectPortableExam(d,mode,measure,sourceOffset=0){
  assert(['student','teacher','key','document'].includes(mode),'시험지 출력 형식 오류');examShadow(d);
  let opts=examOptions(d),gs=groups(d),out=blank(),body=mode!=='key',start=body?d.pages:0;
  out.pages=start;out.tail='\nGYO_FOLIO 1\nGYO_LAYOUT '+(body?'14 14 30.5 22 6 8 '+opts.columns:'20 20 25 23 6 8 1')+'\n';
- const clean=e=>makeItem({...clone(e),data:'',group:0,type:0,idx:0});
+ const clean=(e,block=0)=>makeItem({...clone(e),text:examChoiceText(e,block),data:'',group:0,type:0,idx:0});
  function push(e){assert(out.items.length<100000,'PDF 요소 한도 초과');out.items.push(e)}
  function gen(e){push(makeItem(e))}
  let cuts=new Map(),keys=[];
  for(let [i,g] of gs.entries()){let rend=mode==='student'?'omit':mode==='key'||mode==='teacher'?'end':modeOf(d,g.index.find(i=>d.items[i].idx===611))===1?'inline':modeOf(d,g.index.find(i=>d.items[i].idx===611))===2?'end':'omit';g.ordinal=i+1;g.render=rend;if(rend==='end')keys.push(g);
-  if(rend!=='inline'&&(g.kind>=130||opts.columns===1)){let frame=g.parts.find(e=>e.idx===611);if(frame.h>.01&&frame.x>=14+g.col*95-.01&&frame.x+frame.w<=14+g.col*95+(opts.columns===1?182:87)+.01&&frame.y>=30.49&&frame.y+frame.h<=275.01){let k=g.page+':'+g.col;if(!cuts.has(k))cuts.set(k,[]);cuts.get(k).push([frame.y,frame.y+frame.h])}}
+  if(rend!=='inline'){let frame=g.parts.find(e=>e.idx===611);if(frame.h>.01&&frame.x>=14+g.col*95-.01&&frame.x+frame.w<=14+g.col*95+(opts.columns===1?182:87)+.01&&frame.y>=30.49&&frame.y+frame.h<=275.01){let k=g.page+':'+g.col;if(!cuts.has(k))cuts.set(k,[]);cuts.get(k).push([frame.y,frame.y+frame.h])}}
  }
  if(body){
   for(let pg=0;pg<d.pages;pg++){
@@ -93,7 +104,7 @@ export function projectPortableExam(d,mode,measure,sourceOffset=0){
   }
   const shifted=(e,g)=>{let k=g.page+':'+g.col,a=cuts.get(k);return a&&safe.get(k)?a.reduce((n,[t,b])=>n+(e.y+.01>=b?b-t:0),0):0}
   for(let g of gs){let explicit=g.parts.find(e=>e.idx===620),stem=g.stem,n=explicit?clean(explicit):makeItem({page:g.page,x:14+g.col*95,y:stem.y,w:6.15,h:6,pt:stem.pt,step:stem.step,bold:1,fg:stem.fg});n.text=g.ordinal+'.';n.h=Math.max(4,n.h);n.y-=shifted(n,g);push(n)}
-  for(let g of gs)for(let e of g.parts)if(e.idx!==620&&(!teacher(e)||g.render==='inline')){let x=clean(e);x.y-=shifted(e,g);push(x)}
+  for(let g of gs)for(let [j,e] of g.parts.entries())if(e.idx!==620&&(!teacher(e)||g.render==='inline')){let x=clean(g.kind===42?examChoicePosition(d,g.index[j],e):e,g.kind);x.y-=shifted(e,g);push(x)}
  }
  if(!keys.length){assert(body,'정답·해설 없음');return openGyo(serializeGyo(out))}
  let pg=-1,y=25,width=170,refs=new Map(),boxes=mode==='document';
@@ -102,7 +113,7 @@ export function projectPortableExam(d,mode,measure,sourceOffset=0){
  function next(){pg=out.pages++;assert(out.pages<=2000,'정답지 쪽수 한도');if(body)out.tail+='GYO_SHEET '+pg+' 20 20 25 23 6 8 1\n';y=25;place(text(pg===start?'정답과 해설':'정답과 해설 (계속)',17,1));y+=7}
  function flowText(e,label){let rows=lines(e,measure),heading=text(label,10,1);if(y+need(heading,measure)+lineHeight(e,1)+3>274)next();let first=pg;place(heading);let row=0;while(row<rows.length){let count=0;while(row+count<rows.length&&y+lineHeight(e,count+1)+.8<=274)count++;if(!count){next();place(text(label+' (계속)',10,1));continue}let f=makeItem({...e,text:rows.slice(row,row+count).join('\n')});assert(y+need(f,measure)+.5<=274.005,'정답·해설 줄배치 실패');place(f);row+=count;if(row<rows.length){next();place(text(label+' (계속)',10,1))}}return first}
  next();
- for(let g of keys){let title=g.stem.text.split(/\r?\n/)[0],heading=text(g.ordinal+'. '+title+'  ('+(g.page+sourceOffset+1)+'쪽)',11.5,1),copy=role=>{let x=g.parts.find(e=>e.idx===role);return makeItem({...text(x.text),bold:x.bold,fg:x.fg})},answer=copy(613),explain=copy(615),ah=text('정답',10,1),eh=text('해설',10,1);
+ for(let g of keys){let title=g.stem.text.split(/\r?\n/)[0],heading=text(g.ordinal+'. '+title+'  ('+(refPage(g.page)+1)+'쪽)',11.5,1),copy=role=>{let x=g.parts.find(e=>e.idx===role);return makeItem({...text(x.text),bold:x.bold,fg:x.fg})},answer=copy(613),explain=copy(615),ah=text('정답',10,1),eh=text('해설',10,1);
   if(boxes)for(let e of [answer,explain,ah,eh]){e.x+=3;e.w-=6}
   let all=[heading,ah,answer,eh,explain].reduce((s,e)=>s+need(e,measure),boxes?23:16),want=all<=227?all:need(heading,measure)+need(ah,measure)+lineHeight(answer,1)+4;
   if(y+want>274)next();assert(y+need(heading,measure)+.5<=274,'문항 제목이 너무 깁니다.');place(heading);y+=2;
@@ -110,6 +121,6 @@ export function projectPortableExam(d,mode,measure,sourceOffset=0){
   else{flowText(answer,'정답');y+=2;explainPage=flowText(explain,'해설');y+=6}
   if(!refs.has(g.page))refs.set(g.page,[]);refs.get(g.page).push([g.ordinal,explainPage,pg])
  }
- if(body)for(let [page,x] of refs){let note=makeItem({page,x:14,w:182,h:0,y:0,pt:9,step:1.5,align:2,fg:0x37645b,text:x.map(([n,a,b])=>n+'번 해설 '+(a+1+sourceOffset)+(a===b?'':'–'+(b+1+sourceOffset))+'쪽').join('   ·   ')});note.h=need(note,measure)+.5;note.y=275-note.h;if(note.y>=30.5&&!out.items.some(e=>e.page===page&&e.y+e.h>note.y-1&&e.y<276&&e.w>0))push(note)}
+ if(body)for(let [page,x] of refs){let note=makeItem({page,x:14,w:182,h:0,y:0,pt:9,step:1.5,align:2,fg:0x37645b,text:x.map(([n,a,b])=>n+'번 해설 '+(refPage(a)+1)+(a===b?'':'–'+(refPage(b)+1))+'쪽').join('   ·   ')});note.h=need(note,measure)+.5;note.y=275-note.h;if(note.y>=30.5&&!out.items.some(e=>e.page===page&&e.y+e.h>note.y-1&&e.y<276&&e.w>0))push(note)}
  return openGyo(serializeGyo(out))
 }

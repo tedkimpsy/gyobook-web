@@ -8,7 +8,7 @@ const el=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls||''
 const hex=s=>Array.from(new TextEncoder().encode(String(s)),b=>b.toString(16).padStart(2,'0')).join('');
 const line=(...args)=>args.join('\t');
 async function api(body){let r=await fetch('/api/genogram',{method:'POST',body:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());return r.json()}
-function field(label,node){let l=el('label','field');l.textContent=label;node.setAttribute('aria-label',label);l.append(node);return l}
+function field(label,node){node.setAttribute('aria-label',label);if(node.type==='checkbox'){let l=el('label','geno-check');l.append(node,document.createTextNode(label));return l}let l=el('label','field');l.textContent=label;l.append(node);return l}
 function select(items,value){let s=el('select');for(let [v,t] of items)s.append(new Option(t,String(v)));s.value=String(value);return s}
 function input(value,type='text'){let i=el('input');i.type=type;if(type==='checkbox')i.checked=Boolean(value);else i.value=value??'';return i}
 function button(label,fn){let b=el('button','bordered');b.textContent=label;b.onclick=fn;return b}

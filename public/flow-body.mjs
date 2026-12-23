@@ -19,8 +19,34 @@ function skinNativeHeight(e,family,text){let c=document.createElement('canvas').
 const measureCache=new Map();let measuredChars=0;const MAX_MEASURE_CHARS=1600000,MAX_MEASURE_ENTRIES=1600;
 let flowFontEpoch=0;export function clearFlowMetrics(){measureCache.clear();measuredChars=0;flowFontEpoch++}
 if(typeof document!=='undefined'&&document.fonts){for(let event of ['loading','loadingdone','loadingerror'])document.fonts.addEventListener(event,clearFlowMetrics)}
-function metrics(doc,e,index,mode='auto'){let p=null,family=itemFont(doc,index),role=Number(doc.meta.objectMap.get(index)?.get('GYO_ROLE')?.trim().split(/\s+/)[2]||1),skin=(doc.meta.keyMap.get('GYO_SKIN')||[]).some(line=>Number(line.trim().split(/\s+/)[1])===role),ty=nativeTypo(doc,index,e),precision=getComputedStyle(document.getElementById('paper')||document.body).textRendering,styleKey=JSON.stringify([family,e.w,e.pt,e.bold,e.step,mode,skin,ty.weight,ty.tracking,precision]);const create=()=>{p=document.createElement('div');p.dataset.flowMetricProbe='1';Object.assign(p.style,{position:'fixed',left:'-10000px',top:0,visibility:'hidden',contain:'layout style paint',width:e.w*96/25.4+'px',fontFamily:'"'+family+'",Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:ty.weight,letterSpacing:ty.tracking,textRendering:precision,lineHeight:String(e.step),whiteSpace:'pre-wrap',tabSize:'48px',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});document.body.append(p)};const prefetched=new Map(),keyFor=(t,adapt)=>t.length<=32000&&document.fonts?.status!=='loading'?styleKey+(adapt?'A':'R')+t:null,nativeHeight=(t,v)=>Math.max(v,makeNativeRichMeter(t,[],e,family,!!doc.meta.objectMap.get(index)?.get('GYO_KWORD'),{integerAdvances:'upper',weight:ty.weight,tracking:ty.tracking}).height(0,t.length,e.w)*96/25.4),put=(key,v)=>{if(key!==null&&!measureCache.has(key)){measureCache.set(key,v);measuredChars+=key.length;while(measureCache.size>MAX_MEASURE_ENTRIES||measuredChars>MAX_MEASURE_CHARS){let k=measureCache.keys().next().value;measuredChars-=k.length;measureCache.delete(k)}}};
- return {prefetchRaw:(texts,limit)=>{let work=[];for(let t of new Set(texts)){let key=keyFor(t,false);if(key===null||measureCache.has(key)||prefetched.has(t))continue;if(!p)create();let n=p.cloneNode(false);n.style.wordBreak='keep-all';n.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';work.push({t,key,n})}if(!work.length)return;let fragment=document.createDocumentFragment();for(let q of work)fragment.append(q.n);document.body.append(fragment);try{for(let q of work){let v=Math.max(q.n.scrollHeight,q.n.getBoundingClientRect().height)+Math.max(0,baselineOffset(q.n));prefetched.set(q.t,{v,limit,key:q.key,complete:v>limit})}}finally{for(let q of work)q.n.remove()}},height:(t,adapt=false,limit=Infinity)=>{let cached=!adapt&&prefetched.get(t);if(cached&&cached.limit===limit){if(!cached.complete){cached.v=nativeHeight(t,cached.v);cached.complete=true;put(cached.key,cached.v)}return cached.v}let key=t.length<=32000&&document.fonts?.status!=='loading'?styleKey+(adapt?'A':'R')+t:null;if(key!==null&&measureCache.has(key)){let v=measureCache.get(key);measureCache.delete(key);measureCache.set(key,v);return v}if(!p)create();p.style.wordBreak='keep-all';p.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';if(adapt)applyAdaptive(p,p.textContent,e.w,mode);let v=Math.max(p.scrollHeight,p.getBoundingClientRect().height)+Math.max(0,baselineOffset(p));if(v>limit)return v;v=nativeHeight(t,v);put(key,v);return v},close:()=>p?.remove()}}
+function metrics(doc,e,index,mode='auto'){let p=null,alternate=null,family=itemFont(doc,index),role=Number(doc.meta.objectMap.get(index)?.get('GYO_ROLE')?.trim().split(/\s+/)[2]||1),skin=(doc.meta.keyMap.get('GYO_SKIN')||[]).some(line=>Number(line.trim().split(/\s+/)[1])===role),ty=nativeTypo(doc,index,e),precision=getComputedStyle(document.getElementById('paper')||document.body).textRendering,styleKey=JSON.stringify([family,e.w,e.pt,e.bold,e.step,mode,skin,ty.weight,ty.tracking,precision]);const create=()=>{p=document.createElement('div');p.dataset.flowMetricProbe='1';Object.assign(p.style,{position:'fixed',left:'-10000px',top:0,visibility:'hidden',contain:'layout style paint',width:e.w*96/25.4+'px',fontFamily:'"'+family+'",Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:ty.weight,letterSpacing:ty.tracking,textRendering:precision,lineHeight:String(e.step),whiteSpace:'pre-wrap',tabSize:'48px',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});document.body.append(p)};const prefetched=new Map(),keyFor=(t,adapt)=>t.length<=32000&&document.fonts?.status!=='loading'?styleKey+(adapt?'A':'R')+t:null,nativeCache=new Map(),hardBreakRows=new Map(),meterFor=t=>makeNativeRichMeter(t,[],e,family,!!doc.meta.objectMap.get(index)?.get('GYO_KWORD'),{integerAdvances:'upper',weight:ty.weight,tracking:ty.tracking}),nativeHeight=(t,v)=>{let h=nativeCache.get(t);if(h===undefined){
+ // Only completely terminated LF paragraphs, verified by the native meter's
+ // own row endpoints. An insertion after LF cannot change any of those rows.
+ // Lookup includes the exact whole prefix and this slot's immutable settings.
+ let lf=t.length<=8192&&plainGraphemeSafe(t)?t.lastIndexOf('\n'):-1,n=0,start=0;
+ if(lf>=0){for(let j=lf;j>=0;){let hit=hardBreakRows.get(t.slice(0,j+1));if(hit!==undefined){start=j+1;n=hit;break}if(j===0)break;j=t.lastIndexOf('\n',j-1)}
+  const rest=t.slice(start);if(rest){const cuts=meterFor(rest).rows(0,e.w);for(const end of cuts){n++;if(rest[end-1]==='\n'&&hardBreakRows.size<256)hardBreakRows.set(t.slice(0,start+end),n)}}
+  h=(1.1+Math.max(0,n-1)*e.step)*e.pt*25.4/72*96/25.4
+ }else h=meterFor(t).height(0,t.length,e.w)*96/25.4;
+ if(t.length<=32000&&nativeCache.size<256)nativeCache.set(t,h)}return Math.max(v,h)},put=(key,v)=>{if(key!==null&&!measureCache.has(key)){measureCache.set(key,v);measuredChars+=key.length;while(measureCache.size>MAX_MEASURE_ENTRIES||measuredChars>MAX_MEASURE_CHARS){let k=measureCache.keys().next().value;measuredChars-=k.length;measureCache.delete(k)}}};
+ return {nativeOnly:t=>nativeHeight(t,0),prefetchRaw:(texts,limit)=>{let work=[];for(let t of new Set(texts)){let key=keyFor(t,false);if(key===null||measureCache.has(key)||prefetched.has(t))continue;if(!p)create();let n=p.cloneNode(false);n.style.wordBreak='keep-all';n.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';work.push({t,key,n})}if(!work.length)return;let fragment=document.createDocumentFragment();for(let q of work)fragment.append(q.n);document.body.append(fragment);try{for(let q of work){let v=Math.max(q.n.scrollHeight,q.n.getBoundingClientRect().height)+Math.max(0,baselineOffset(q.n));prefetched.set(q.t,{v,limit,key:q.key,complete:v>limit})}}finally{for(let q of work)q.n.remove()}},height:(t,adapt=false,limit=Infinity,decisionBound=null)=>{let cached=!adapt&&prefetched.get(t);if(cached&&cached.limit===limit){if(!cached.complete){cached.v=nativeHeight(t,cached.v);cached.complete=true;put(cached.key,cached.v)}return cached.v}let key=t.length<=32000&&document.fonts?.status!=='loading'?styleKey+(adapt?'A':'R')+t:null;if(key!==null&&measureCache.has(key)){let v=measureCache.get(key);measureCache.delete(key);measureCache.set(key,v);return v}if(!p)create();p.style.wordBreak='keep-all';p.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';// The policy chooses exactly one of two CSS word-break values. If both real DOM
+// boxes agree in height, the expensive per-row scoring cannot change this
+// measurement. If both overflow, the caller rejects either one. Never cache
+// such an early rejection as an exact measurement or use it for final layout.
+let v;
+if(adapt&&mode!=='keep'&&t.length>=15&&t.length<=8192&&/[\uac00-\ud7a3]/u.test(t)){
+ if(!alternate){alternate=p.cloneNode(false);alternate.style.wordBreak='normal';document.body.append(alternate)}
+ alternate.textContent=p.textContent;
+ const base=Math.max(0,baselineOffset(p)),k=Math.max(p.scrollHeight,p.getBoundingClientRect().height)+base,n=Math.max(alternate.scrollHeight,alternate.getBoundingClientRect().height)+base;
+ if(decisionBound!==null&&Math.min(k,n)>decisionBound)return decisionBound+1;
+ if(decisionBound!==null&&Math.max(k,n)<=decisionBound){const upper=nativeHeight(t,Math.max(k,n));return upper<=decisionBound?decisionBound:decisionBound+1}
+ if(k===n)v=k;
+ // When the native line-height floor dominates both CSS policies, their
+ // choice cannot affect the actual measured height. Keep native-font,
+ // text, width and spacing measurements exact; reject no candidates here.
+ else if(Math.max(k,n)<=limit&&nativeHeight(t,0)>=Math.max(k,n))v=nativeHeight(t,0);
+ else {applyAdaptive(p,p.textContent,e.w,mode);v=p.style.wordBreak==='normal'?n:k}
+}else v=Math.max(p.scrollHeight,p.getBoundingClientRect().height)+Math.max(0,baselineOffset(p));if(v>limit)return v;v=nativeHeight(t,v);put(key,v);return v},close:()=>{p?.remove();alternate?.remove()}}}
 
 // Placement uses a conservative native upper meter. Portable output preflight instead
 // may accept the exact same canonical plain SVG projection that the portable exporter
@@ -34,9 +60,9 @@ function portablePlainFlowFits(doc,e,i,mode){
 }
 export function flowOverflow(doc,mode='auto',portable=false){let result=[];for(let [i,e]of doc.items.entries()){let id=storyId(e);if(!id||!e.text||doc.meta.objectMap.get(i)?.has('GYO_TEXT')||doc.meta.objectMap.get(i)?.has('GYO_TEXT2'))continue;let m=metrics(doc,e,i,mode);try{let actual=m.height(e.text,true)*25.4/96;if(actual>e.h+.1&&!(portable&&portablePlainFlowFits(doc,e,i,mode)))result.push({i,id,page:e.page,actual,stored:e.h})}finally{m.close()}}return result}
 function split(text,maxHeight,measure){
- if(measure(text)<=maxHeight)return text.length;
- const boundaries=graphemeEnds(text);let lo=0,hi=boundaries.length-1;while(lo<hi){let m=Math.ceil((lo+hi)/2);if(measure(text.slice(0,boundaries[m]))<=maxHeight)lo=m;else hi=m-1}
- let end=boundaries[lo];if(!end)throw Error('본문 영역에 한 줄을 배치할 수 없습니다.');
+ if((measure.decision||measure)(text)<=maxHeight)return text.length;
+ const boundaries=plainGraphemeSafe(text)?null:graphemeEnds(text);let lo=0,hi=boundaries?boundaries.length-1:text.length;while(lo<hi){let m=Math.ceil((lo+hi)/2);if((measure.decision||measure)(text.slice(0,boundaries?boundaries[m]:m))<=maxHeight)lo=m;else hi=m-1}
+ let end=boundaries?boundaries[lo]:lo;if(!end)throw Error('본문 영역에 한 줄을 배치할 수 없습니다.');
  // When the next grapheme is within the same word, use last real separator on that line if possible.
  if(end<text.length&&!/\s/u.test(text[end])&&!/\s/u.test(text[end-1])){let prefix=text.slice(0,end),last=Math.max(prefix.lastIndexOf(' '),prefix.lastIndexOf('\n'),prefix.lastIndexOf('\t'));if(last>=0&&end-last<40&&last+1>0&&measure(prefix.slice(0,last+1))>=measure(prefix)-1)end=last+1}
  return end
@@ -51,9 +77,9 @@ function splitAt(text,offset,ends,maxHeight,measure,hint){let start=upperBound(e
  while(lo+1<hi){let mid=(lo+hi)>>>1;if(fits(mid))lo=mid;else hi=mid}let end=ends[start+lo]-offset;if(!end)throw Error('본문 영역에 한 줄을 배치할 수 없습니다.');let left=text.slice(offset);if(end<left.length&&!/\s/u.test(left[end])&&!/\s/u.test(left[end-1])){let prefix=left.slice(0,end),last=Math.max(prefix.lastIndexOf(' '),prefix.lastIndexOf('\n'),prefix.lastIndexOf('\t')),candidate=offset+last+1;if(last>=0&&end-last<40&&last+1>0&&ends[upperBound(ends,candidate)-1]===candidate&&measure(prefix.slice(0,last+1))>=measure(prefix)-1)end=last+1}return end
 }
 function* splitSteps(text,maxHeight,measure){
- let h=measure(text);yield {phase:'fit'};if(h<=maxHeight)return text.length;
- const boundaries=graphemeEnds(text);let lo=0,hi=boundaries.length-1;while(lo<hi){let m=Math.ceil((lo+hi)/2),v=measure(text.slice(0,boundaries[m]));yield {phase:'fit'};if(v<=maxHeight)lo=m;else hi=m-1}
- let end=boundaries[lo];if(!end)throw Error('본문 한 글자도 배치할 수 없습니다.');
+ let h=(measure.decision||measure)(text);yield {phase:'fit'};if(h<=maxHeight)return text.length;
+ const boundaries=plainGraphemeSafe(text)?null:graphemeEnds(text);let lo=0,hi=boundaries?boundaries.length-1:text.length;while(lo<hi){let m=Math.ceil((lo+hi)/2),v=(measure.decision||measure)(text.slice(0,boundaries?boundaries[m]:m));yield {phase:'fit'};if(v<=maxHeight)lo=m;else hi=m-1}
+ let end=boundaries?boundaries[lo]:lo;if(!end)throw Error('본문 한 글자도 배치할 수 없습니다.');
  if(end<text.length&&!/\s/u.test(text[end])&&!/\s/u.test(text[end-1])){let prefix=text.slice(0,end),last=Math.max(prefix.lastIndexOf(' '),prefix.lastIndexOf('\n'),prefix.lastIndexOf('\t'));if(last>=0&&end-last<40&&last+1>0){let a=measure(prefix.slice(0,last+1));yield {phase:'fit'};let b=measure(prefix);yield {phase:'fit'};if(a>=b-1)end=last+1}}
  return end
 }
@@ -101,7 +127,19 @@ function* reflowStorySteps(doc,id,text,caret,affinity="forward",mode='auto',excl
    let y=pg===base.page&&slot.frame===startFrame?Math.max(base.y,slot.y):slot.y;
    if(slot.b-y<base.pt*25.4/72*base.step+1)continue;
    let e=makeItem({...base,page:pg,x:slot.x,y,w:slot.w,raw:undefined,original:undefined});let m=metrics(doc,e,first,mode),remaining=slot.b-y,cut,part,h;
-   try{let reserveCache=new Map(), reserve=t=>{if(!noteInfo?.feet.length)return 0;let included=noteInfo.feet.filter(c=>t.includes(c)),k=included.join('');if(!k)return 0;if(!reserveCache.has(k)){let refs=included.map(c=>noteInfo.index.byId.get(c.charCodeAt(0)-0xe000));let mm=footnoteReservation(doc,meta,pg,refs,e=>Math.max((1.1+Math.max(0,rawRows(e).length-1)*e.step)*e.pt*25.4/72,makeNativeRichMeter(e.text,[],e,'Pretendard',false,{integerAdvances:'upper',weight:400,tracking:'normal'}).height(0,e.text.length,e.w)));reserveCache.set(k,mm*96/25.4)}return reserveCache.get(k)};let measureBody=(t,adapt=false)=>m.height(noteInfo?noteInfo.project(t):t,adapt,remaining*96/25.4-.5*96/25.4-reserve(t)),measure=(t,adapt=false)=>measureBody(t,adapt)+reserve(t);if(reuseSuffix&&boundaries&&!noteInfo&&!links.size&&mode==='auto'&&newItems.length-startAt>=3&&plainGraphemeSafe(boundaryText))measure.prefetch=ts=>m.prefetchRaw(ts,remaining*96/25.4-.5*96/25.4);let bound=Math.floor(remaining*96/25.4)-2;cut=cooperative?(boundaries?(yield* splitAtSteps(boundaryText,offset-boundaryBase,boundaries,bound,measure,old[newItems.length]?.e.text.length)):(yield* splitSteps(left,bound,measure))):(boundaries?splitAt(boundaryText,offset-boundaryBase,boundaries,bound,measure,old[newItems.length]?.e.text.length):split(left,bound,measure));if(cut<left.length&&left[cut]==='\n')cut++;cut=noteBoundaryCut(left,safeLinkCut(left,cut,links),noteInfo);if(!cut&&left.length)continue;part=left.slice(0,cut);let needed=t=>Math.max(base.pt*25.4/72*base.step+1,measureBody(t,true)*25.4/96+.5),fits=t=>needed(t)+reserve(t)*25.4/96<=remaining+.001;h=needed(part);if(cooperative)yield {phase:'height'};if(!fits(part)){let bound=Math.floor(remaining*96/25.4)-2;cut=cooperative?(yield* splitSteps(left,bound,t=>measure(t,true))):split(left,bound,t=>measure(t,true));if(cut<left.length&&left[cut]==='\n'&&fits(left.slice(0,cut+1)))cut++;cut=noteBoundaryCut(left,safeLinkCut(left,cut,links),noteInfo);if(!cut&&left.length)continue;part=left.slice(0,cut);h=needed(part);if(!fits(part))throw Error('최종 출력의 문단 높이가 배치 공간을 넘습니다.')}}catch(err){if(left.length&&err.message.includes('폭'))continue;throw err}finally{m.close()}
+   try{let reserveCache=new Map(), reserve=t=>{if(!noteInfo?.feet.length)return 0;let included=noteInfo.feet.filter(c=>t.includes(c)),k=included.join('');if(!k)return 0;if(!reserveCache.has(k)){let refs=included.map(c=>noteInfo.index.byId.get(c.charCodeAt(0)-0xe000));let mm=footnoteReservation(doc,meta,pg,refs,e=>Math.max((1.1+Math.max(0,rawRows(e).length-1)*e.step)*e.pt*25.4/72,makeNativeRichMeter(e.text,[],e,'Pretendard',false,{integerAdvances:'upper',weight:400,tracking:'normal'}).height(0,e.text.length,e.w)));reserveCache.set(k,mm*96/25.4)}return reserveCache.get(k)};let measureBody=(t,adapt=false)=>m.height(noteInfo?noteInfo.project(t):t,adapt,remaining*96/25.4-.5*96/25.4-reserve(t)),measure=(t,adapt=false)=>measureBody(t,adapt)+reserve(t);if(reuseSuffix&&boundaries&&!noteInfo&&!links.size&&mode==='auto'&&newItems.length-startAt>=3&&plainGraphemeSafe(boundaryText))measure.prefetch=ts=>m.prefetchRaw(ts,remaining*96/25.4-.5*96/25.4);let bound=Math.floor(remaining*96/25.4)-2;cut=cooperative?(boundaries?(yield* splitAtSteps(boundaryText,offset-boundaryBase,boundaries,bound,measure,old[newItems.length]?.e.text.length)):(yield* splitSteps(left,bound,measure))):(boundaries?splitAt(boundaryText,offset-boundaryBase,boundaries,bound,measure,old[newItems.length]?.e.text.length):split(left,bound,measure));if(cut<left.length&&left[cut]==='\n')cut++;cut=noteBoundaryCut(left,safeLinkCut(left,cut,links),noteInfo);if(!cut&&left.length)continue;part=left.slice(0,cut);let needed=t=>Math.max(base.pt*25.4/72*base.step+1,measureBody(t,true)*25.4/96+.5),fits=t=>needed(t)+reserve(t)*25.4/96<=remaining+.001;h=needed(part);if(cooperative)yield {phase:'height'};if(!fits(part)){let bound=Math.floor(remaining*96/25.4)-2;let adaptive=t=>measure(t,true);if(!noteInfo){
+ // A completed hard paragraph has no shaping or wrap dependency on any text
+ // following its LF. The same native upper meter is mandatory for every accepted
+ // slot. Once its completed prefix exceeds the slot, longer binary-search
+ // probes can be rejected without shaping thousands of irrelevant characters.
+ // Include the LF, not an artificial wrap point. No cutoff is stored as layout.
+ let cap=Infinity;
+ if(plainGraphemeSafe(left)&&left.length>cut+128){
+  const lf=left.indexOf('\n',cut+64);
+  if(lf>=0&&lf<cut+640&&m.nativeOnly(left.slice(0,lf+1))>bound)cap=lf+1;
+ }
+ adaptive.decision=t=>t.length>=cap?bound+1:m.height(t,true,remaining*96/25.4-.5*96/25.4,bound);
+}cut=cooperative?(yield* splitSteps(left,bound,adaptive)):split(left,bound,adaptive);if(cut<left.length&&left[cut]==='\n'&&fits(left.slice(0,cut+1)))cut++;cut=noteBoundaryCut(left,safeLinkCut(left,cut,links),noteInfo);if(!cut&&left.length)continue;part=left.slice(0,cut);h=needed(part);if(!fits(part))throw Error('최종 출력의 문단 높이가 배치 공간을 넘습니다.')}}catch(err){if(left.length&&err.message.includes('폭'))continue;throw err}finally{m.close()}
    e.text=part;e.h=h;newItems.push(e);
    if(target===null&&(caret<offset+cut||caret===offset+cut&&(cut===left.length||affinity==="backward")))target={slot:newItems.length-1,position:Math.max(0,caret-offset),page:pg};
    offset+=cut;left=left.slice(cut);if(!left){stop=true;break}
@@ -234,10 +272,20 @@ function editLinkedImage(source,i,{width=null,image=null,requireExact=true}={},m
 export function resizeLinkedFlowImage(source,i,width,mode='auto',requireExact=true){return editLinkedImage(source,i,{width,requireExact},mode)}
 export function replaceLinkedFlowImage(source,i,image,mode='auto'){return editLinkedImage(source,i,{image},mode)}
 function uniformOrdinaryRows(rows){let base=rows[0]?.e,keys=['pt','step','bold','align','fg','bg','stroke','idx'];return !!base&&rows.every(({e})=>keys.every(k=>e[k]===base[k]))}
-function contiguousOrdinaryRows(source,rows){return rows.every(({e},j)=>j===0||e.page===rows[j-1].e.page+1&&Math.abs(e.y-layout(source,e.page).top)<.0001)}
+// Only continue across consecutive real frames in reading order. Explicit
+// per-page paper orientation, column widths and regional gutters are honored.
+const plainFrameKeys=new Set(['GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_FOLIO']);
+function contiguousOrdinaryRows(source,rows){
+ const meta=readDocumentMeta(source);let last=null;
+ for(const {e} of rows){const frames=pageFrames(meta,e.page),j=objectFrame(meta,e),f=frames[j];
+  if(j<0||Math.abs(e.x-f.x)>.0001||Math.abs(e.w-f.w)>.0001)return false;
+  if(last&&(!(e.page===last.page&&j===last.j+1||e.page===last.page+1&&last.j===last.n-1&&j===0)||Math.abs(e.y-f.y)>.0001))return false;
+  last={page:e.page,j,n:frames.length}
+ }return true
+}
 function packedOrdinaryPlan(source){try{
- if(source.images.length||[...source.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO'].includes(k)))return null;
- let m=readDocumentMeta(source);if(m.layout.columns!==1||m.layout.regions.length)return null;let p=linkedFlowPlan(source);if(!p||p.length<2||p.some(u=>u.kind!=='story'))return null;
+ if(source.images.length||[...source.meta.keyMap.keys()].some(k=>!plainFrameKeys.has(k)))return null;
+ let p=linkedFlowPlan(source);if(!p||p.length<2||p.some(u=>u.kind!=='story'))return null;
  if(source.items.some(e=>e.kind||e.type||e.group||e.idx!==-3)||p.some(u=>!uniformOrdinaryRows(unitRows(source,u))||!contiguousOrdinaryRows(source,unitRows(source,u))))return null;
  // Only follow a genuinely contiguous existing flow seam, not arbitrary
  // independent paragraphs or intentional gaps. Trial is private.
@@ -245,12 +293,13 @@ function packedOrdinaryPlan(source){try{
 }
 export function insertLinkedParagraph(source,i,mode='auto'){
  let id=storyId(source.items[i]),a=id?storyItems(source,id):[],at=a.findIndex(x=>x.i===i);
- if(mode!=='auto'||a.length<2||at<0||source.items.length!==a.length||source.images.length||[...source.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO'].includes(k)))return null;
- let m=readDocumentMeta(source);if(m.layout.columns!==1||m.layout.regions.length||a.some(({e})=>e.kind||e.type||e.group||e.idx!==-3||!e.text)||!uniformOrdinaryRows(a)||!contiguousOrdinaryRows(source,a)||!linkedFlowPlan(source))return null;
+ if(mode!=='auto'||at<0||source.images.length||[...source.meta.keyMap.keys()].some(k=>!plainFrameKeys.has(k)))return null;
+ const pack=source.items.length===a.length?linkedFlowPlan(source):packedOrdinaryPlan(source),unit=pack?.findIndex(u=>u.id===id)??-1;
+ if(unit<0||a.length<2&&pack.length<2||a.some(({e})=>e.kind||e.type||e.group||e.idx!==-3||!e.text)||!uniformOrdinaryRows(a)||!contiguousOrdinaryRows(source,a))return null;
  // The native command appends an independent paragraph after the selected
  // physical body-block. Keep all preceding fragments and their source exact.
- let d=cloneLinkedFlow(source),previous=null,anchor=d.items[i],suffix=a.slice(at+1),after=[],units=[{kind:'story',id}];if(suffix.length){let next=newStory();for(let x of suffix)d.items[x.i].data=next;after.push({kind:'story',id:next})}
- previous={e:anchor,gap:layout(d,anchor.page).gap};let pos=linkedSlot(d,previous,anchor.page,f=>({w:f.w,h:8})),fresh=newStory(),newUnit={kind:'story',id:fresh};d.items.push(makeItem({page:pos.page,x:pos.x,y:pos.y,w:pos.w,h:8,pt:11.5,idx:-3,text:'',data:fresh}));
+ let d=cloneLinkedFlow(source),previous=null,anchor=d.items[i],suffix=a.slice(at+1),after=[],units=[...pack.slice(0,unit),{kind:'story',id}];if(suffix.length){let next=newStory();for(let x of suffix)d.items[x.i].data=next;after.push({kind:'story',id:next})}
+ after.push(...pack.slice(unit+1));previous={e:anchor,gap:layout(d,anchor.page).gap};let pos=linkedSlot(d,previous,anchor.page,f=>({w:f.w,h:8})),fresh=newStory(),newUnit={kind:'story',id:fresh};d.items.push(makeItem({page:pos.page,x:pos.x,y:pos.y,w:pos.w,h:8,pt:11.5,idx:-3,text:'',data:fresh}));
  reflowFollowing(d,after,unitTail(d,newUnit),mode);units.push(newUnit,...after);orderLinkedRecords(d,units);
  if(after.length&&!packedOrdinaryPlan(d))throw Error('문단 뒤의 연속 배치를 정확히 확인할 수 없습니다.');
  return {doc:d,index:d.items.findIndex(e=>storyId(e)===fresh),story:fresh}

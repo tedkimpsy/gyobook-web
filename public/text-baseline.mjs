@@ -1,6 +1,24 @@
-import {wrapMetrics,canonicalPlainLinePlan} from './korean-wrap.mjs';
+import {wrapMetrics,canonicalPlainLinePlan,chooseStructuredWrap} from './korean-wrap.mjs';
 const metricCache=new Map();
 if(typeof document!=='undefined'&&document.fonts)for(const e of ['loading','loadingdone','loadingerror'])document.fonts.addEventListener(e,()=>metricCache.clear());
+// Chromium's PDF text emitter truncates unpositioned glyph progression in
+// some embedded Korean faces while SVG keeps fractional advances. Derive the
+// explicit PDF-representable anchors from the *shaped* native glyphs once.
+// Do not split grapheme clusters, ligatures, RTL, arbitrarily installed faces
+// or a native compatibility row that intentionally scales glyph outlines.
+function pinHangulOrigins(svg){
+ const pending=[];
+ for(const t of svg.querySelectorAll('text.native-rich-svg-run,text.native-plain-svg-line,text.cell-ink-line')){
+  const s=t.textContent;if(s.length<2||s.length>512||!/[가-힣]/u.test(s)||!/^[가-힣0-9 .,!?():·%]+$/u.test(s)||t.getAttribute('lengthAdjust')==='spacingAndGlyphs'||t.getAttribute('text-anchor')!=='start'||t.getNumberOfChars()!==s.length)continue;
+  const face=richFirstFace(getComputedStyle(t).fontFamily);
+  if(!['Pretendard','Malgun Gothic','맑은 고딕','Noto Sans KR','Noto Serif KR'].includes(face))continue;
+  const xs=[];for(let i=0;i<s.length;i++)xs.push(Math.round(t.getStartPositionOfChar(i).x*64)/64);
+  if(xs.every((x,i)=>Number.isFinite(x)&&(i===0||x>=xs[i-1])))pending.push([t,xs.join(' ')])
+ }
+ // Batch reads before writes: adding an anchor to a preceding line must not
+ // trigger a layout flush for every subsequent glyph measurement.
+ for(const [t,x] of pending){t.removeAttribute('textLength');t.removeAttribute('lengthAdjust');t.setAttribute('x',x)}
+}
 function exactPretendardCap(style){return /^\s*["']?Pretendard["']?(?:,|$)/.test(style.fontFamily)&&['400','500','600','700'].includes(style.fontWeight)?parseFloat(style.fontSize)*1448/2048:null}
 export function baselineOffset(el){
  const s=getComputedStyle(el),fontSize=parseFloat(s.fontSize),lineHeight=parseFloat(s.lineHeight),key=[s.fontFamily,s.fontWeight,s.fontStyle,s.textRendering,fontSize,lineHeight].join('|');
@@ -45,17 +63,18 @@ function alignCellInk(el){
  const unit=72/25.4,W=wMM*unit,H=hMM*unit,advance=pt*step,canon=96/72,measureScale=32;
  const cssSize=pt*canon,cssAdvance=advance*canon,letter=style.letterSpacing==='normal'?0:parseFloat(style.letterSpacing)/parseFloat(style.fontSize)*pt||0;
  const ns='http://www.w3.org/2000/svg',mk=t=>document.createElementNS(ns,t),align=style.textAlign==='center'?'middle':style.textAlign==='right'?'end':'start',x=align==='middle'?W/2:align==='end'?W:0;
- const key=JSON.stringify([src,wMM,hMM,pt,step,style.fontFamily,style.fontWeight,style.fontStyle,style.wordBreak,letter,'geometricPrecision']),font=line=>{line.setAttribute('font-size',String(pt));Object.assign(line.style,{fontFamily:style.fontFamily,fontWeight:style.fontWeight,fontStyle:style.fontStyle,letterSpacing:letter+'px',whiteSpace:'pre',textRendering:'geometricPrecision'})};
+ const key=JSON.stringify([src,wMM,hMM,pt,step,style.fontFamily,style.fontWeight,style.fontStyle,style.wordBreak,el.dataset.adaptiveMode,letter,'geometricPrecision']),font=line=>{line.setAttribute('font-size',String(pt));Object.assign(line.style,{fontFamily:style.fontFamily,fontWeight:style.fontWeight,fontStyle:style.fontStyle,letterSpacing:letter+'px',whiteSpace:'pre',textRendering:'geometricPrecision'})};
  let cached=cachedCellPlan(key);
  if(!cached){
   const probe=document.createElement('div'),ref=document.createElement('div'),ctx=document.createElement('canvas').getContext('2d'),holder=mk('svg');
   const common={position:'fixed',left:'-10000px',top:'0',visibility:'hidden',fontFamily:style.fontFamily,fontWeight:style.fontWeight,fontStyle:style.fontStyle,fontSize:cssSize+'px',lineHeight:cssAdvance+'px',letterSpacing:letter*canon+'px',margin:0,padding:0,border:0,boxSizing:'border-box',whiteSpace:'pre-wrap',wordBreak:style.wordBreak,overflowWrap:'anywhere',lineBreak:'strict',textRendering:'geometricPrecision'};
   Object.assign(probe.style,common,{width:W*canon+'px'});Object.assign(ref.style,common);probe.textContent=src;ref.textContent='H';holder.setAttribute('viewBox','0 0 1 1');holder.style.cssText='position:fixed;left:-10000px;top:0;width:1px;height:1px;visibility:hidden;overflow:visible';document.body.append(probe,ref,holder);
   try{
-   let rows=wrapMetrics(probe).lines;if(!rows.length)return false;let range=document.createRange();range.selectNodeContents(ref.firstChild);let refTop=range.getBoundingClientRect().top-ref.getBoundingClientRect().top;
+   const sw=chooseStructuredWrap(probe,src,el.dataset.adaptiveMode,richRangeBaseline,{tryHints:true});
+   let rows=sw?sw.rows.map(q=>({...q,text:src.slice(q.start,q.end)})):wrapMetrics(probe).lines;if(!rows.length)return false;let range=document.createRange();range.selectNodeContents(ref.firstChild);let refTop=range.getBoundingClientRect().top-ref.getBoundingClientRect().top;
    ctx.font=[style.fontStyle,style.fontWeight,(pt*measureScale)+'px',style.fontFamily].join(' ');if('letterSpacing'in ctx)ctx.letterSpacing=letter*measureScale+'px';
    const node=probe.firstChild,pr=probe.getBoundingClientRect();
-   let plans=rows.map(r=>{range.setStart(node,r.start);range.setEnd(node,r.end);let top=range.getBoundingClientRect().top-pr.top;let idx=Math.max(0,Math.round((top-refTop)/cssAdvance)),m=ctx.measureText(r.text.trim()),sample=mk('text');font(sample);sample.setAttribute('xml:space','preserve');sample.textContent=r.text;holder.append(sample);let width=sample.getComputedTextLength();sample.remove();return{start:r.start,end:r.end,idx,asc:m.actualBoundingBoxAscent/measureScale,desc:m.actualBoundingBoxDescent/measureScale,width}});
+   let plans=rows.map(r=>{range.setStart(node,r.start);range.setEnd(node,r.end);let top=range.getBoundingClientRect().top-pr.top;let idx=sw?Math.max(0,Math.round((r.y-sw.rows[0].y)/cssAdvance))+(src.slice(0,sw.rows[0].start).match(/\n/g)||[]).length:Math.max(0,Math.round((top-refTop)/cssAdvance)),m=ctx.measureText(r.text.trim()),sample=mk('text');font(sample);sample.setAttribute('xml:space','preserve');sample.textContent=r.text;holder.append(sample);let width=sample.getComputedTextLength();sample.remove();return{start:r.start,end:r.end,idx,asc:m.actualBoundingBoxAscent/measureScale,desc:m.actualBoundingBoxDescent/measureScale,width}});
    let count=Math.max(...plans.map(r=>r.idx))+1,band=H-(count-1)*advance;if(!(band>0)||plans.some(q=>!Number.isFinite(q.asc)||!Number.isFinite(q.desc)||!Number.isFinite(q.width)))return false;
    cached=rememberCellPlan(key,Object.freeze(plans.map(v=>Object.freeze({...v,y:v.idx*advance+(band+v.asc-v.desc)/2}))));
   }finally{probe.remove();ref.remove();holder.remove()}
@@ -72,7 +91,7 @@ function alignCellInk(el){
   if(print){svg.style.transform='scale('+canon+')';el.after(svg);let hidden=document.createElement('span');hidden.style.display='none';hidden.textContent=src;el.replaceChildren(hidden)}
   else{svg.style.transform='translate('+(-(er.left-pr.left))+'px,'+(-(er.top-pr.top))+'px) scale('+paintScale+')';el.replaceChildren(svg)}
  }else el.replaceChildren(svg);
- el.style.overflow='visible';el.dataset.nativeBaseline='1';el.dataset.cellInkApplied='1';el.dataset.cellInkPlan=JSON.stringify(model);return true;
+ el.style.overflow='visible';el.dataset.nativeBaseline='1';el.dataset.cellInkApplied='1';pinHangulOrigins(svg);el.dataset.cellInkPlan=JSON.stringify(model);return true;
 }
 export function alignPlainNativeRows(el){
  if(!el.dataset.canonicalPlain||el.childElementCount||el.dataset.rich==='1'||el.dataset.cellInk==='1'||!el.textContent.trim()||!el.isConnected)return false;
@@ -83,7 +102,7 @@ export function alignPlainNativeRows(el){
  const fixed=v=>Math.round(v*64)/64,shift=meta.screen?0:(meta.outputShift||0);if(!meta.screen){dx=-(meta.x+shift)*96/25.4;dy=-(meta.y+shift)*96/25.4}const ns='http://www.w3.org/2000/svg',mk=t=>document.createElementNS(ns,t),svg=mk('svg');svg.setAttribute('viewBox','0 0 1 1');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('class','native-plain-svg');svg.style.cssText='position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;transform-origin:0 0;color:'+style.color;svg.style.transform='translate('+dx+'px,'+dy+'px) scale('+(sx*96/72)+','+(sy*96/72)+')';
  let at=0;const gap=t=>{if(t){let h=mk('text');h.style.display='none';h.textContent=t;svg.append(h)}};
  for(let row of plan.rows){gap(plan.text.slice(at,row.start));let line=mk('text');line.setAttribute('class','native-plain-svg-line');if(meta.explicitFont)line.setAttribute('data-required-font',meta.explicitFont);line.setAttribute('x',String(fixed((meta.x+shift)*72/25.4+row.x*.75)));line.setAttribute('y',String(fixed((meta.y+shift)*72/25.4+row.y*.75)));line.setAttribute('font-size',String(meta.pt));line.setAttribute('text-anchor','start');line.setAttribute('xml:space','preserve');if(row.fitWidth){line.setAttribute('textLength',String(row.fitWidth*.75));line.setAttribute('lengthAdjust','spacingAndGlyphs')}line.setAttribute('fill','currentColor');line.setAttribute('stroke','none');Object.assign(line.style,{fontFamily:style.fontFamily,fontWeight:style.fontWeight,fontStyle:style.fontStyle,letterSpacing:el.style.letterSpacing||'normal',whiteSpace:'pre',textRendering:style.textRendering});line.textContent=row.text;svg.append(line);at=row.end}
- gap(plan.text.slice(at));if(svg.textContent!==plan.text)return false;el.replaceChildren(svg);el.style.overflow='visible';el.dataset.nativeBaseline='1';el.dataset.nativePlainRows=String(plan.rows.length);if(plan.adaptive)el.dataset.selectiveKorean='1';el.dataset.canonicalPlan=JSON.stringify(plan.rows.map(row=>[row.start,row.end,row.idx,fixed(meta.x*72/25.4+row.x*.75),fixed(meta.y*72/25.4+row.y*.75)]));if(plan.tabs.length)el.dataset.canonicalTabPlan=JSON.stringify(plan.tabs.map(t=>[t.start,t.end,t.idx,fixed(meta.x*72/25.4+t.x1*.75),fixed(meta.x*72/25.4+t.x2*.75),fixed(meta.y*72/25.4+t.y*.75)]));return true;
+ gap(plan.text.slice(at));if(svg.textContent!==plan.text)return false;el.replaceChildren(svg);pinHangulOrigins(svg);el.style.overflow='visible';el.dataset.nativeBaseline='1';el.dataset.nativePlainRows=String(plan.rows.length);if(plan.adaptive)el.dataset.selectiveKorean='1';el.dataset.canonicalPlan=JSON.stringify(plan.rows.map(row=>[row.start,row.end,row.idx,fixed(meta.x*72/25.4+row.x*.75),fixed(meta.y*72/25.4+row.y*.75)]));if(plan.tabs.length)el.dataset.canonicalTabPlan=JSON.stringify(plan.tabs.map(t=>[t.start,t.end,t.idx,fixed(meta.x*72/25.4+t.x1*.75),fixed(meta.x*72/25.4+t.x2*.75),fixed(meta.y*72/25.4+t.y*.75)]));return true;
 }
 
 // Common fixed physical rich DOM: preserve native flowing text, selectable markup,
@@ -121,7 +140,7 @@ function richVectorOutput(el,wrap,ink,plan,m,src,er,pr,ratio){
   let line=mk('text');line.setAttribute('class','native-rich-svg-run');line.setAttribute('x',String(gx(row.x)));line.setAttribute('y',String(gy(row.y)));line.setAttribute('font-size',String(f.fontSize));line.setAttribute('textLength',String(row.width));line.setAttribute('lengthAdjust','spacing');line.setAttribute('text-anchor','start');line.setAttribute('xml:space','preserve');line.setAttribute('fill',f.fill);line.setAttribute('stroke','none');Object.assign(line.style,{fontFamily:f.fontFamily,fontWeight:f.fontWeight,fontStyle:f.fontStyle,letterSpacing:f.letterSpacing,textDecoration:f.textDecoration,whiteSpace:'pre',textRendering:f.textRendering});line.textContent=src.slice(row.start,row.end);if(line.textContent.trim()&&f.face)line.setAttribute('data-required-font',f.face);svg.append(line);at=row.end;
  }
  gap(src.slice(at));if(svg.textContent!==src)return false;
- if(m.screen){svg.style.willChange='transform';svg.style.backfaceVisibility='hidden';svg.dataset.richVisualFor=el.dataset.index||'';el.after(svg);el._canonicalRichSvg=svg;ink.style.opacity='1';ink.classList.add('canonical-rich-editor-overlay')}else wrap.replaceChildren(svg);el.dataset.canonicalRichVector='1';return true;
+ if(m.screen){svg.style.willChange='transform';svg.style.backfaceVisibility='hidden';svg.dataset.richVisualFor=el.dataset.index||'';el.after(svg);el._canonicalRichSvg=svg;ink.style.opacity='1';ink.classList.add('canonical-rich-editor-overlay')}else wrap.replaceChildren(svg);pinHangulOrigins(svg);el.dataset.canonicalRichVector='1';return true;
 }
 
 function richFirstFace(family){
@@ -154,6 +173,7 @@ function alignRichCanonical(el){
  }
  if(ink.textContent!==src)throw Error('canonical rich source mismatch');
  wrap.append(ink);el.replaceChildren(wrap);el.style.overflow='visible';
+ chooseStructuredWrap(ink,src,m.wrapMode,richRangeBaseline,{paint:true,tryHints:true});
  let delta=richBaselineOffset(ink),plan=richPhysicalPlan(ink,m,delta,src),dx=fixed((m.x+shift)*72/25.4)*96/72*ratio-(er.left-pr.left),dy=fixed((m.y+shift)*72/25.4)*96/72*ratio-(er.top-pr.top)+delta*ratio;
  // Common scaled CSS retains editable text nodes and complete shaping.
  ink.style.transform='translate('+dx+'px,'+dy+'px) scale('+ratio+')';

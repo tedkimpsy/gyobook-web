@@ -5,6 +5,19 @@ export function* graphemeSegments(text){if(plainGraphemeSafe(text)){for(let inde
 const close=/^[)\]}>〉》」』】〕〗〙〛）］｝”’!?！？.,、。，．:;：；%％°…‥]/u;
 const open=/[(\[<{〈《「『【〔〖〘〚（［｛“‘]$/u;
 const suffixes=['로부터','로서','로써','에서의','들에게','들에서','에게는','로는','이면서','이지만','라서','이므로','으로부터','에게서','으로서','으로써','에서부터','이라고','이라는','이라고는','이라는','입니다','습니다','했습니다','하였습니다','했습니다','됩니다','였습니다','한다','하다','하였다','했다','된다','되다','이다','이었다','있다','없다','하고','하며','해서','하여','에는','에서는','으로는','으로','에서','에게','까지','부터','처럼','보다','마저','조차','이라도','라도','의','은','는','이','가','을','를','에','도','만','와','과','로','께'];
+// A counted orphan should include a broken composite particle/ending, not only a
+// complete dictionary entry. Do not segment words by decomposing Hangul/Jamo.
+// Keep a case/postpositional particle together with its following auxiliary,
+ // e.g. 전문가+로서+의, 센터+에서+조차+도. Longest suffix wins.
+const koCases=['으로서','으로써','으로부터','로서','로써','로부터','에서','에서부터','에게','에게서','에게서부터','한테','한테서','께서','께','까지','부터','처럼','보다','대로','만큼','으로','에'];
+const koAux=['의','은','는','도','만','조차','마저','라도','나','까지','만은','만도','조차도','마저도','부터는','부터도','까지는','까지도','라도요'];
+const protectedTails=[...new Set([...suffixes,...koCases.flatMap(p=>koAux.map(a=>p+a)),'에게서부터','에서조차','으로서도','으로부터는','에서부터는','하고서도','에게서도','였지만','었지만','겠지만','하면서도','하더라도','했더라도','되었으며','되었지만','했습니다만','으로서는','이었다면','했었는데','하면서부터','인가요','입니까','습니까','일까요','울까요','을까요','할까요','될까요','인가','인지','나요','하나요','어요','아요','예요','이에요','네요','군요','죠','더라고요','아야','어야','여야','해야','가야','봐야'])].sort((a,b)=>b.length-a.length);
+function protectedCut(text,at){
+ let l=at,r=at;while(l>0&&/[가-힣]/u.test(text[l-1]))--l;while(r<text.length&&/[가-힣]/u.test(text[r]))++r;
+ if(l===at||r===at)return false;
+ let word=text.slice(l,r),tail=protectedTails.find(s=>word.length>s.length&&word.endsWith(s));
+ return at-l<2||r-at<2||!!tail&&at>=r-tail.length;
+}
 const hangul=/^[가-힣\u1100-\u11ff]+$/u;
 const cache=new Map(), MAX=512;
 if(typeof document!=='undefined')document.fonts?.addEventListener('loadingdone',()=>cache.clear());
@@ -42,7 +55,7 @@ export function wrapMetrics(el,{fast=false}={}){
  let gaps=[],wordSplits=0,orphans=0,shortFragments=0,badPunctuation=0,overflow=0;
  for(let i=0;i<rows.length;i++){let row=rows[i],next=rows[i+1],q=row.text.trim();overflow+=row.overflow>.005?1:0;if(next&&!/[\r\n]/.test(text.slice(row.end,next.start))){
   gaps.push(row.gap);let boundary=next.start,prev=text[boundary-1],cur=text[boundary];if(open.test(q))badPunctuation++;if(close.test(next.text.trim()))badPunctuation++;
-  if(prev&&cur&&hangul.test(prev)&&hangul.test(cur)){wordSplits++;let l=boundary-1,r=boundary;while(l>0&&hangul.test(text[l-1]))l--;while(r<text.length&&hangul.test(text[r]))r++;let leftPart=text.slice(l,boundary),rightPart=text.slice(boundary,r);if(suffixes.includes(rightPart)||rightPart.length<=5&&suffixes.some(s=>s.length>1&&rightPart===s.slice(-rightPart.length)))orphans++;else if(leftPart.length<2||rightPart.length<2)shortFragments++}
+  if(prev&&cur&&hangul.test(prev)&&hangul.test(cur)){wordSplits++;let l=boundary-1,r=boundary;while(l>0&&hangul.test(text[l-1]))l--;while(r<text.length&&hangul.test(text[r]))r++;let leftPart=text.slice(l,boundary),rightPart=text.slice(boundary,r);if(protectedCut(text,boundary)||suffixes.includes(rightPart)||rightPart.length<=5&&suffixes.some(s=>s.length>1&&rightPart===s.slice(-rightPart.length)))orphans++;else if(leftPart.length<2||rightPart.length<2)shortFragments++}
  }}
  return {lines:rows,meanGap:gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:0,huge:gaps.filter(x=>x>=.25).length,orphans,badPunctuation,wordSplits,shortFragments,overflow};
 }
@@ -65,11 +78,16 @@ export function chooseWrapPolicy(el,source=el.textContent,physicalWidthMm=null,m
 
 // Narrow adaptive plan: only simple, single-line Korean text; never inserts a character.
 export function selectiveKoreanRows(probe,source){
+ if(source.length>1000&&source.length<=8192&&!/[\t\r\n]/.test(source)&&plainGraphemeSafe(source)){
+  const result=chooseStructuredWrap(probe,source,'adaptive',()=>0,{tryHints:true});if(!result)return null;
+  const spans=result.rows.map(row=>({start:row.start,end:row.end,text:source.slice(row.start,row.end),inkText:source.slice(row.start,row.end).trimEnd()}));
+  return spans.map(row=>row.text).join('')===source?spans:null;
+ }
  if(source.length<15||source.length>1000||!plainGraphemeSafe(source)||/[\n\t\r]/.test(source)||!/[가-힣]/u.test(source))return null;
  const orig=wrapMetrics(probe),prior=orig.lines.slice(0,-1);if(!prior.length||Math.max(...prior.map(r=>r.gap))<.5)return null;
  const st=getComputedStyle(probe),width=probe.getBoundingClientRect().width,ctx=document.createElement('canvas').getContext('2d');ctx.font=[st.fontStyle,st.fontWeight,st.fontSize,st.fontFamily].join(' ');if(st.letterSpacing!=='normal'&&Math.abs(parseFloat(st.letterSpacing))>.001)return null;
  const gs=[...graphemeSegments(source)].map(x=>x.index);gs.push(source.length);const n=gs.length-1,rejected=new Set(),originalMax=Math.max(...prior.map(r=>r.gap));
- function split(at){let l=at,r=at;while(l>0&&hangul.test(source[l-1]))l--;while(r<source.length&&hangul.test(source[r]))r++;if(l===at||r===at)return {mid:false,forbidden:false};let tail=source.slice(at,r);return {mid:true,forbidden:at-l<2||r-at<2||suffixes.includes(tail)||tail.length<=5&&suffixes.some(x=>x.length>1&&tail===x.slice(-tail.length))};}
+ function split(at){let l=at,r=at;while(l>0&&hangul.test(source[l-1]))l--;while(r<source.length&&hangul.test(source[r]))r++;if(l===at||r===at)return {mid:false,forbidden:false};let tail=source.slice(at,r);return {mid:true,forbidden:protectedCut(source,at)||suffixes.includes(tail)||tail.length<=5&&suffixes.some(x=>x.length>1&&tail===x.slice(-tail.length))};}
  const q=probe.cloneNode(false);Object.assign(q.style,{width:'max-content',whiteSpace:'pre',wordBreak:'normal',overflowWrap:'normal'});probe.parentElement.append(q);
  try{for(let attempt=0;attempt<8;attempt++){
   let dp=Array(n+1).fill(Infinity),next=Array(n+1).fill(-1);dp[n]=0;
@@ -132,4 +150,58 @@ export function canonicalPlainLinePlan(el,meta){
  }
  return {text,rows:plan,tabs,width,size,advance,baseline,requiredHeight}
  }finally{probe.remove();ref.remove()}
+}
+
+function keepTailEvidence(src,groups,width){
+ const soft=groups.slice(1).map((g,i)=>[groups[i],g]).filter(([a,b])=>!/[\r\n]/.test(src.slice(a.end,b.start)));
+ let bad=0,gaps=[],cuts=0;
+ for(let [a,b] of soft){let at=b.start;if(protectedCut(src,at)||open.test(src.slice(a.start,a.end).trimEnd())||close.test(src.slice(b.start,b.end).trimStart()))bad++;if(/[가-힣]/u.test(src[at-1]||'')&&/[가-힣]/u.test(src[at]||''))cuts++;gaps.push(Math.max(0,1-(a.right-a.left)/width))}
+ return {bad,cuts,total:gaps.reduce((s,g)=>s+g,0),max:gaps.length?Math.max(...gaps):0,overflow:groups.filter(a=>a.right-a.left>width+.25).length};
+}
+function structuredRows(probe,src,baseOf){
+ let t=document.createTreeWalker(probe,NodeFilter.SHOW_TEXT),rg=document.createRange(),off=0,n,groups=[];
+ while(n=t.nextNode()){if(!n.length)continue;let base=baseOf(getComputedStyle(n.parentElement));for(let {index,segment} of graphemeSegments(n.data)){
+  if(segment.includes('\n'))continue;rg.setStart(n,index);rg.setEnd(n,index+segment.length);let rr=rg.getBoundingClientRect(),y=rr.top+base,prev=groups.at(-1);
+  if(!prev||Math.abs(prev.y-y)>1){prev={y,start:off+index,end:0,left:rr.left,right:rr.left};groups.push(prev)}
+  prev.end=off+index+segment.length;if(segment.trim()){prev.left=Math.min(prev.left,rr.left);prev.right=Math.max(prev.right,rr.right)}
+ }off+=n.length}return groups;
+}
+// Discretionary boundaries are DOM-only; no soft hyphens/newlines in GYO or PDF.
+function measuredHints(el,positions){
+ const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),segments=[];let n,at=0;
+ while(n=walker.nextNode()){segments.push([n,at,at+n.length]);at+=n.length}
+ let p=0;for(const [node,start,end] of segments){let offs=[];while(p<positions.length&&positions[p]<=end){if(positions[p]>start)offs.push(positions[p]-start);p++}
+  for(const off of offs.reverse()){const tail=node.splitText(off);tail.before(document.createElement('wbr'))}
+ }
+}
+function eligibleHints(src){
+ const hints=[];for(let match of src.matchAll(/[가-힣]{6,}/gu)){
+  const word=match[0],tail=protectedTails.find(t=>word.length>t.length&&word.endsWith(t)),last=Math.min(word.length-2,tail?word.length-tail.length-1:word.length-2);
+  for(let j=2;j<=last;j++){hints.push(match.index+j);if(hints.length>2400)return []}
+ }return hints;
+}
+export function chooseStructuredWrap(real,src,mode,baseOf,{paint=false,tryHints=false}={}){
+ if(!['auto','adaptive'].includes(mode)||src.length<15||src.length>8192||!/[가-힣]{5}/u.test(src))return null;
+ const q=real.cloneNode(true);Object.assign(q.style,{position:'fixed',left:'0px',top:'0px',visibility:'hidden',transform:'none',textAlign:'left',wordBreak:'keep-all'});document.body.append(q);try{
+  let width=q.getBoundingClientRect().width;if(!(width>0))return null;
+  let a=structuredRows(q,src,baseOf),old=keepTailEvidence(src,a,width);
+  if(old.max<.25||a.length<2)return null;
+  const valid=(b,n)=>b.length<=a.length&&n.bad===0&&n.overflow<=old.overflow&&n.max+.08<old.max&&n.total+.025*(n.cuts-old.cuts)<old.total;
+  // Prefer discretionary points inside long Hangul words over changing every break.
+  let choices=tryHints?eligibleHints(src):[];
+  if(choices.length&&choices.length<=2400){
+   const hinted=q.cloneNode(true);q.after(hinted);try{measuredHints(hinted,choices);
+    let b=structuredRows(hinted,src,baseOf),n=keepTailEvidence(src,b,width);
+    if(valid(b,n)){if(paint){
+     // Only materialize boundaries that actually wrap. A second canonical read
+     // guards against browsers that change shaping at otherwise unused WBRs.
+     let cuts=new Set(b.slice(1).map(x=>x.start)),used=choices.filter(k=>cuts.has(k));const exact=q.cloneNode(true);q.after(exact);
+     try{measuredHints(exact,used);let verified=structuredRows(exact,src,baseOf);if(verified.length!==b.length||verified.some((v,i)=>v.start!==b[i].start||v.end!==b[i].end))used=choices}
+     finally{exact.remove()}real.style.wordBreak='keep-all';measuredHints(real,used)
+    }return {rows:b,kind:'hints'}}
+   }finally{hinted.remove()}
+  }
+  q.style.wordBreak='normal';let b=structuredRows(q,src,baseOf),now=keepTailEvidence(src,b,width);
+  if(valid(b,now)){if(paint)real.style.wordBreak='normal';return {rows:b,kind:'normal'}}return null;
+ }finally{q.remove()}
 }
