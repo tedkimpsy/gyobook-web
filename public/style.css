@@ -302,3 +302,8 @@ footer .page-view-controls{display:flex;align-items:center;gap:8px}footer .page-
 .design-config{max-width:740px;margin:auto;gap:14px}.design-preview{display:grid;place-items:stretch;gap:8px;padding:12px;min-height:0;background:#f7f9f8}.design-preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:#344940}.design-preview-toolbar button{border:1px solid #cbd8d2;border-radius:7px;padding:5px 10px;background:white;font:inherit;color:#344940}.design-preview-strip{display:grid;gap:3px;min-width:0}.design-preview-strip-label{font-size:12px;color:#61726b}.design-preview-scroll{overflow-x:auto;max-width:100%;background:white;border:1px solid #e2e8e4;border-radius:6px;min-width:0;display:block}.design-preview-scroll.empty{font-size:13px;color:#61726b;padding:10px}.design-preview-paper{margin-inline:auto;flex:none;min-width:max-content}.design-preview-paper .element{box-sizing:border-box}
 
 .design-config{gap:10px}.design-config .field{margin:0;gap:5px}.design-preview{gap:6px;padding:10px}
+
+/* Ephemeral logical story selection, never exported or saved. */
+.flow-cross-selected{outline:1px solid #6b9dc4!important;background-color:rgba(86,150,207,.13)!important}
+
+.flow-cross-partial{outline:1px dashed #6b9dc4!important}

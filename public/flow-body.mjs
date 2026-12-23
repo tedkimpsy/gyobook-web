@@ -19,7 +19,7 @@ function skinNativeHeight(e,family,text){let c=document.createElement('canvas').
 const measureCache=new Map();let measuredChars=0;const MAX_MEASURE_CHARS=1600000,MAX_MEASURE_ENTRIES=1600;
 export function clearFlowMetrics(){measureCache.clear();measuredChars=0}
 if(typeof document!=='undefined'&&document.fonts){for(let event of ['loading','loadingdone','loadingerror'])document.fonts.addEventListener(event,clearFlowMetrics)}
-function metrics(doc,e,index,mode='auto'){let p=null,family=itemFont(doc,index),role=Number(doc.meta.objectMap.get(index)?.get('GYO_ROLE')?.trim().split(/\s+/)[2]||1),skin=(doc.meta.keyMap.get('GYO_SKIN')||[]).some(line=>Number(line.trim().split(/\s+/)[1])===role),ty=nativeTypo(doc,index,e),precision=getComputedStyle(document.getElementById('paper')||document.body).textRendering,styleKey=JSON.stringify([family,e.w,e.pt,e.bold,e.step,mode,skin,ty.weight,ty.tracking,precision]);const create=()=>{p=document.createElement('div');Object.assign(p.style,{position:'fixed',left:'-10000px',top:0,visibility:'hidden',width:e.w*96/25.4+'px',fontFamily:'"'+family+'",Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:ty.weight,letterSpacing:ty.tracking,textRendering:precision,lineHeight:String(e.step),whiteSpace:'pre-wrap',tabSize:'48px',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});document.body.append(p)};return {height:(t,adapt=false,limit=Infinity)=>{let key=t.length<=32000&&document.fonts?.status!=='loading'?styleKey+(adapt?'A':'R')+t:null;if(key!==null&&measureCache.has(key)){let v=measureCache.get(key);measureCache.delete(key);measureCache.set(key,v);return v}if(!p)create();p.style.wordBreak='keep-all';p.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';if(adapt)applyAdaptive(p,p.textContent,e.w,mode);let v=Math.max(p.scrollHeight,p.getBoundingClientRect().height)+Math.max(0,baselineOffset(p));if(v>limit)return v;v=Math.max(v,makeNativeRichMeter(t,[],e,family,!!doc.meta.objectMap.get(index)?.get('GYO_KWORD'),{integerAdvances:'upper',weight:ty.weight,tracking:ty.tracking}).height(0,t.length,e.w)*96/25.4);if(key!==null){measureCache.set(key,v);measuredChars+=key.length;while(measureCache.size>MAX_MEASURE_ENTRIES||measuredChars>MAX_MEASURE_CHARS){let k=measureCache.keys().next().value;measuredChars-=k.length;measureCache.delete(k)}}return v},close:()=>p?.remove()}}
+function metrics(doc,e,index,mode='auto'){let p=null,family=itemFont(doc,index),role=Number(doc.meta.objectMap.get(index)?.get('GYO_ROLE')?.trim().split(/\s+/)[2]||1),skin=(doc.meta.keyMap.get('GYO_SKIN')||[]).some(line=>Number(line.trim().split(/\s+/)[1])===role),ty=nativeTypo(doc,index,e),precision=getComputedStyle(document.getElementById('paper')||document.body).textRendering,styleKey=JSON.stringify([family,e.w,e.pt,e.bold,e.step,mode,skin,ty.weight,ty.tracking,precision]);const create=()=>{p=document.createElement('div');p.dataset.flowMetricProbe='1';Object.assign(p.style,{position:'fixed',left:'-10000px',top:0,visibility:'hidden',width:e.w*96/25.4+'px',fontFamily:'"'+family+'",Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:ty.weight,letterSpacing:ty.tracking,textRendering:precision,lineHeight:String(e.step),whiteSpace:'pre-wrap',tabSize:'48px',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});document.body.append(p)};return {height:(t,adapt=false,limit=Infinity)=>{let key=t.length<=32000&&document.fonts?.status!=='loading'?styleKey+(adapt?'A':'R')+t:null;if(key!==null&&measureCache.has(key)){let v=measureCache.get(key);measureCache.delete(key);measureCache.set(key,v);return v}if(!p)create();p.style.wordBreak='keep-all';p.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';if(adapt)applyAdaptive(p,p.textContent,e.w,mode);let v=Math.max(p.scrollHeight,p.getBoundingClientRect().height)+Math.max(0,baselineOffset(p));if(v>limit)return v;v=Math.max(v,makeNativeRichMeter(t,[],e,family,!!doc.meta.objectMap.get(index)?.get('GYO_KWORD'),{integerAdvances:'upper',weight:ty.weight,tracking:ty.tracking}).height(0,t.length,e.w)*96/25.4);if(key!==null){measureCache.set(key,v);measuredChars+=key.length;while(measureCache.size>MAX_MEASURE_ENTRIES||measuredChars>MAX_MEASURE_CHARS){let k=measureCache.keys().next().value;measuredChars-=k.length;measureCache.delete(k)}}return v},close:()=>p?.remove()}}
 
 // Placement uses a conservative native upper meter. Portable output preflight instead
 // may accept the exact same canonical plain SVG projection that the portable exporter
@@ -61,11 +61,19 @@ function noteBoundaryCut(text,cut,info){
  if(word&&word[0].length<=40)return word.index;
  let g=Array.from(seg.segment(prefix.trimEnd())).at(-1);return g?g.index:j;
 }
-function reflowStoryCore(doc,id,text,caret,affinity="forward",mode='auto',excludeExtra=()=>false,startAt=0){
+function reflowStoryCore(doc,id,text,caret,affinity="forward",mode='auto',excludeExtra=()=>false,startAt=0,reuseSuffix=false){
  if(!canFlow(doc,id))throw Error('현재 문서의 본문을 안전하게 자동 배치할 수 없습니다.');
  if(doc.meta.keyMap.has('GYO_NOTE'))mode='keep';
  let old=storyItems(doc,id),noteInfo=noteStoryInfo(doc,old),links=validateStoryLinks(doc,old,text),base=old[startAt].e,first=old[0].i,newItems=old.slice(0,startAt).map(x=>x.e),offset=newItems.reduce((n,e)=>n+e.text.length,0),left=text.slice(offset),target=null,boundaryBase=offset,boundaryText=left,boundaries=left.length>=10000&&!links.size&&!noteInfo?graphemeEnds(left):null,meta=readDocumentMeta(doc),ex=e=>storyId(e)===id||excludeExtra(e);
  if(doc.meta.keyMap.has('GYO_NOTE'))validateNoteText(noteInfo,text);
+ let oldOffsets=null,oldDelta=0,stableSuffixStart=Infinity;
+ if(reuseSuffix){
+  oldOffsets=new Map();let n=0;for(let [j,x] of old.entries()){oldOffsets.set(n,j);n+=x.e.text.length}
+  let oldText=old.map(x=>x.e.text).join('');oldDelta=text.length-oldText.length;
+  let common=0,limit=Math.min(text.length,oldText.length);while(common<limit&&text.charCodeAt(text.length-1-common)===oldText.charCodeAt(oldText.length-1-common))common++;
+  stableSuffixStart=oldText.length-common;
+ }
+
  // Determine the original starting frame; preserve explicit start y, but move down past any fixed obstacle.
  let f=pageFrames(meta,base.page),dist=q=>Math.hypot(Math.max(q.x-base.x,0,base.x-q.x-q.w),Math.max(q.y-base.y,0,base.y-q.b));let startFrame=f.reduce((j,q,i)=>dist(q)<dist(f[j])?i:j,0);
  let stop=false;
@@ -80,6 +88,14 @@ function reflowStoryCore(doc,id,text,caret,affinity="forward",mode='auto',exclud
    e.text=part;e.h=h;newItems.push(e);
    if(target===null&&(caret<offset+cut||caret===offset+cut&&(cut===left.length||affinity==="backward")))target={slot:newItems.length-1,position:Math.max(0,caret-offset),page:pg};
    offset+=cut;left=left.slice(cut);if(!left){stop=true;break}
+   // Same unchanged UTF-16 suffix, same next original physical slot:
+   // further layout is already known. Preserve existing slot records.
+   if(oldOffsets&&offset-oldDelta>=stableSuffixStart){let j=oldOffsets.get(offset-oldDelta),prev=old[j-1]?.e;
+    if(j===newItems.length&&j<old.length&&prev&&prev.page===e.page&&prev.x===e.x&&prev.y===e.y&&prev.w===e.w){
+     for(let k=j;k<old.length;k++){let x=old[k].e,n=x.text.length;newItems.push(x);if(target===null&&(caret<offset+n||caret===offset+n&&(k===old.length-1||affinity==='backward')))target={slot:newItems.length-1,position:Math.max(0,caret-offset),page:x.page};offset+=n}
+     left='';stop=true;break
+    }
+   }
   }
  }
  if(!stop||!newItems.length)throw Error('안전한 본문 배치 공간이 없습니다.');
@@ -196,27 +212,27 @@ export function reflowStory(doc,id,text,caret,affinity='forward',mode='auto'){
  let changed=d.pages!==doc.pages||JSON.stringify(snapshot(d))!==before;Object.assign(doc,{items:d.items,pages:d.pages,tail:d.tail,meta:d.meta,images:d.images});
  return {...r,index,linkedFlow:changed}
 }
-// Editing the tail of a sole ordinary story cannot change preceding source
-// ranges. Recompute the preceding and final slots together so the seam is
+// Editing a sole ordinary story cannot change preceding source
+// ranges. Recompute the preceding and edited slots together so the seam is
 // measured normally; never regenerate already laid-out, untouched pages.
 // Scope excludes linked objects, notes, styling, grids and protected roles.
 // Any old unsafe frame remains subject to the ordinary PDF preflight.
-function plainTailStart(doc,a,i,mode){
- if(mode!=='auto'||a.length<4||a.at(-1).i!==i||doc.items.length!==a.length||doc.images.length||[...doc.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO'].includes(k)))return 0;
+function plainEditStart(doc,a,i,mode,deletePrevious){
+ let at=a.findIndex(x=>x.i===i);if(mode!=='auto'||a.length<4||at<0||doc.items.length!==a.length||doc.images.length||[...doc.meta.keyMap.keys()].some(k=>!['GYO_LAYOUT','GYO_LAYOUT_H','GYO_FOLIO'].includes(k)))return -1;
  let m=readDocumentMeta(doc),frameOrder=-1,first=a[0].e,style=['pt','step','bold','align','fg','bg','stroke','idx'];
- if(m.layout.regions.length||m.layout.columns<1||a.some(({e})=>e.kind||e.type||e.group||e.data!==first.data||!e.text||style.some(k=>e[k]!==first[k])))return 0;
+ if(m.layout.regions.length||m.layout.columns<1||a.some(({e})=>e.kind||e.type||e.group||e.data!==first.data||!e.text||style.some(k=>e[k]!==first[k])))return -1;
  for(let j=0;j<a.length;j++){let e=a[j].e,f=pageFrames(m,e.page),k=f.findIndex(x=>Math.abs(x.x-e.x)<.0001&&Math.abs(x.w-e.w)<.0001&&e.y>=x.y-.0001&&e.y+e.h<=x.b+.0001);
-  if(k<0||j&&Math.abs(e.y-f[k].y)>.0001)return 0;let n=e.page*m.layout.columns+k;if(j&&n!==frameOrder+1)return 0;frameOrder=n;
+  if(k<0||j&&Math.abs(e.y-f[k].y)>.0001)return -1;let n=e.page*m.layout.columns+k;if(j&&n!==frameOrder+1)return -1;frameOrder=n;
  }
  // A short preceding fragment can involve an unmeasured paragraph/word
  // boundary. Retain full route rather than assuming a fixed prefix.
- if(a.at(-2).e.text.length<80)return 0;
- return a.length-2;
+ let start=Math.max(0,at-(deletePrevious?2:1));if(start>0&&a[start].e.text.length<80)return 0;
+ return start;
 }
 export function logicalEdit(doc,i,value,caret,deletePrevious=false,mode='auto'){
  let id=storyId(doc.items[i]),a=storyItems(doc,id),full='',before=0;
  for(let {e,i:j} of a){if(j===i){before=full.length;full+=value}else full+=e.text}
  let pos=before+caret;
- if(deletePrevious&&pos>0){let previous=Array.from(seg.segment(full.slice(0,pos))).at(-1);full=full.slice(0,previous.index)+full.slice(pos);pos=previous.index}
- let start=!deletePrevious?plainTailStart(doc,a,i,mode):0;return start?reflowStoryCore(doc,id,full,pos,"forward",mode,()=>false,start):reflowStory(doc,id,full,pos,deletePrevious?"backward":"forward",mode)
+ if(deletePrevious&&pos>0){let previous=seg.segment(full.slice(0,pos)).containing(pos-1);full=full.slice(0,previous.index)+full.slice(pos);pos=previous.index}
+ let start=plainEditStart(doc,a,i,mode,deletePrevious),affinity=deletePrevious?"backward":"forward";return start>=0?reflowStoryCore(doc,id,full,pos,affinity,mode,()=>false,start,true):reflowStory(doc,id,full,pos,affinity,mode)
 }

@@ -1,8 +1,21 @@
-# Gyobook Web / 교재공방 Web R0.4.45
+# Gyobook Web / 교재공방 Web R0.4.46
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.46** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.46). 원본 GYO950/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본·교정본 각22. 기존 R54.5와 사용자 원본 문서를 변경하지 않습니다.
+- **시작 화면:** feature/chart 503·빈 데이터·느린 정상·누락 글꼴, 실제 5 DPR ×30조건. 실패 시 편집기 부분 화면을 노출하지 않고 한국어 재시도, 성공 시 전체 편집기. Windows native/portable/unavailable 구분 추가4조건, 물리 모니터가 아닌 브라우저 에뮬레이션.
+- **본문 연속 선택:** 실제3쪽 6,529자 및 비균등 혼합2단의 페이지 경계 선택/잘라내기/붙여넣기/삭제/Enter/Backspace/UndoRedo·저장/재열기/PDF, native12. 혼합 이미지·독립 story는 보호합니다.
+- **리스트·스타일:** Ctrl+A/부분 마우스 교체 시 자동 번호·글머리 보존; 실제 H1–4/제목+내용796–799/목록/체크/구분선19개, native6. 상위 머리말·꼬리말 개별 쪽 조회/예외/해제 및 토큰/no-op/invalid97/Cancel. 4쪽 공통/개별/해제 각3 PDF text 정확. 제목3과 본문2→3쪽 12pt/1.7 reflow native/PDF 원문 정확.
+- **가계도:** 결혼 등 사건 날짜 직접 적용과 선택 변경 유지, 윤년/중복/invalid 차단, 로컬 history100. 실제 건강/구분·8 union 편집, 정식·간편·혼합세대, native 원본 및 PDF 검사.
+- **장문 중간 입력:** 23쪽 p50/p95 131.5/255.7ms, 81쪽117.4/319.7ms (이전1,543/4,454 및28,178/34,557ms). 실제60회 첫 문장/커서 안정 및104쪽 전체 조판 원문. 모든 후속 페이지 재조판 최악8.25초 남아 완전 응답성으로 판정하지 않습니다.
+- **원본·서식:** archive323 actual GUI/source/native, worksheet61 실제 편집/native; 대표 Web PDF 및 추가 전수 검수 지속. 이전 브라우저 1268/1268 no-op exact 유지. 글로벌 설정 독립2문서 실제 보존 및 browser DPI15 화면.
+- 115개 기준: 68 verified / 29 verified_limited / 18 partial ([matrix](functional-spec-web-115.csv)). 실제 Mac/물리 모니터/IME/종이 인쇄 및 모든 복합 문서 조판을 완료했다고 주장하지 않습니다.
+
+**Independent Linux final gate:** exact932 seal, 1,022 canonical bank hashes; core smoke10p, historic400/repaired3p4,420, workbook60p, chart42, preflight3p, restore7. Actual startup30/30 (5 DPR×6 conditions), list Ctrl+A/partial/keys and 1p19 elements/PDF, 3p plain/4p unequal-grid cross-selection/clipboard/history/PDF. Clinical health7/union9/mixed10/reproductive13 actual PDF and history; B11 master/local inheritance/invalid/title/body/bound story source+PDF+history; middle60 source exact, Enter/Backspace/table90. Windows staged smoke10p/clip3p PASS. Concurrent Linux p50/p95 190.8/461.4ms and276.5/705.7ms (distinct from controlled Windows measurements above); full downstream reflow can still take 8.25s. No physical paper.
+
+## 이전 버전 / Previous stable review (R0.4.45)
 
 **Web R0.4.45** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.45). 원본 GYO950/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본/교정본 각22. 기존 R54.5 및 사용자 원본 파일은 자동 변경하지 않습니다.
 - **장문 입력:** 23쪽/81쪽 실제 각각30회, p50/p95 111.5/155ms 및45.1/102.5ms (이전 1,179/3,467ms 및27,174/30,538ms). 전체104쪽 조판·원문·PDF 비교/native strict2, 첫 화면·커서60회, 실제 경계 Enter/붙여넣기/Backspace/UndoRedo. 단일 일반 연속 본문만 최적화, 복합 구조는 기존 방식 유지. 물리60fps 판정이 아닙니다.

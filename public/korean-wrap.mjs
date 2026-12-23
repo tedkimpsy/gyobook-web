@@ -10,11 +10,34 @@ const cache=new Map(), MAX=512;
 if(typeof document!=='undefined')document.fonts?.addEventListener('loadingdone',()=>cache.clear());
 function remember(k,v){cache.set(k,v);if(cache.size>MAX)cache.delete(cache.keys().next().value);return v}
 const fallback={lines:[],meanGap:0,huge:0,orphans:0,badPunctuation:0,wordSplits:0,shortFragments:0,overflow:0};
-export function wrapMetrics(el){
+// Exact row discovery for a single bundled face, ordinary LTR BMP Hangul
+// and ASCII. Binary-search DOM row boundaries instead of querying every glyph.
+// The general grapheme/range path remains authoritative for all other text.
+function plainDomRows(node,text,range,left,style){
+ if(!/^[\x20-\x7e\n\uac00-\ud7a3]*$/u.test(text)||!/^["']?Pretendard["']?(?:,|$)/i.test(style.fontFamily)||style.direction!=='ltr'||style.textAlign!=='left')return null;
+ const cache=new Map(),rect=i=>{if(cache.has(i))return cache.get(i);range.setStart(node,i);range.setEnd(node,i+1);let r=range.getBoundingClientRect(),x={key:Math.round(r.top*10)/10,right:r.right};cache.set(i,x);return x},groups=new Map();
+ for(let start=0;start<text.length;){
+  if(text[start]==='\n'){start++;continue}
+  let end=text.indexOf('\n',start);if(end<0)end=text.length;
+  while(start<end){
+   let at=start,k=rect(at).key,last=rect(end-1).key;if(last<k)return null;
+   if(last===k)at=end;
+   else{let lo=start+1,hi=end;while(lo<hi){let mid=(lo+hi)>>>1;if(rect(mid).key===k)lo=mid+1;else hi=mid}at=lo}
+   if(at<=start||rect(at-1).key!==k||at<end&&rect(at).key<=k)return null;
+   let ink=at;while(ink>start&&text[ink-1]===' ')ink--;
+   let right=ink>start?Math.max(left,rect(ink-1).right):left;
+   if(ink>start&&rect(ink-1).key!==k)return null;
+   let prev=groups.get(k);if(prev){prev.end=at;if(ink>start){prev.right=Math.max(prev.right,right);prev.inkEnd=ink}}else groups.set(k,{start,end:at,right,inkEnd:ink>start?ink:start});
+   start=at
+  }
+ }
+ return groups
+}
+export function wrapMetrics(el,{fast=false}={}){
  let node=el.firstChild;if(!node||node.nodeType!==3)return {...fallback};
  let text=node.textContent,st=getComputedStyle(el),r=el.getBoundingClientRect(),left=r.left+parseFloat(st.paddingLeft||0)+parseFloat(st.borderLeftWidth||0),width=r.width-parseFloat(st.borderLeftWidth||0)-parseFloat(st.borderRightWidth||0)-parseFloat(st.paddingLeft||0)-parseFloat(st.paddingRight||0),edge=left+width;
- if(width<=0)return {...fallback};let groups=new Map(),range=document.createRange();
- for(let p of graphemeSegments(text)){if(p.segment==='\n'||p.segment==='\r\n')continue;range.setStart(node,p.index);range.setEnd(node,p.index+p.segment.length);let rect=range.getBoundingClientRect(),key=Math.round(rect.top*10)/10,g=groups.get(key);if(!g){g={start:p.index,end:p.index,right:left,inkEnd:p.index};groups.set(key,g)}g.end=p.index+p.segment.length;if(!/^\s+$/u.test(p.segment)){g.right=Math.max(g.right,rect.right);g.inkEnd=g.end}}
+ if(width<=0)return {...fallback};let range=document.createRange(),quick=fast?plainDomRows(node,text,range,left,st):null,groups=quick??new Map();
+ if(!quick)for(let p of graphemeSegments(text)){if(p.segment==='\n'||p.segment==='\r\n')continue;range.setStart(node,p.index);range.setEnd(node,p.index+p.segment.length);let rect=range.getBoundingClientRect(),key=Math.round(rect.top*10)/10,g=groups.get(key);if(!g){g={start:p.index,end:p.index,right:left,inkEnd:p.index};groups.set(key,g)}g.end=p.index+p.segment.length;if(!/^\s+$/u.test(p.segment)){g.right=Math.max(g.right,rect.right);g.inkEnd=g.end}}
  let rows=[...groups.values()].map(x=>({...x,text:text.slice(x.start,x.end),gap:Math.max(0,edge-x.right)/width,overflow:Math.max(0,x.right-edge)/width}));
  let gaps=[],wordSplits=0,orphans=0,shortFragments=0,badPunctuation=0,overflow=0;
  for(let i=0;i<rows.length;i++){let row=rows[i],next=rows[i+1],q=row.text.trim();overflow+=row.overflow>.005?1:0;if(next&&!/[\r\n]/.test(text.slice(row.end,next.start))){
@@ -31,7 +54,7 @@ function canonicalProbe(style,source){let q=document.createElement('div');q.lang
 export function chooseWrapPolicy(el,source=el.textContent,physicalWidthMm=null,mode='auto'){
  if(mode==='keep'||typeof source!=='string'||source.length<15||source.length>8192||!/[가-힣]/u.test(source))return 'keep-all';
  const style=canonicalStyle(el,physicalWidthMm),key=JSON.stringify([source,style.width,style.fontFamily,style.fontSize,style.fontWeight,style.fontStyle,style.lineHeight,style.letterSpacing,style.textRendering,style.tabSize,mode]);if(cache.has(key))return cache.get(key);const p=canonicalProbe(style,source);try{
-  let a=wrapMetrics(p);if(a.meanGap<.07&&!a.huge)return remember(key,'keep-all');p.style.wordBreak='normal';let b=wrapMetrics(p);
+  let fast=el.dataset.flowMetricProbe==='1',a=wrapMetrics(p,{fast});if(a.meanGap<.07&&!a.huge)return remember(key,'keep-all');p.style.wordBreak='normal';let b=wrapMetrics(p,{fast});
   // Keep the source intact. Relax only when visual gain exceeds added split cost, never
   // knowingly add suffix-only lines or illegal punctuation, and avoid additional lines.
   const score=m=>m.meanGap+.035*m.huge+.012*m.wordSplits+.065*m.shortFragments+2*m.orphans+2*m.badPunctuation+2*m.overflow;
