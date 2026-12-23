@@ -4,6 +4,7 @@ import hashlib,pathlib,platform,subprocess,tarfile,sys,tempfile,json,os
 r=pathlib.Path(__file__).resolve().parent
 manifest=json.loads((r/'manifest.json').read_text(encoding='utf8'))
 for n,expected in manifest['sha256'].items():
+ if n.lower().replace(chr(92),'/').endswith('/hunspell.dll') and sys.platform!='win32':continue
  p=r/n
  if hashlib.sha256(p.read_bytes()).hexdigest()!=expected:raise SystemExit('Checksum failed: '+n)
 if sys.platform=='win32':

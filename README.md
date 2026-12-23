@@ -1,11 +1,11 @@
-# Gyobook Web / 교재공방 Web R0.4.23
+# Gyobook Web / 교재공방 Web R0.4.24.1
 
-Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.23 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.24.1 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
 ## Start locally
 - Prerequisites: Node.js 24.x, Python 3.12, Typst 0.15.1 for formula/annotation preview and optional features, and Chrome/Chromium. Python packages are pinned in requirements-portable.txt. Install with python -m pip install -r requirements-portable.txt, then python -m playwright install chromium. For non-default executables set GYO_NODE, GYO_PYTHON, GYO_TYPST and GYO_CHROME. No third-party browser/Python/Electron runtime bundles are redistributed here.
 - Windows: double-click Start-Web-Portable.cmd. Common chart/genogram Windows binaries are included with their project source (engine/); if rebuilding, build_engine.cmd uses Visual Studio Build Tools 2022. Local Windows system fonts are detected when available, not distributed.
-- Linux/macOS: install a C++17 compiler, run sh build_engine.sh then sh start-web-portable.sh. Bundled open licensed dictionaries are included; Hunspell shared library for Linux/macOS is installed/built separately. Optional Kiwi model not required.
+- Linux/macOS: install a C++17 compiler and libhunspell development headers, run sh build_engine.sh then sh start-web-portable.sh. Use a Python virtual environment; activate it before the launcher or set GYO_PYTHON explicitly. On Linux, install browser system dependencies with python -m playwright install --with-deps chromium (requires appropriate administrative authorization). The launcher discovers Chromium via the selected Python Playwright runtime; explicitly set GYO_CHROME if required. Bundled open licensed dictionaries are included; Hunspell shared library for Linux/macOS is installed/built separately. Optional Kiwi model not required.
 - Browse the localhost URL printed by the server; never expose its local-only interface to an untrusted network.
 - Run python qa/smoke-review.py to verify local PDF generation: 2-page mixed orientation, student-only exam, signed NPS chart and 22 formulas (6 pages). Uses synthetic GYO fixtures only, temporary output and 300 DPI page renders. No upload.
 
@@ -21,3 +21,7 @@ The project owner makes this source available for public review/testing. No gene
 
 ## R0.4.23 changes
 Latest stable core updates: mixed one/two/three-column document flow, footnote and reference anchors, list/rich editing, path-node and timeline editors, genogram and grid handling. The original bank is unchanged (950 GYO, 72 assets). Additional synthetic fixtures are qa/r0423-*.gyo. The prior source is preserved by tag web-r0.4.22.
+
+## R0.4.24.1 changes
+
+Browser discovery now uses the selected Python environment and automatically locates the installed Chromium. Linux/macOS launcher honors runtime overrides and active venv. The editor waits for actual default font loading, preserves selection and adds local Save As/PDF location UI where supported, explicit shape fill opacity and improved command/menu behavior. The previous stable source remains under tag web-r0.4.23. System fonts are not redistributed. Native Windows program and Electron runtime are separate projects.

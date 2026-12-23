@@ -1,3 +1,4 @@
+import {validateStoryLinks,safeLinkCut} from './story-links.mjs';
 import {applyAdaptive} from './korean-wrap.mjs';
 import {layout,dimensions,makeItem,itemFont} from './gyo.mjs';
 import {readDocumentMeta} from './document-meta.mjs';
@@ -7,7 +8,13 @@ export function storyId(e){return e?.kind===0&&tag.test(e.data)?e.data:null}
 export function newStory(){return 'webflow:v1:'+crypto.randomUUID()}
 export function storyItems(doc,id){return doc.items.map((e,i)=>({e,i})).filter(x=>storyId(x.e)===id)}
 export function canFlow(doc,id){return canMixedFlow(doc,id,storyId)}
-function metrics(doc,e,index,mode='auto'){let p=document.createElement('div');let family=itemFont(doc,index);Object.assign(p.style,{position:'fixed',left:'-10000px',top:0,visibility:'hidden',width:e.w*96/25.4+'px',fontFamily:'"'+family+'",Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:e.bold?'600':'400',lineHeight:String(e.step),whiteSpace:'pre-wrap',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});document.body.append(p);return {height:(t,adapt=false)=>{p.style.wordBreak='keep-all';p.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';if(adapt)applyAdaptive(p,p.textContent,e.w,mode);return p.scrollHeight},close:()=>p.remove()}}
+// Exact text-measurement cache; scoped to the current document/font environment.
+// A hit replaces the same DOM measurement, not a guessed line-break decision.
+const measureCache=new Map();let measuredChars=0;const MAX_MEASURE_CHARS=1600000,MAX_MEASURE_ENTRIES=1600;
+export function clearFlowMetrics(){measureCache.clear();measuredChars=0}
+if(typeof document!=='undefined'&&document.fonts){for(let event of ['loading','loadingdone','loadingerror'])document.fonts.addEventListener(event,clearFlowMetrics)}
+function metrics(doc,e,index,mode='auto'){let p=null,family=itemFont(doc,index),styleKey=JSON.stringify([family,e.w,e.pt,e.bold,e.step,mode]);const create=()=>{p=document.createElement('div');Object.assign(p.style,{position:'fixed',left:'-10000px',top:0,visibility:'hidden',width:e.w*96/25.4+'px',fontFamily:'"'+family+'",Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:e.bold?'600':'400',lineHeight:String(e.step),whiteSpace:'pre-wrap',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});document.body.append(p)};return {height:(t,adapt=false)=>{let key=t.length<=32000&&document.fonts?.status!=='loading'?styleKey+(adapt?'A':'R')+t:null;if(key!==null&&measureCache.has(key)){let v=measureCache.get(key);measureCache.delete(key);measureCache.set(key,v);return v}if(!p)create();p.style.wordBreak='keep-all';p.textContent=t.endsWith('\n')?t+'\u200b':t||'\u200b';if(adapt)applyAdaptive(p,p.textContent,e.w,mode);let v=p.scrollHeight;if(key!==null){measureCache.set(key,v);measuredChars+=key.length;while(measureCache.size>MAX_MEASURE_ENTRIES||measuredChars>MAX_MEASURE_CHARS){let k=measureCache.keys().next().value;measuredChars-=k.length;measureCache.delete(k)}}return v},close:()=>p?.remove()}}
+
 function split(text,maxHeight,measure){
  if(measure(text)<=maxHeight)return text.length;
  const boundaries=[0,...Array.from(seg.segment(text),x=>x.index+x.segment.length)];let lo=0,hi=boundaries.length-1;while(lo<hi){let m=Math.ceil((lo+hi)/2);if(measure(text.slice(0,boundaries[m]))<=maxHeight)lo=m;else hi=m-1}
@@ -19,7 +26,7 @@ function split(text,maxHeight,measure){
 export function reflowStory(doc,id,text,caret,affinity="forward",mode='auto'){
  if(!canFlow(doc,id))throw Error('현재 문서의 본문을 안전하게 자동 배치할 수 없습니다.');
  if(doc.meta.keyMap.has('GYO_NOTE')){if(/[\uE001-\uF8FF]/.test(text))throw Error('본문에 주석 표시를 직접 붙여 넣을 수 없습니다. 주석 메뉴를 이용하세요.');mode='keep'}
- let old=storyItems(doc,id),base=old[0].e,first=old[0].i,newItems=[],left=text,offset=0,target=null,meta=readDocumentMeta(doc),ex=e=>storyId(e)===id;
+ let old=storyItems(doc,id),links=validateStoryLinks(doc,old,text),base=old[0].e,first=old[0].i,newItems=[],left=text,offset=0,target=null,meta=readDocumentMeta(doc),ex=e=>storyId(e)===id;
  // Determine the original starting frame; preserve explicit start y, but move down past any fixed obstacle.
  let f=pageFrames(meta,base.page),dist=q=>Math.hypot(Math.max(q.x-base.x,0,base.x-q.x-q.w),Math.max(q.y-base.y,0,base.y-q.b));let startFrame=f.reduce((j,q,i)=>dist(q)<dist(f[j])?i:j,0);
  let stop=false;
@@ -30,7 +37,7 @@ export function reflowStory(doc,id,text,caret,affinity="forward",mode='auto'){
    let y=pg===base.page&&slot.frame===startFrame?Math.max(base.y,slot.y):slot.y;
    if(slot.b-y<base.pt*25.4/72*base.step+1)continue;
    let e=makeItem({...base,page:pg,x:slot.x,y,w:slot.w,raw:undefined,original:undefined});let m=metrics(doc,e,first,mode),remaining=slot.b-y,cut,part,h;
-   try{cut=split(left,Math.floor(remaining*96/25.4)-2,m.height);if(cut<left.length&&left[cut]==='\n')cut++;part=left.slice(0,cut);h=Math.min(remaining,Math.max(base.pt*25.4/72*base.step+1,m.height(part,true)*25.4/96+.5))}catch(err){if(left.length&&err.message.includes('폭'))continue;throw err}finally{m.close()}
+   try{cut=split(left,Math.floor(remaining*96/25.4)-2,m.height);if(cut<left.length&&left[cut]==='\n')cut++;cut=safeLinkCut(left,cut,links);if(!cut&&left.length)continue;part=left.slice(0,cut);h=Math.min(remaining,Math.max(base.pt*25.4/72*base.step+1,m.height(part,true)*25.4/96+.5))}catch(err){if(left.length&&err.message.includes('폭'))continue;throw err}finally{m.close()}
    e.text=part;e.h=h;newItems.push(e);
    if(target===null&&(caret<offset+cut||caret===offset+cut&&(cut===left.length||affinity==="backward")))target={slot:newItems.length-1,position:Math.max(0,caret-offset),page:pg};
    offset+=cut;left=left.slice(cut);if(!left){stop=true;break}

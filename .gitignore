@@ -1,7 +1,15 @@
-node_modules/
-runtime/
+# Local Linux/macOS engine build products only (Windows review binaries retained).
+/bin/chart_cli
+/bin/genogram-cli
+/SpellModules/Spellcheck_PoC/bin/libhunspell.so
+/SpellModules/Spellcheck_PoC/bin/libhunspell.1.7.6.dylib
+# Local interpreter environment and caches.
+/.venv/
 __pycache__/
 *.pyc
+
+node_modules/
+runtime/
 *.log
 *.obj
 *.pdb

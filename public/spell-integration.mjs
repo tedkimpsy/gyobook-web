@@ -11,9 +11,9 @@ export function makeProofHost(h){
  const storeKey='gyobook-spell-dictionary-v1';
  const load=()=>{try{const d=JSON.parse(localStorage.getItem(storeKey)||'{}');return {allow:Array.isArray(d.allow)?d.allow:[],terms:Array.isArray(d.terms)?d.terms:[],ignore:[]}}catch{return{allow:[],terms:[],ignore:[]}}};
  const save=d=>{localStorage.setItem(storeKey,JSON.stringify({allow:d.allow??[],terms:d.terms??[]}));rendered()};
- const permitted=(d,i)=>{const x=d.items[i];if(!x||x.kind!==0||!x.text.trim()||x.w<=0||x.h<=0||h.editReason(d,i))return false;try{return !h.classifyExport(d).restricted&&(h.tableFor(d,i)||!h.isStructured(i))}catch{return false}};
- function getDocFields(){const d=h.getDoc(),rev=h.getRevision();if(h.classifyExport(d).restricted)return [];
-   return d.items.flatMap((e,i)=>{if(!permitted(d,i))return[];let t=h.tableFor(d,i);return[{id:String(i),title:t?(e.page+1)+'\ucabd \xb7 \ud45c '+(t.row+1)+'\ud589 '+(t.col+1)+'\uc5f4':(e.page+1)+'\ucabd \xb7 '+(e.group?'\ub3c4\ud574':'\ubcf8\ubb38'),text:e.text,revision:rev,composing:false}]})}
+ const permitted=(d,i,prechecked=false)=>{const x=d.items[i];if(!x||x.kind!==0||!x.text.trim()||x.w<=0||x.h<=0||h.editReason(d,i))return false;try{return (prechecked||!h.classifyExport(d).restricted)&&(h.tableFor(d,i)||!h.isStructured(i))}catch{return false}};
+ function getDocFields(page=null){const d=h.getDoc(),rev=h.getRevision();if(h.classifyExport(d).restricted)return [];
+   return d.items.flatMap((e,i)=>{if(page!==null&&e.page!==page||!permitted(d,i,true))return[];let t=h.tableFor(d,i);return[{id:String(i),title:t?(e.page+1)+'\ucabd \xb7 \ud45c '+(t.row+1)+'\ud589 '+(t.col+1)+'\uc5f4':(e.page+1)+'\ucabd \xb7 '+(e.group?'\ub3c4\ud574':'\ubcf8\ubb38'),text:e.text,revision:rev,composing:false}]})}
  function replaceDocument(r){const d=h.getDoc(),i=Number(r.fieldId),x=d.items[i];if(r.revision!==h.getRevision()||!permitted(d,i)||x.text.slice(r.start,r.end)!==r.original)return false;
   const s=x.text.slice(0,r.start)+r.replacement+x.text.slice(r.end),t=h.tableFor(d,i);
   if(t){let v=t.values.map(a=>a.slice());v[t.row][t.col]=s;return h.updateTable(t,v)}
@@ -40,7 +40,7 @@ export function makeProofHost(h){
  observe.observe(h.modal,{attributes:true,attributeFilter:['open'],childList:true,subtree:true});
  function clearMarks(){highlightMap.clear();if(CSS.highlights)CSS.highlights.delete('gyo-spell')}
  function rendered(){seq++;clearTimeout(timer);clearMarks();if(!active||h.getEdit()||!CSS.highlights||typeof Highlight!=='function')return;const token=seq;
-  timer=setTimeout(async()=>{let fields=getDocFields().filter(f=>h.getDoc().items[Number(f.id)]?.page===h.getPage());const dict=load(),ranges=[];
+  timer=setTimeout(async()=>{let fields=getDocFields(h.getPage());const dict=load(),ranges=[];
     for(const field of fields){if(seq!==token||h.getEdit())return;try{const reply=await spellFetch('spell',{text:field.text,revision:field.revision,allow:dict.allow,ignore:dict.ignore});if(seq!==token||reply.revision!==h.getRevision())return;
      const n=h.paper.querySelector('[data-index="'+field.id+'"]');if(!n||n.firstChild?.nodeType!==3)continue;const node=n.firstChild,map=mapDisplay(field.text,node.textContent);if(!map)continue;
      for(const f of reply.findings){const a=map[f.start_utf16],b=map[f.end_utf16];if(a===undefined||b===undefined||a>=b||b>node.length)continue;const r=document.createRange();r.setStart(node,a);r.setEnd(node,b);ranges.push(r)}

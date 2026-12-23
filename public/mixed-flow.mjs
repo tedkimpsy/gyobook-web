@@ -1,3 +1,4 @@
+import {storyLinks,validateStoryLinks,remapStoryLinkRows} from './story-links.mjs';
 import {indexNotes} from './notes.mjs';
 import {readReferences,linkManifest} from './reference-core.mjs';
 import {frames,readDocumentMeta} from './document-meta.mjs';
@@ -17,7 +18,7 @@ export function bestSlot(doc,pg,point,h=7){let meta=readDocumentMeta(doc),slots=
 export function canMixedFlow(doc,id,storyId){
  if(doc.meta.keyMap.has('GYO_EXAM'))return false;
  let a=doc.items.map((e,i)=>({e,i})).filter(({e})=>storyId(e)===id);
- if(!a.length||a.some(({e,i})=>e.group!==0||doc.meta.objectMap.has(i)))return false;
+ if(!a.length||a.some(({e,i})=>e.group!==0||[...(doc.meta.objectMap.get(i)?.keys()??[])].some(k=>k!=='GYO_BOOKREF')))return false;
  try{
   let m=readDocumentMeta(doc),first=Math.min(...a.map(({e})=>e.page)),ids=new Set(a.map(({i})=>i));
   // Bounded extension: only a new independent story physically after every note/caption/link/TOC anchor.
@@ -28,8 +29,8 @@ export function canMixedFlow(doc,id,storyId){
    if(notes.some(n=>ids.has(n.index)||n.page>=first))return false;
   }
   if(doc.meta.keyMap.has('GYO_BOOKREF')||doc.items.some(e=>e.data==='toc:live:1')){
-   let r=readReferences(doc);linkManifest(doc);
-   if([...r.refs.keys()].some(i=>ids.has(i)||doc.items[i].page>=first)||doc.items.some(e=>e.data==='toc:live:1'&&e.page>=first))return false;
+   let r=readReferences(doc);linkManifest(doc);storyLinks(doc,a);
+   if([...r.refs].some(([i,r])=>ids.has(i)?!!r.id:doc.items[i].page>=first)||doc.items.some(e=>e.data==='toc:live:1'&&e.page>=first))return false;
   }
   return true;
  }catch{return false}
@@ -41,11 +42,11 @@ const globalKeys=new Set(['GYO_FOLIO','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','G
 export function replaceStory(doc,old,newItems,plannedMeta){let ids=new Set(old.map(x=>x.i)),mapping=new Map(),items=[],targetIndexes=[],j=0;
  for(let [i,e]of doc.items.entries()){if(ids.has(i)){if(j<newItems.length){targetIndexes[j]=items.length;items.push(newItems[j++]);}}else{mapping.set(i,items.length);items.push(e)}}
  while(j<newItems.length){targetIndexes[j]=items.length;items.push(newItems[j++])}
- let shifted=[...mapping].some(([a,b])=>a!==b),tail=doc.tail;
- if(shifted){tail='\n';for(let {k,line}of doc.meta.rows){if(indexKeys.has(k)){let pat=k==='GYO_SPARK_CELL'?/^(\s*GYO_SPARK_CELL\s+\d+\s+)(\d+)(?=\s)/:/^(\s*\S+\s+)(\d+)(?=\s|$)/,m=pat.exec(line);if(!m||!mapping.has(+m[2]))throw Error('Cannot safely remap index metadata '+k);tail+=line.replace(pat,(_,a,b)=>a+mapping.get(+b));}else if(globalKeys.has(k))tail+=line;else throw Error('Cannot safely remap unknown metadata '+k);if(!tail.endsWith('\n'))tail+='\n'}}
+ let links=validateStoryLinks(doc,old,newItems.map(e=>e.text).join(''));let shifted=[...mapping].some(([a,b])=>a!==b),tail=doc.tail;
+ if(shifted||links.size){tail='\n';for(let {k,line,id}of doc.meta.rows){if(k==='GYO_BOOKREF'&&ids.has(id))continue;if(indexKeys.has(k)){let pat=k==='GYO_SPARK_CELL'?/^(\s*GYO_SPARK_CELL\s+\d+\s+)(\d+)(?=\s)/:/^(\s*\S+\s+)(\d+)(?=\s|$)/,m=pat.exec(line);if(!m||!mapping.has(+m[2]))throw Error('Cannot safely remap index metadata '+k);tail+=line.replace(pat,(_,a,b)=>a+mapping.get(+b));}else if(globalKeys.has(k))tail+=line;else throw Error('Cannot safely remap unknown metadata '+k);if(!tail.endsWith('\n'))tail+='\n'}}
  // Inherit actual preceding page layout including local grid; never duplicate local running bands.
  let pages=Math.max(doc.pages,...newItems.map(e=>e.page+1));for(let pg=doc.pages;pg<pages;pg++){let src=plannedMeta.sheets[pg];if(src){let v=[src.left,src.right,src.top,src.bottom,src.gap,src.gutter,src.columns].join(' ');tail+='\nGYO_SHEET'+(src.landscape?'_H':'')+' '+pg+' '+v+'\n';if(src.regions.length)tail+='GYO_GRID '+pg+' '+src.regions.length+' '+src.regions.map(q=>[q.end,q.gutter,q.weights.length,...q.weights].join(' ')).join(' ')+'\n'}}
- doc.items=items;doc.pages=pages;doc.tail=tail;doc.meta=tailInfo(tail);return targetIndexes
+ tail+=remapStoryLinkRows(newItems,targetIndexes,links);doc.items=items;doc.pages=pages;doc.tail=tail;doc.meta=tailInfo(tail);return targetIndexes
 }
 
 export function storyCollision(doc,id,storyId){let a=doc.items.filter(e=>storyId(e)===id),b=doc.items.filter((e,i)=>storyId(e)!==id&&pageVisible(doc,i));return a.some(e=>b.some(k=>k.page===e.page&&e.x<k.x+k.w&&e.x+e.w>k.x&&e.y<k.y+Math.max(k.h,.2)&&e.y+e.h>k.y))}

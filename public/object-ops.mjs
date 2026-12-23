@@ -26,8 +26,8 @@ function editability(d,i,{detachVisual=false}={}){
 export function canEdit(d,i,options={}){const reason=editability(d,i,options);return {enabled:!reason,reason};}
 export function selection(d,ids,page,expand=true){
  if(!Array.isArray(ids)||!ids.length)fail('개체를 선택하세요.');
- const set=new Set();
- for(const i of ids){if(!Number.isInteger(i)||!d.items[i]||d.items[i].page!==page)fail('같은 페이지의 개체만 선택할 수 있습니다.');const e=d.items[i];if(expand&&e.group>0){for(let j=0;j<d.items.length;j++)if(d.items[j].group===e.group){if(d.items[j].page!==page)fail('여러 페이지에 걸친 그룹은 보호됩니다.');set.add(j);}}else set.add(i);}
+ const set=new Set(),seenGroups=new Set();
+ for(const i of ids){if(!Number.isInteger(i)||!d.items[i]||d.items[i].page!==page)fail('같은 페이지의 개체만 선택할 수 있습니다.');const e=d.items[i];if(expand&&e.group>0){if(seenGroups.has(e.group))continue;seenGroups.add(e.group);for(let j=0;j<d.items.length;j++)if(d.items[j].group===e.group){if(d.items[j].page!==page)fail('여러 페이지에 걸친 그룹은 보호됩니다.');set.add(j);}}else set.add(i);}
  return [...set].sort((a,b)=>a-b);
 }
 function safe(d,ids,options={}){for(const i of ids){const r=editability(d,i,options);if(r)fail(r);}}
@@ -85,3 +85,21 @@ export function orderSelection(d,ids,page,mode){
  setTail(x,rs.map(r=>indexed.has(r.k)?{line:r.line.replace(r.k==='GYO_SPARK_CELL'?/^(GYO_SPARK_CELL\s+\d+\s+)\d+/:/^([^\s]+\s+)\d+/,(_,pre)=>pre+map.get(r.id))}:r));return result(x,ss.map(i=>map.get(i)));
 }
 
+
+// Native selection.h duplicate offset, in the bounded free-layout ordinary/basic-vector scope.
+export function duplicateSelection(d,ids,page){
+ const ss=selection(d,ids,page);safe(d,ss);if(['GYO_NOTE','GYO_BOOKREF','GYO_EXAM','GYO_TEACHER_PAGE'].some(k=>d.meta.keyMap.has(k)))fail('연결된 주석·참조·시험지 개체 복제는 전용 편집이 필요합니다.');
+ const rs=rows(d);for(const r of rs)if(!indexed.has(r.k)&&!global.has(r.k))fail('알 수 없는 metadata의 복제 제한');
+ if(ss.some(i=>d.items[i].kind===5||d.items[i].data&&!d.items[i].data.startsWith('basic-shape:')))fail('원본 그림/도해는 전용 복제 기능을 이용하세요.');
+ const b=bounds(d,ss),dim=dimensions(d,page);let dx=Math.min(4,dim.w-b.r),dy=Math.min(5,dim.h-b.b);if(dx<.1&&dy<.1){dx=-Math.min(4,b.l);dy=-Math.min(5,b.t)}
+ const out=clone(d),gs=new Map(),fresh=[],map=new Map();let gid=newGroup(d);
+ for(const i of ss){let e=clone(d.items[i]);if(e.group){if(!gs.has(e.group))gs.set(e.group,gid++);e.group=gs.get(e.group)}else{e.type=0;e.idx=0;if(!e.data.startsWith('basic-shape:'))e.data=''}e.x+=dx;e.y+=dy;checkGeometry(out,e);let j=out.items.length;out.items.push(e);map.set(i,j);fresh.push(j)}
+ let rr=[...rs];for(const r of rs)if(map.has(r.id)&&['GYO_FONT','GYO_TYPO','GYO_TEXT','GYO_TEXT2','GYO_KWORD'].includes(r.k))rr.push({line:r.line.replace(/^([^\s]+\s+)\d+/,(_,pre)=>pre+map.get(r.id))});
+ setTail(out,rr);freeIntent(out,fresh);return result(out,fresh)
+}
+export function deleteSelection(d,ids,page){
+ const ss=selection(d,ids,page);safe(d,ss);if(['GYO_NOTE','GYO_BOOKREF','GYO_EXAM','GYO_TEACHER_PAGE'].some(k=>d.meta.keyMap.has(k)))fail('연결된 주석·참조·시험지 개체 삭제는 전용 편집이 필요합니다.');
+ const rs=rows(d);for(const r of rs)if(!indexed.has(r.k)&&!global.has(r.k))fail('알 수 없는 metadata의 삭제 제한');
+ const picked=new Set(ss),map=new Map(),out=clone(d);out.items=d.items.filter((_,i)=>!picked.has(i)).map(e=>clone(e));let j=0;for(let i=0;i<d.items.length;i++)if(!picked.has(i))map.set(i,j++);
+ setTail(out,rs.filter(r=>!indexed.has(r.k)||map.has(r.id)).map(r=>indexed.has(r.k)?{line:r.line.replace(r.k==='GYO_SPARK_CELL'?/^(GYO_SPARK_CELL\s+\d+\s+)\d+/:/^([^\s]+\s+)\d+/,(_,pre)=>pre+map.get(r.id))}:r));return result(out,[])
+}
