@@ -1,8 +1,21 @@
-# Gyobook Web / 교재공방 Web R0.4.48
+# Gyobook Web / 교재공방 Web R0.4.49
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.49** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.49). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 유지. 사용자 문서와 기존 버전은 자동 변경하지 않습니다.
+- 복합 구역: 실제 전폭+2단+3단, 비율/gutter 수정; 고정 표22개+JPEG, 본문 A/B/C/D 유지. A6 슬롯 다음 쪽까지, B/C 각각2 슬롯. 이탈/겹침0, 실제 2쪽 PDF, native strict5, 18 필드 및 원본 text/data exact, UndoRedo/reopen.
+- 고정 그룹 한글 조판: archive256 explicit LF 및 Linux 275의 실제 폭 차이 최소 수정. 6 원본 대상 Windows/Linux 행·source exact, 기존 24쪽 LF 및 20 PDF71쪽 pixel0 대조, S02 전체 문자 유지.
+- Rich 초기 좌표: 실제 DOM baseline과 DPR cache key로 .47/.48 Linux 상속180개 mismatch 교정. 실제 540 비교/원본 유지. 물리 모니터/독립 glyph cluster는 별도.
+- 보고서77: 21 role 입력과 98/125/172mm 실제 편집/재조판, 오류/취소/history/save/reopen/PDF, native63 strict exact; 독립 native fit max .006501mm.
+- 편집 중 Ctrl/Meta+S: 일반/rich/선택적 행 active editor에서 저장, 실제 Korean CDP 조합 중 차단 및 완료 후 저장, repeat 중복 방지, modal Cancel, free/fixed MetaS, snapshot 정확. 실제 최종9 GYO SHA exact.
+- 선택형 Typst 원고: 실제 S02 52자 단일 행 source; native kind9/930 검증, 22개 수식6쪽 실제 컴파일 및 결과 수식 편집 후 재컴파일, 원본 native guided26/7쪽 @300DPI pixel0, 보호시험지400, 일반3쪽 source 변화 없음. 일반 PDF 출력과 별도; 차트 및 복합 rich 원고는 추가 검수 중.
+- 115개 엄격 수용 기준 75 verified / 36 verified_limited / 4 partial ([matrix](functional-spec-web-115.csv)). 기능 구현률이 아닙니다. 실제 macOS·물리 모니터/IME 후보창/용지 출력은 별도.
+
+Independent Linux final gate passed on exact sealed 939-member source. All corrected scopes documented above were exercised on Linux and Windows. Actual Linux source-export checks include editable equation recompilation, native guided26/7-page pixel0 at 300dpi, complete S02 single line, protected exam denial. Windows staged smoke: 4 PDFs10 pages, older clipped input HTTP400, repaired 3 pages with all4,420 nonspace characters; source exact. Prior .48 platform-specific limitations and measured baseline remain recorded below; .49 fixes only the proven inherited rich and six fixed-text samples. No physical hardware claim.
+
+## 이전 버전 / Previous stable review (R0.4.48)
 
 **Web R0.4.48** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.48). 원본 GYO950/자산72 SHA1,022, native128, 특수14·상담11·임상 교정22 보존.
 - 쓰기 삽입점: 본문 위/사이/아래에서 native midpoint 규칙, 빈 쪽 임시 본문 Escape 원본 복구, 독립 개체 불변, 꽉 찬 쪽에서 숨은 새 쪽 추가 없음. 실제 UI/source/history/PDF와 native 3개 검증.

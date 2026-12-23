@@ -91,8 +91,8 @@ export function alignPlainNativeRows(el){
 const richBaselineCache=new Map();
 if(typeof document!=='undefined'&&document.fonts)for(const e of ['loading','loadingdone','loadingerror'])document.fonts.addEventListener(e,()=>richBaselineCache.clear());
 function richRangeBaseline(style){
- const key=[style.fontFamily,style.fontSize,style.fontWeight,style.fontStyle,style.lineHeight,style.textRendering].join('|');if(richBaselineCache.has(key))return richBaselineCache.get(key);
- const ctx=document.createElement('canvas').getContext('2d');if(ctx){ctx.font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');const ascent=ctx.measureText('H').fontBoundingBoxAscent;if(Number.isFinite(ascent)&&ascent>0){if(document.fonts?.status!=='loading')richBaselineCache.set(key,ascent);if(richBaselineCache.size>512)richBaselineCache.clear();return ascent}}
+ const key=[style.fontFamily,style.fontSize,style.fontWeight,style.fontStyle,style.lineHeight,style.textRendering,window.devicePixelRatio].join('|');if(richBaselineCache.has(key))return richBaselineCache.get(key);
+
  let p=document.createElement('div'),t=document.createTextNode('H'),mark=document.createElement('span');Object.assign(p.style,{position:'fixed',left:'-99999px',top:'0',visibility:'hidden',whiteSpace:'pre',fontFamily:style.fontFamily,fontSize:style.fontSize,fontWeight:style.fontWeight,fontStyle:style.fontStyle,lineHeight:style.lineHeight,textRendering:style.textRendering,margin:'0',padding:'0',border:'0'});Object.assign(mark.style,{display:'inline-block',width:'0px',height:'0px',verticalAlign:'baseline'});p.append(t,mark);document.body.append(p);let range=document.createRange();range.selectNodeContents(t);let b=mark.getBoundingClientRect().top-range.getBoundingClientRect().top;p.remove();if(document.fonts?.status!=='loading')richBaselineCache.set(key,b);if(richBaselineCache.size>512)richBaselineCache.clear();return b;
 }
 function richPhysicalPlan(ink,meta,delta,src){
