@@ -32,7 +32,7 @@ import {spawnSync,execFile} from 'node:child_process';
 import {nativeTypo,serializeGyo,openGyo,dimensions,hex,itemFont,pageVisible,itemMeta,Scanner} from './public/gyo.mjs';
 import {project} from './public/exam.mjs';
 import {assertOrdinaryReview} from './public/export-policy.mjs';
-const root=path.dirname(fileURLToPath(import.meta.url)),port=Number(process.env.PORT||8808),engine=process.env.GYO_CHART_ENGINE||path.join(root,'bin',process.platform==='win32'?'chart_cli.exe':'chart_cli');
+const root=path.dirname(fileURLToPath(import.meta.url)),port=Number(process.env.PORT||8809),engine=process.env.GYO_CHART_ENGINE||path.join(root,'bin',process.platform==='win32'?'chart_cli.exe':'chart_cli');
 const coverEngine=path.join(root,'bin','cover-native.exe'),nativeCoverAvailable=nativeWindowsAllowed&&fs.existsSync(coverEngine);
 const annotationEngine=path.join(root,'bin','annotation-native.exe'),nativeAnnotationAvailable=nativeWindowsAllowed&&fs.existsSync(annotationEngine);
 const formulaEngine=path.join(root,'bin','formula-native.exe'),nativeFormulaAvailable=nativeWindowsAllowed&&fs.existsSync(formulaEngine);

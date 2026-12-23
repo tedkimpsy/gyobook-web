@@ -1,6 +1,6 @@
-# Gyobook Web / 교재공방 Web R0.4.25
+# Gyobook Web / 교재공방 Web R0.4.25.1
 
-Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.25 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
+Public repository for independent QA of the Gyobook Web editor. This is the stable Web R0.4.25.1 review source with the complete project-authorized template bank, not the Windows native editor or an Electron package. There is no user account backend, cloud upload service or live public deployment.
 
 ## Start locally
 - Prerequisites: Node.js 24.x, Python 3.12, Typst 0.15.1 for formula/annotation preview and optional features, and Chrome/Chromium. Python packages are pinned in requirements-portable.txt. Install with python -m pip install -r requirements-portable.txt, then python -m playwright install chromium. For non-default executables set GYO_NODE, GYO_PYTHON, GYO_TYPST and GYO_CHROME. No third-party browser/Python/Electron runtime bundles are redistributed here.
@@ -45,3 +45,7 @@ Browser discovery now uses the selected Python environment and automatically loc
 ## R0.4.25 changes
 
 External QA fixes: compact ribbon More menu and responsive side panels, keyboard and editor focus, local file chooser/save, blank-document font and paragraph-format guard, font prioritization and Korean example, clipboard and table controls, actual chart/diagram preview, footnote and endnote edits, mixed flow, mindmap, clinical layout, and print-watermark Korean error messages. The public source remains a review edition, not a claim of complete feature parity. Source fixtures for independent regression are qa/r0425-*.gyo. The template bank is unchanged: 950 GYO and 72 assets (1,022 SHA-256 entries). Prior release tags remain available, including web-r0.4.24.1 and web-r0.4.24.1-docs.
+
+## R0.4.25.1 cross-reference hotfix
+
+A document with cross-references but no generated table of contents previously could be rejected during PDF export. TOC slot capacity validation now runs only when the TOC is enabled; active TOC missing/overflow protection remains. Synthetic fixtures are qa/r04251-handbook-reference.gyo, qa/r04251-toc-8.gyo, and qa/r04251-toc-45.gyo. This revision supersedes the unshipped R0.4.25 candidate.
