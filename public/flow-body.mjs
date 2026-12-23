@@ -1,11 +1,13 @@
 import {noteStoryInfo,validateNoteText} from './note-story-editor.mjs';
 import {validateStoryLinks,safeLinkCut} from './story-links.mjs';
 import {applyAdaptive,nativeBoundary,plainGraphemeSafe} from './korean-wrap.mjs';
-import {layout,dimensions,makeItem,itemFont,nativeTypo,itemMeta,itemBlock,selectivePlainModel} from './gyo.mjs';
+import {layout,dimensions,makeItem,itemFont,nativeTypo,itemMeta,itemBlock,selectivePlainModel,tailInfo,appendItem,newGroup,remapIndexedRecord} from './gyo.mjs';
 import {baselineOffset,alignPlainNativeRows} from './text-baseline.mjs';
 import {makeNativeRichMeter} from './native-rich-height.mjs';
+import {footnoteReservation} from './notes.mjs';
+import {rawRows} from './raw-rows.mjs';
 import {readDocumentMeta} from './document-meta.mjs';
-import {pageFrames,pageSlots,canMixedFlow,replaceStory} from './mixed-flow.mjs';
+import {pageFrames,pageSlots,canMixedFlow,replaceStory,persistedBodyGap} from './mixed-flow.mjs';
 const seg=new Intl.Segmenter('ko',{granularity:'grapheme'}), tag=/^webflow:v1:[0-9a-f-]{36}$/;
 export function storyId(e){return e?.kind===0&&tag.test(e.data)?e.data:null}
 export function newStory(){return 'webflow:v1:'+crypto.randomUUID()}
@@ -47,10 +49,22 @@ function splitAt(text,offset,ends,maxHeight,measure,hint){let start=upperBound(e
  if(fits(guess)){lo=guess;if(lo===count)return text.length-offset;hi=Math.min(count,lo+step);while(fits(hi)){lo=hi;if(lo===count)return text.length-offset;step*=2;hi=Math.min(count,lo+step)}}else{hi=guess;lo=Math.max(0,hi-step);while(!fits(lo)){hi=lo;step*=2;lo=Math.max(0,hi-step)}}
  while(lo+1<hi){let mid=(lo+hi)>>>1;if(fits(mid))lo=mid;else hi=mid}let end=ends[start+lo]-offset;if(!end)throw Error('본문 영역에 한 줄을 배치할 수 없습니다.');let left=text.slice(offset);if(end<left.length&&!/\s/u.test(left[end])&&!/\s/u.test(left[end-1])){let prefix=left.slice(0,end),last=Math.max(prefix.lastIndexOf(' '),prefix.lastIndexOf('\n'),prefix.lastIndexOf('\t')),candidate=offset+last+1;if(last>=0&&end-last<40&&last+1>0&&ends[upperBound(ends,candidate)-1]===candidate&&measure(prefix.slice(0,last+1))>=measure(prefix)-1)end=last+1}return end
 }
-export function reflowStory(doc,id,text,caret,affinity="forward",mode='auto'){
+// Do not let the foot/endnote label become the first character of the next
+// frame when a preceding source word belongs with it. Long unbroken source
+// runs retain at least the final grapheme; explicit newlines stay intentional.
+function noteBoundaryCut(text,cut,info){
+ if(!info||cut<=0||cut>=text.length||!info.mapping.has(text[cut]))return cut;
+ let j=cut;while(j>0&&info.mapping.has(text[j-1]))j--;
+ if(j===0)return 0;
+ let prefix=text.slice(0,j);if(/[\r\n]$/.test(prefix))return j;
+ let word=prefix.match(/[^\s]+[ \t]*$/u);
+ if(word&&word[0].length<=40)return word.index;
+ let g=Array.from(seg.segment(prefix.trimEnd())).at(-1);return g?g.index:j;
+}
+function reflowStoryCore(doc,id,text,caret,affinity="forward",mode='auto',excludeExtra=()=>false){
  if(!canFlow(doc,id))throw Error('현재 문서의 본문을 안전하게 자동 배치할 수 없습니다.');
  if(doc.meta.keyMap.has('GYO_NOTE'))mode='keep';
- let old=storyItems(doc,id),noteInfo=noteStoryInfo(doc,old),links=validateStoryLinks(doc,old,text),base=old[0].e,first=old[0].i,newItems=[],left=text,offset=0,target=null,boundaries=text.length>=10000&&!links.size&&!noteInfo?graphemeEnds(text):null,meta=readDocumentMeta(doc),ex=e=>storyId(e)===id;
+ let old=storyItems(doc,id),noteInfo=noteStoryInfo(doc,old),links=validateStoryLinks(doc,old,text),base=old[0].e,first=old[0].i,newItems=[],left=text,offset=0,target=null,boundaries=text.length>=10000&&!links.size&&!noteInfo?graphemeEnds(text):null,meta=readDocumentMeta(doc),ex=e=>storyId(e)===id||excludeExtra(e);
  if(doc.meta.keyMap.has('GYO_NOTE'))validateNoteText(noteInfo,text);
  // Determine the original starting frame; preserve explicit start y, but move down past any fixed obstacle.
  let f=pageFrames(meta,base.page),dist=q=>Math.hypot(Math.max(q.x-base.x,0,base.x-q.x-q.w),Math.max(q.y-base.y,0,base.y-q.b));let startFrame=f.reduce((j,q,i)=>dist(q)<dist(f[j])?i:j,0);
@@ -62,7 +76,7 @@ export function reflowStory(doc,id,text,caret,affinity="forward",mode='auto'){
    let y=pg===base.page&&slot.frame===startFrame?Math.max(base.y,slot.y):slot.y;
    if(slot.b-y<base.pt*25.4/72*base.step+1)continue;
    let e=makeItem({...base,page:pg,x:slot.x,y,w:slot.w,raw:undefined,original:undefined});let m=metrics(doc,e,first,mode),remaining=slot.b-y,cut,part,h;
-   try{let measure=(t,adapt=false)=>m.height(noteInfo?noteInfo.project(t):t,adapt,remaining*96/25.4-.5*96/25.4);let bound=Math.floor(remaining*96/25.4)-2;cut=boundaries?splitAt(text,offset,boundaries,bound,measure,old[newItems.length]?.e.text.length):split(left,bound,measure);if(noteInfo?.feet.some(c=>left.slice(0,cut).includes(c))){remaining-=18;bound=Math.floor(remaining*96/25.4)-2;if(bound<20)continue;cut=split(left,bound,measure)}if(cut<left.length&&left[cut]==='\n')cut++;cut=safeLinkCut(left,cut,links);if(!cut&&left.length)continue;part=left.slice(0,cut);let needed=t=>Math.max(base.pt*25.4/72*base.step+1,measure(t,true)*25.4/96+.5);h=needed(part);if(h>remaining+.001){let bound=Math.floor(remaining*96/25.4)-2;cut=split(left,bound,t=>measure(t,true));if(cut<left.length&&left[cut]==='\n'&&needed(left.slice(0,cut+1))<=remaining+.001)cut++;cut=safeLinkCut(left,cut,links);if(!cut&&left.length)continue;part=left.slice(0,cut);h=needed(part);if(h>remaining+.001)throw Error('최종 출력의 문단 높이가 배치 공간을 넘습니다.')}}catch(err){if(left.length&&err.message.includes('폭'))continue;throw err}finally{m.close()}
+   try{let reserveCache=new Map(), reserve=t=>{if(!noteInfo?.feet.length)return 0;let included=noteInfo.feet.filter(c=>t.includes(c)),k=included.join('');if(!k)return 0;if(!reserveCache.has(k)){let refs=included.map(c=>noteInfo.index.byId.get(c.charCodeAt(0)-0xe000));let mm=footnoteReservation(doc,meta,pg,refs,e=>Math.max((1.1+Math.max(0,rawRows(e).length-1)*e.step)*e.pt*25.4/72,makeNativeRichMeter(e.text,[],e,'Pretendard',false,{integerAdvances:'upper',weight:400,tracking:'normal'}).height(0,e.text.length,e.w)));reserveCache.set(k,mm*96/25.4)}return reserveCache.get(k)};let measureBody=(t,adapt=false)=>m.height(noteInfo?noteInfo.project(t):t,adapt,remaining*96/25.4-.5*96/25.4-reserve(t)),measure=(t,adapt=false)=>measureBody(t,adapt)+reserve(t);let bound=Math.floor(remaining*96/25.4)-2;cut=boundaries?splitAt(text,offset,boundaries,bound,measure,old[newItems.length]?.e.text.length):split(left,bound,measure);if(cut<left.length&&left[cut]==='\n')cut++;cut=noteBoundaryCut(left,safeLinkCut(left,cut,links),noteInfo);if(!cut&&left.length)continue;part=left.slice(0,cut);let needed=t=>Math.max(base.pt*25.4/72*base.step+1,measureBody(t,true)*25.4/96+.5),fits=t=>needed(t)+reserve(t)*25.4/96<=remaining+.001;h=needed(part);if(!fits(part)){let bound=Math.floor(remaining*96/25.4)-2;cut=split(left,bound,t=>measure(t,true));if(cut<left.length&&left[cut]==='\n'&&fits(left.slice(0,cut+1)))cut++;cut=noteBoundaryCut(left,safeLinkCut(left,cut,links),noteInfo);if(!cut&&left.length)continue;part=left.slice(0,cut);h=needed(part);if(!fits(part))throw Error('최종 출력의 문단 높이가 배치 공간을 넘습니다.')}}catch(err){if(left.length&&err.message.includes('폭'))continue;throw err}finally{m.close()}
    e.text=part;e.h=h;newItems.push(e);
    if(target===null&&(caret<offset+cut||caret===offset+cut&&(cut===left.length||affinity==="backward")))target={slot:newItems.length-1,position:Math.max(0,caret-offset),page:pg};
    offset+=cut;left=left.slice(cut);if(!left){stop=true;break}
@@ -70,6 +84,83 @@ export function reflowStory(doc,id,text,caret,affinity="forward",mode='auto'){
  }
  if(!stop||!newItems.length)throw Error('안전한 본문 배치 공간이 없습니다.');
  let indexes=replaceStory(doc,old,newItems,meta);target??={slot:newItems.length-1,page:newItems.at(-1).page,position:newItems.at(-1).text.length};return{index:indexes[target.slot],page:target.page,position:target.position}
+}
+// Native flowing pictures: a narrow all-ordinary sequence, never a detached
+// visual/wizard/teacher object. Physical order is explicit and checked before
+// replacing anything. No additional document metadata is invented.
+const pictureFlowKeys=new Set(['GYO_FOLIO','GYO_LAYOUT','GYO_LAYOUT_H','GYO_SHEET','GYO_SHEET_H','GYO_GRID','GYO_BLOCK','GYO_FILL_COLUMN','GYO_GAP','GYO_FONT','GYO_KWORD']);
+export function cloneLinkedFlow(d){return {...d,items:d.items.map(e=>({...e})),images:[...d.images],meta:tailInfo(d.tail)}}
+function objectFrame(meta,e){return pageFrames(meta,e.page).findIndex(f=>e.x>=f.x-.02&&e.x+e.w<=f.x+f.w+.02&&e.y>=f.y-.02&&e.y+e.h<=f.b+.02)}
+function pictureUnit(d,i){let e=d.items[i],m=d.meta.objectMap.get(i),line=m?.get('GYO_BLOCK')?.trim(),fill=m?.get('GYO_FILL_COLUMN')?.trim();if(!e||e.kind!==5||e.type||e.idx||!e.group||!/^\d+$/.test(e.data)||!d.images[+e.data-1]||!Number.isFinite(e.w/e.h)||e.w<=0||e.h<=0||d.items.filter(x=>x.group===e.group).length!==1||m?.size!==2||!line||!fill||!new RegExp('^GYO_BLOCK\\s+'+i+'\\s+31\\s+[01]\\s+[0-9.eE+\\-]+\\s+-1$').test(line)||fill!==('GYO_FILL_COLUMN '+i))return null;return {kind:'image',group:e.group}}
+export function linkedFlowPlan(d){
+ try{
+  if([...d.meta.keyMap.keys()].some(k=>!pictureFlowKeys.has(k)))return null;
+  let meta=readDocumentMeta(d),seen=new Set(),units=[],records=[],storyChecks=new Map();
+  for(let [i,e]of d.items.entries()){let id=storyId(e),u=id?{kind:'story',id}:pictureUnit(d,i);if(!u)return null;if(id){if(!storyChecks.has(id))storyChecks.set(id,canMixedFlow(d,id,storyId));if(!storyChecks.get(id))return null;}let frame=objectFrame(meta,e);if(frame<0)return null;records.push({i,e,frame,u,key:id?'s:'+id:'p:'+u.group})}
+  records.sort((a,b)=>a.e.page-b.e.page||a.frame-b.frame||a.e.y-b.e.y||a.i-b.i);
+  let last=null,previous=null;
+  for(let q of records){if(previous&&q.e.page===previous.e.page&&q.frame===previous.frame&&q.e.y<previous.e.y+previous.e.h-.02)return null;
+   if(q.key!==last){if(seen.has(q.key))return null;seen.add(q.key);units.push({...q.u,indices:[]});last=q.key}
+   units.at(-1).indices.push(q.i);previous=q;
+  }
+  if(units.some(u=>{if(u.kind!=='story')return false;let rows=storyItems(d,u.id);return u.indices.some((i,j)=>i!==rows[j].i)}))return null;
+  return units;
+ }catch{return null}
+}
+function unitRows(d,u){return u.kind==='story'?storyItems(d,u.id):d.items.map((e,i)=>({e,i})).filter(x=>x.e.kind===5&&x.e.group===u.group)}
+function unitTail(d,u){if(!u)return null;let q=unitRows(d,u).at(-1);if(!q)throw Error('연결 개체가 없습니다.');return {e:q.e,gap:persistedBodyGap(d,q.i)??layout(d,q.e.page).gap}}
+function ensureLinkedPage(d,pg){while(d.pages<=pg){if(d.pages>=2000)throw Error('쪽 수 한도를 초과했습니다.');let next=d.pages++,meta=readDocumentMeta(d),src=meta.sheets[next-1];if(src){let v=[src.left,src.right,src.top,src.bottom,src.gap,src.gutter,src.columns].join(' ');d.tail+='\nGYO_SHEET'+(src.landscape?'_H':'')+' '+next+' '+v+'\n';if(src.regions.length)d.tail+='GYO_GRID '+next+' '+src.regions.length+' '+src.regions.map(q=>[q.end,q.gutter,q.weights.length,...q.weights].join(' ')).join(' ')+'\n';d.meta=tailInfo(d.tail)}}}
+function linkedSlot(d,previous,preferredPage,measure){
+ let pg=Math.max(preferredPage,previous?.e.page??preferredPage);
+ for(;pg<2000;pg++){
+  ensureLinkedPage(d,pg);let meta=readDocumentMeta(d),fs=pageFrames(meta,pg),first=previous?.e.page===pg?objectFrame(meta,previous.e):0;if(first<0)throw Error('연결 개체의 단을 확인할 수 없습니다.');
+  for(let j=first;j<fs.length;j++){let f=fs[j],y=previous?.e.page===pg&&j===first?Math.max(f.y,previous.e.y+previous.e.h+previous.gap):f.y,sz=measure(f);if(sz.w>0&&sz.h>0&&sz.w<=f.w+.001&&y+sz.h<=f.b+.001)return {page:pg,x:f.x,y,w:sz.w,h:sz.h,fit:f.w}}
+ }
+ throw Error('연결 개체를 배치할 쪽이 없습니다.')
+}
+function moveLinkedImage(d,u,previous,preferredPage,ratio=0){
+ let q=unitRows(d,u)[0];if(!q)throw Error('연결 그림이 없습니다.');let e=q.e,rr=ratio||e.w/e.h;
+ let p=linkedSlot(d,previous,preferredPage,f=>{let w=Math.min(f.w,(f.b-f.y)*rr);return{w,h:w/rr}});Object.assign(e,{page:p.page,x:p.x,y:p.y,w:p.w,h:p.h});
+ let row=itemMeta(d,q.i,'GYO_BLOCK');if(!row)throw Error('연결 그림 정보가 없습니다.');let continuation=previous&&p.page>previous.e.page?1:0,updated='GYO_BLOCK '+q.i+' 31 '+continuation+' '+p.fit+' -1';
+ d.tail=d.tail.replace(row,row.replace(row.trim(),updated));d.meta=tailInfo(d.tail);return p;
+}
+function skipUnits(units){let stories=new Set(units.filter(x=>x.kind==='story').map(x=>x.id)),images=new Set(units.filter(x=>x.kind==='image').map(x=>x.group));return e=>stories.has(storyId(e))||e.kind===5&&images.has(e.group)}
+function reflowFollowing(d,units,previous,mode){
+ for(let [j,u]of units.entries()){
+  if(u.kind==='image')moveLinkedImage(d,u,previous,previous?.e.page??0);
+  else{let rows=storyItems(d,u.id),first=rows[0];if(!first)throw Error('후속 본문이 없습니다.');let text=rows.map(x=>x.e.text).join(''),minimum=Math.max(7,first.e.pt*25.4/72*first.e.step+1),p=linkedSlot(d,previous,previous?.e.page??first.e.page,f=>({w:f.w,h:minimum}));Object.assign(first.e,{page:p.page,x:p.x,y:p.y,w:p.w,h:minimum});reflowStoryCore(d,u.id,text,text.length,'forward',mode,skipUnits(units.slice(j+1)))}
+  previous=unitTail(d,u);
+ }
+}
+function orderLinkedRecords(d,units){
+ let indices=units.flatMap(u=>unitRows(d,u).map(x=>x.i));
+ if(indices.length!==d.items.length||new Set(indices).size!==indices.length)throw Error('연결 개체 순서를 확인할 수 없습니다.');
+ if(indices.some((i,j)=>i!==j)){let map=new Map(indices.map((i,j)=>[i,j])),tail='\n';for(let r of d.meta.rows){if(r.id!==undefined){if(!map.has(r.id))throw Error('연결 메타데이터를 보호할 수 없습니다.');tail+=remapIndexedRecord(r.line,map.get(r.id))}else tail+=r.line;if(!tail.endsWith('\n'))tail+='\n'}d.items=indices.map(i=>d.items[i]);d.tail=tail;d.meta=tailInfo(tail)}
+ if(!linkedFlowPlan(d))throw Error('연결 본문과 그림이 서로 겹칩니다.')
+}
+export function insertLinkedFlowImage(source,im,pg,anchor={},mode='auto'){
+ const p=linkedFlowPlan(source);if(!p)return null;
+ let d=cloneLinkedFlow(source),at=p.findIndex(u=>u.kind==='story'&&u.id===anchor.story||u.kind==='image'&&u.group===anchor.group);
+ if(at<0){at=-1;for(let j=0;j<p.length;j++)if(unitTail(d,p[j]).e.page<=pg)at=j}
+ let previous=unitTail(d,p[at]);if(previous?.e.page>pg)throw Error('그림을 현재 쪽의 본문 뒤에 배치할 수 없습니다.');
+ let n=d.images.findIndex(x=>x.mime===im.mime&&x.bytes.length===im.bytes.length&&x.bytes.every((v,j)=>v===im.bytes[j]));if(n<0){d.images.push({bytes:im.bytes,mime:im.mime});n=d.images.length-1}
+ let group=newGroup(d),i=appendItem(d,makeItem({page:pg,kind:5,x:0,y:0,w:1,h:1,group,data:String(n+1)})),u={kind:'image',group};
+ d.tail+='\nGYO_BLOCK '+i+' 31 0 0 -1\nGYO_FILL_COLUMN '+i+'\n';d.meta=tailInfo(d.tail);let pos=moveLinkedImage(d,u,previous,pg,im.width/im.height);
+ if(pos.page!==pg)throw Error('현재 쪽에 그림을 놓을 공간이 부족합니다. 새 쪽을 추가한 뒤 붙여넣으세요.');
+ reflowFollowing(d,p.slice(at+1),unitTail(d,u),mode);
+ if(d.pages!==source.pages)throw Error('그림 뒤의 본문이 현재 쪽에 들어가지 않습니다. 새 쪽을 추가한 뒤 붙여넣으세요.');
+ let units=[...p.slice(0,at+1),u,...p.slice(at+1)];orderLinkedRecords(d,units);
+ return {doc:d,index:d.items.findIndex(x=>x.group===group&&x.kind===5)};
+}
+export function reflowStory(doc,id,text,caret,affinity='forward',mode='auto'){
+ let plan=doc.meta.keyMap.has('GYO_FILL_COLUMN')?linkedFlowPlan(doc):null,at=plan?.findIndex(u=>u.kind==='story'&&u.id===id)??-1;
+ if(at<0||at===plan.length-1||!plan.some(u=>u.kind==='image'))return reflowStoryCore(doc,id,text,caret,affinity,mode);
+ // Follow only a validated sequence; build privately and publish as a single transaction.
+ let after=plan.slice(at+1),snapshot=(d)=>after.flatMap(u=>unitRows(d,u).map(({i,e})=>[i,e.page,e.x,e.y,e.w,e.h,e.data,e.text])),before=JSON.stringify(snapshot(doc)),d=cloneLinkedFlow(doc),r=reflowStoryCore(d,id,text,caret,affinity,mode,skipUnits(after)),target=d.items[r.index];
+ reflowFollowing(d,after,unitTail(d,plan[at]),mode);orderLinkedRecords(d,plan);
+ let index=d.items.indexOf(target);if(index<0)throw Error('본문 커서를 복원할 수 없습니다.');
+ let changed=d.pages!==doc.pages||JSON.stringify(snapshot(d))!==before;Object.assign(doc,{items:d.items,pages:d.pages,tail:d.tail,meta:d.meta,images:d.images});
+ return {...r,index,linkedFlow:changed}
 }
 export function logicalEdit(doc,i,value,caret,deletePrevious=false,mode='auto'){
  let id=storyId(doc.items[i]),a=storyItems(doc,id),full='',before=0;

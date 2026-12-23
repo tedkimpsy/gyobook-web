@@ -1,0 +1,283 @@
+{
+  "cases": [
+    {
+      "id": 28030,
+      "label": "표 만들기",
+      "source": "geo",
+      "title": "표 편집"
+    },
+    {
+      "id": 936,
+      "label": "수식",
+      "source": "geo",
+      "title": "수식 마법사"
+    },
+    {
+      "id": 28060,
+      "label": "페이지 서식",
+      "source": "geo",
+      "title": "서식 갤러리"
+    },
+    {
+      "id": 19,
+      "label": "전체 검수",
+      "source": "geo",
+      "title": "개체 검수"
+    },
+    {
+      "id": 4,
+      "label": "다른 이름으로 저장",
+      "source": "geo",
+      "title": "다른 이름으로 저장"
+    },
+    {
+      "id": 28310,
+      "label": "페이지 복제…",
+      "source": "geo",
+      "title": "쪽 관리"
+    },
+    {
+      "id": 28311,
+      "label": "내 페이지 서식으로 저장",
+      "source": "geo",
+      "title": "내 서식"
+    },
+    {
+      "id": 28312,
+      "label": "내 페이지 서식",
+      "source": "geo",
+      "title": "내 서식"
+    },
+    {
+      "id": 28777,
+      "label": "문서 기본 디자인",
+      "source": "geo",
+      "title": "문서 기본 디자인"
+    },
+    {
+      "id": 28778,
+      "label": "페이지 묶음 넣기",
+      "source": "geo",
+      "title": "페이지 묶음 넣기"
+    },
+    {
+      "id": 80,
+      "label": "표지 만들기",
+      "source": "geo",
+      "title": "표지 마법사"
+    },
+    {
+      "id": 20,
+      "label": "블록 서식 미리보기",
+      "source": "geo",
+      "title": "서식 갤러리"
+    },
+    {
+      "id": 33,
+      "label": "용지와 여백",
+      "source": "geo",
+      "title": "쪽 설정"
+    },
+    {
+      "id": 916,
+      "label": "다단 편집과 구역 나누기",
+      "source": "geo",
+      "title": "단·구역 설정"
+    },
+    {
+      "id": 379,
+      "label": "머리말·꼬리말",
+      "source": "geo",
+      "title": "머리말 · 꼬리말"
+    },
+    {
+      "id": 26,
+      "label": "자동 쪽 번호",
+      "source": "geo"
+    },
+    {
+      "id": 254,
+      "label": "스타일 설정",
+      "source": "geo",
+      "title": "문서 스타일"
+    },
+    {
+      "id": 18,
+      "label": "쪽 찾기",
+      "source": "geo",
+      "title": "쪽 찾기"
+    },
+    {
+      "id": 97,
+      "label": "글꼴",
+      "source": "geo",
+      "title": "글꼴 선택"
+    },
+    {
+      "id": 311,
+      "label": "글자색",
+      "source": "geo",
+      "title": "글자 · 문단 서식"
+    },
+    {
+      "id": 4006,
+      "label": "형광펜 색",
+      "source": "geo"
+    },
+    {
+      "id": 4008,
+      "label": "기호·이모지",
+      "source": "geo"
+    },
+    {
+      "id": 312,
+      "label": "채우기 색",
+      "source": "shape"
+    },
+    {
+      "id": 313,
+      "label": "선 색",
+      "source": "shape"
+    },
+    {
+      "id": 28070,
+      "label": "그림을 300 ppi 크기로 줄이기",
+      "source": "image"
+    },
+    {
+      "id": 28041,
+      "label": "가계도 편집",
+      "source": "geno",
+      "title": "가계도"
+    },
+    {
+      "id": 937,
+      "label": "수식 편집",
+      "source": "formula",
+      "title": "수식 마법사"
+    },
+    {
+      "id": 28780,
+      "label": "상담 장면 편집",
+      "source": "counsel",
+      "title": "상담 장면 구성 마법사"
+    },
+    {
+      "id": 968,
+      "label": "선택한 차트·척도 데이터 편집",
+      "source": "chart",
+      "title": "차트 · 데이터 입력"
+    },
+    {
+      "id": 28031,
+      "label": "표 크기와 디자인",
+      "source": "table"
+    },
+    {
+      "id": 28006,
+      "label": "표 서식",
+      "source": "table"
+    },
+    {
+      "id": 391,
+      "label": "시험지 설정",
+      "source": "exam",
+      "title": "시험지 문항"
+    },
+    {
+      "id": 392,
+      "label": "선택 문항 정답·해설",
+      "source": "exam",
+      "title": "문항 편집"
+    },
+    {
+      "id": 951,
+      "label": "정답·해설 기본 배치",
+      "source": "workbook",
+      "title": "일반 워크북 정답·해설 배치"
+    },
+    {
+      "id": 6,
+      "label": "Typst 원고 내보내기",
+      "source": "geo"
+    },
+    {
+      "id": 85,
+      "label": "Typst 서식 폴더 열기",
+      "source": "geo",
+      "title": "Typst 서식함"
+    },
+    {
+      "id": 906,
+      "label": "링크",
+      "source": "geo",
+      "title": "링크 주소"
+    },
+    {
+      "id": 907,
+      "label": "웹 카드",
+      "source": "geo",
+      "title": "웹 카드"
+    },
+    {
+      "id": 794,
+      "label": "콜아웃",
+      "source": "geo",
+      "title": "콜아웃 마법사"
+    },
+    {
+      "id": 28779,
+      "label": "상담 장면 만들기",
+      "source": "geo",
+      "title": "상담 장면 구성 마법사"
+    },
+    {
+      "id": 825,
+      "label": "도해 갤러리",
+      "source": "geo",
+      "title": "도해 마법사"
+    },
+    {
+      "id": 86,
+      "label": "마인드맵",
+      "source": "geo",
+      "title": "마인드맵 편집"
+    },
+    {
+      "id": 28044,
+      "label": "간편 가계도",
+      "source": "geo",
+      "title": "가계도"
+    },
+    {
+      "id": 28040,
+      "label": "가계도 마법사",
+      "source": "geo",
+      "title": "가계도"
+    },
+    {
+      "id": 1633,
+      "label": "의사결정 나무 마법사",
+      "source": "geo",
+      "title": "의사결정 나무"
+    },
+    {
+      "id": 969,
+      "label": "차트 마법사",
+      "source": "geo",
+      "title": "차트 · 데이터 입력"
+    },
+    {
+      "id": 72,
+      "label": "지표별 점수표",
+      "source": "geo",
+      "title": "수행 척도 편집"
+    },
+    {
+      "id": 944,
+      "label": "주석 편집",
+      "source": "note",
+      "title": "각주·미주 관리"
+    }
+  ]
+}

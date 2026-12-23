@@ -1,8 +1,21 @@
-# Gyobook Web / 교재공방 Web R0.4.42
+# Gyobook Web / 교재공방 Web R0.4.43
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
 
 ## 최신 안정판 / Current stable review
+
+**Web R0.4.43** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.43). 원본 GYO 950종/자산72(1,022 SHA 유지), native128, special14, 상담11, 임상 원본/교정본 각22. 원본 R54.5와 기존 사용자 문서는 수정하지 않았습니다.
+- **쪽 번호:** T01–55 원본 baked 01과 동적 쪽번호 중복 해결. 정확한 원본 SHA·placeholder signature에만 삽입 복제본의 고정 글자1개 제거. 직접 열기/사용자 동일 그룹 텍스트/변조 원본 보호. T61 native, T01–55 변경 footer crop 한정, T56–61 pixel0, 실제 동적04 한 번. 기존 원본은 byte 보존.
+- **마인드맵:** 입력61자 유효성 및 기존 값으로 잘못 적용 방지, current 부족 공간 명시/new page 선택, 7-node 재부모·색·cycle·history, 22-node 2→3쪽, native strict3. 원본에 없는 임의 XY 메타는 추가하지 않습니다.
+- **각주·미주:** 두 각주와 한 미주 포함 실제 150문장 연속 본문2p+endnote, 3 note ID/type/body 및 원문 정확. 짧은 각주≤8, 각≤400자 범위 줄수 예약, 기존 분량 증가 시 명시 재배치/Cancel 원본 동일/Apply PDF3p, native6. 복합 다단·혼합·긴 각주 안전 제한 유지.
+- **연결 그림:** 명시적 교체 모달 Ctrl+V, 중심/비율/원본 asset 보존, Cancel/history/PDF/native. +31 일반 연결 그림 및 다음 본문의 페이지 이동/복귀, 한 단과 두 단 검수, 원고/이미지 bytes·커서 유지, 특수 복합 문서 안전 차단.
+- **장·목차·참조:** 5쪽 실제 H1 장 이동/TOC 교체, 그림·표 캡션과 교차 참조2, 인쇄 쪽02–05, GoTo TOC4/참조2 목적지 확인. 연결 caption 삭제/H1 없는 파일 차단, Undo/Redo/재열기/native5p.
+- **모바일/compact:** 표·도해 wizard 전체 가로 overflow148/69→0, 넓은 표/preview는 해당 영역만 스크롤. 각주 textarea keyboard focus 스크롤. 실제 세 문서 편집→저장/재열기 bytes exact→PDF6p(각2p) 새 텍스트 전부 확인, 300DPI/JS0. `qa/mobile43/qa-mobile43.py`는 `GYO_ROOT`, `GYO_BROWSER`(선택)로 실제 재현. 화면 DPI는 브라우저 emulation이며 물리 모니터 검증이 아닙니다.
+- 115개 수용 기준: 58 verified / 27 verified_limited / 30 partial ([matrix](functional-spec-web-115.csv)). 전체 복합 편집 및 Mac/물리 IME/인쇄/모니터를 완료했다고 주장하지 않습니다.
+
+**Independent Linux final gate:** 926 exact source entries, 1,022 canonical hashes, common engine inputs unchanged. Actual baseline10p/clip3p/workbook60p/chart42/restore7, preflight fitting3p and historic invalid400. Notes2foot+end/150 source/boundary+expand; reference5p and six PDF GoTo links with invalid guards; linked images 1/2-column growth/shrink and 11 stable caret events; mindmap four actual cases including draft/placement/drag/22 nodes; folio6 model and actual T01/T45/T55/T56 page4 only04. Actual compact note and mobile table/diagram edit/reopen6p all body horizontal overflow0. Windows exact staged smoke10p and repaired clipping3p 4,420 exact. No physical paper.
+
+## 이전 버전 / Previous stable review (R0.4.42)
 
 **Web R0.4.42** · [immutable source tag](https://github.com/tedkimpsy/gyobook-web/tree/web-r0.4.42). 원본 GYO 950종 + 자산72개(1,022 SHA 유지), native128, special14, 상담11, 임상 원본/교정본 각22. 원본 R54.5와 기존 사용자 문서는 수정하지 않았습니다.
 - **쪽 설정:** 여백5–65mm/블록 간격0–30mm/단 사이2–30mm/높이≥150mm·너비≥28mm 및 빈 값 차단. 실제 4쪽 혼합 방향·여백 독립 설정, 2쪽 일반 연속 본문→가로2단3쪽6조각 4,290 nonspace PDF·native 정확, 고급 혼합 전체 reflow 안전 차단.

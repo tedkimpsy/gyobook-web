@@ -15,7 +15,7 @@ export function noteStoryInfo(doc,old,{fixed=false}={}){
   // The bounded footnote case: one short footnote, no multi-column page,
   // no other fixed object on or after this story's first page.
   let first=Math.min(...old.map(x=>x.e.page));
-  if(feet.length>1||index.byId.get(key(feet[0])).body.length>100||[m.layout,...Object.values(m.sheets)].some(p=>p.columns!==1||p.regions.length)||doc.items.some((e,i)=>!ids.has(i)&&e.page>=first))fail();
+  if(feet.length>8||feet.some(c=>index.byId.get(key(c)).body.length>400)||[m.layout,...Object.values(m.sheets)].some(p=>p.columns!==1||p.regions.length)||doc.items.some((e,i)=>!ids.has(i)&&e.page>=first))fail();
  }
  return {seq,mapping,index,feet,project:s=>Array.from(s,c=>mapping.get(c)??c).join('')};
 }

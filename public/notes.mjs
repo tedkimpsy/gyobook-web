@@ -50,6 +50,13 @@ function manual(doc,i,e,p){
 const textbook=m=>m.other.some(s=>/^\s*GYO_STYLE\s+textbook-a4-v1\s*$/.test(s));
 const noteHeight=(e,n)=>(1.1+Math.max(0,n-1)*e.step)*e.pt*MM;
 const footBottom=(p,m)=>Math.min(dims(p).h-p.bottom,m.folio?dims(p).h-16.5:Infinity)-2;
+export function footnoteReservation(doc,meta,pg,refs,measureHeight){
+ if(!refs.length)return 0;
+ let p=layoutAt(meta,pg),w=dims(p).w-p.left-p.right;
+ const height=r=>measureHeight(makeItem({page:pg,x:p.left,y:0,w,h:10,pt:9,step:1.42,bold:0,fg:0x263331,text:String(r.number)+'.  '+r.body}));
+ const bodyBottom=dims(p).h-p.bottom;
+ return bodyBottom-footBottom(p,meta)+4.1+refs.reduce((sum,r)=>sum+height(r)+.3,0)+1.8*Math.max(0,refs.length-1);
+}
 const room=(e,space)=>{let first=noteHeight(e,1)+.3;return space<first?0:1+Math.floor((space-first)/(e.step*e.pt*MM))};
 const folios=doc=>{let n=0;return Array.from({length:doc.pages},(_,pg)=>doc.items.some(e=>e.page===pg&&e.data==='cover:title')?-1:++n);};
 function ensureRows(e,rows){
