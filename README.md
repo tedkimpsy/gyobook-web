@@ -5,16 +5,32 @@ Public repository for independent QA of the Gyobook Web editor. This is the stab
 ## Start locally
 - Prerequisites: Node.js 24.x, Python 3.12, Typst 0.15.1 for formula/annotation preview and optional features, and Chrome/Chromium. Python packages are pinned in requirements-portable.txt. Install with python -m pip install -r requirements-portable.txt, then python -m playwright install chromium. For non-default executables set GYO_NODE, GYO_PYTHON, GYO_TYPST and GYO_CHROME. No third-party browser/Python/Electron runtime bundles are redistributed here.
 - Windows: double-click Start-Web-Portable.cmd. Common chart/genogram Windows binaries are included with their project source (engine/); if rebuilding, build_engine.cmd uses Visual Studio Build Tools 2022. Local Windows system fonts are detected when available, not distributed.
-- Linux/macOS: install a C++17 compiler and libhunspell development headers, run sh build_engine.sh then sh start-web-portable.sh. Use a Python virtual environment; activate it before the launcher or set GYO_PYTHON explicitly. On Linux, install browser system dependencies with python -m playwright install --with-deps chromium (requires appropriate administrative authorization). The launcher discovers Chromium via the selected Python Playwright runtime; explicitly set GYO_CHROME if required. Bundled open licensed dictionaries are included; Hunspell shared library for Linux/macOS is installed/built separately. Optional Kiwi model not required.
+- Linux/macOS: install Node.js 24.x, Python 3.12 with venv support, and a C++17 compiler. Typst 0.15.1 is available from the [official Typst releases](https://github.com/typst/typst/releases); install the binary for your platform and put it on PATH. The local Hunspell shared library is built from the bundled, pinned source (no system Hunspell developer headers required). From the checkout root:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-portable.txt
+python -m playwright install chromium
+# On Linux, if Chromium system libraries are missing, use:
+# python -m playwright install --with-deps chromium
+sh build_engine.sh
+python SpellModules/Spellcheck_PoC/build_spell.py
+python SpellModules/Spellcheck_PoC/probe.py
+python runtime-probe.py
+sh start-web-portable.sh
+```
+
+The launcher discovers Chromium using the selected Python environment and respects GYO_NODE, GYO_PYTHON, GYO_TYPST and GYO_CHROME where applicable. The browser dependency installation may require administrative authorization. Hunspell-backed spelling does not require optional Kiwi; spacing correction may remain unavailable without Kiwi.
 - Browse the localhost URL printed by the server; never expose its local-only interface to an untrusted network.
 - Run python qa/smoke-review.py to verify local PDF generation: 2-page mixed orientation, student-only exam, signed NPS chart and 22 formulas (6 pages). Uses synthetic GYO fixtures only, temporary output and 300 DPI page renders. No upload.
 
 ## Materials and independent QA
-950 original GYO templates and 72 assets are included with the project owner's public redistribution confirmation. review-bank-integrity.json records their exact SHA256 hashes; project native cover data and separate public assets are also included. Original source attribution for maps, open fonts and dictionaries is retained. 115-function assessment matrix is functional-spec-web-115.csv; it is not a claim all functions are complete. All QA documents under qa/ are synthetic, not personal clinical records.
+950 original GYO templates and 72 assets (1,022 files total) are included with the project owner's public redistribution confirmation. review-bank-integrity.json records their exact SHA256 hashes; project native cover data and separate public assets are also included. Original source attribution for maps, open fonts and dictionaries is retained. 115-function assessment matrix is functional-spec-web-115.csv; it is not a claim all functions are complete. All QA documents under qa/ are synthetic, not personal clinical records.
 
 Recommended testing: Korean paragraph wrapping and caret; chart and diagram editing; table merge/split; grouping and per-object editing; page flow and exam role separation; save/reopen GYO; 300 DPI PDF physical layout; cancellation/overwrite; visual quality and usability. Explicitly distinguish observed pass, failure and untested.
 
-Previous R0.4.22 tagged baseline reproducibility: fresh Linux R0.4.22 source+bank checkout verified 1,024 hashes, rebuilt common engines, actual H2/DVPRS empty1p and populated2p save/reopen byte-identical and physical A4 PDF; archive API336 + UI modal, no JS errors in that scoped run. Independent Windows review checkout smoke 4 cases/10 pages, student answer/explanation secrets absent, signed NPS minus/plus labels preserved. Full Windows/Mac/Linux/115 feature parity is not asserted.
+Previous R0.4.22 tagged baseline reproducibility: fresh Linux R0.4.22 source+bank checkout verified the complete bank, rebuilt common engines, actual H2/DVPRS empty1p and populated2p save/reopen byte-identical and physical A4 PDF; archive API336 + UI modal, no JS errors in that scoped run. Independent Windows review checkout smoke 4 cases/10 pages, student answer/explanation secrets absent, signed NPS minus/plus labels preserved. Full Windows/Mac/Linux/115 feature parity is not asserted.
 
 ## Rights and scope
 The project owner makes this source available for public review/testing. No general open-source license is assigned to the project's own application source by this repository. Third-party components retain their existing licenses and attribution; see THIRD-PARTY-NOTICES.md and included license documents. No personal records, credentials, access logs, proprietary system fonts, or large third-party runtime bundles are included. This is a review source, not a signed installer or commercial product distribution.
@@ -24,4 +40,4 @@ Latest stable core updates: mixed one/two/three-column document flow, footnote a
 
 ## R0.4.24.1 changes
 
-Browser discovery now uses the selected Python environment and automatically locates the installed Chromium. Linux/macOS launcher honors runtime overrides and active venv. The editor waits for actual default font loading, preserves selection and adds local Save As/PDF location UI where supported, explicit shape fill opacity and improved command/menu behavior. The previous stable source remains under tag web-r0.4.23. System fonts are not redistributed. Native Windows program and Electron runtime are separate projects.
+Browser discovery now uses the selected Python environment and automatically locates the installed Chromium. Linux/macOS launcher honors runtime overrides and active venv. The editor waits for actual default font loading, preserves selection and adds local Save As/PDF location UI where supported, explicit shape fill opacity and improved command/menu behavior. Independent R0.4.24.1 Linux verification: 1,022 bank SHA-256 checks, C++ engines and bundled Hunspell built locally, browser/Typst discovered from the activated environment, 556 template entries and 5 synthetic PDF cases (14 pages) verified at 300 DPI with no JavaScript errors in that scoped run. The previous stable source remains under tag web-r0.4.23. System fonts are not redistributed. Native Windows program and Electron runtime are separate projects.
