@@ -13,9 +13,9 @@
 .gy-manual{font:inherit;border:1px solid #c9ccc0;padding:9px 10px;border-radius:7px;width:55%;margin-right:7px;box-sizing:border-box}.gy-spell-primary{background:#43674d!important;color:white!important;border-color:#43674d!important}.gy-spell-actions{display:flex;gap:8px;margin-top:18px}
 .gy-spell-foot{position:absolute;bottom:0;background:white;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 28px;color:#73776b;border-top:1px solid #efeeeb}.gy-empty{font-size:13px;color:#777;padding:15px}
 .gy-spell-dialog :focus-visible{outline:2px solid #61876b;outline-offset:3px}
-::highlight(gyo-spell){text-decoration:underline wavy #bd564b;text-underline-offset:3px}
-.gy-edit-proof{position:absolute;right:3px;bottom:2px;font-size:10px;line-height:1;background:#fff7ee;color:#8d4c39;padding:2px 4px;border-radius:3px;pointer-events:none}
-.gy-edit-proof:empty{display:none}
+
+
+
 #spell-wizard{margin-left:auto;background:#e9f2eb;color:#315d3a;border:1px solid #c6d3c5;border-radius:6px;padding:6px 9px;font-size:12px}
 /* Isolate spell dialog header/footer from the editor's global chrome rules. */
 .gy-spell-dialog[open]{display:flex;flex-direction:column}
@@ -52,3 +52,7 @@
  .gy-spell-dialog .gy-spell-status{padding-left:12px;padding-right:12px}
  .gy-spell-dialog .gy-spell-controls{position:sticky;bottom:-8px}
 }
+
+.gy-spell-footer-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.gy-spell-footer-actions button[hidden]{display:none}
+@media(max-width:620px){.gy-spell-foot{flex-wrap:wrap}.gy-spell-footer-actions{margin-left:auto}}

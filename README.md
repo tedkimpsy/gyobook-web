@@ -1,6 +1,15 @@
-# Gyobook Web / 교재공방 Web R0.4.57.2
+# Gyobook Web / 교재공방 Web R0.4.57.3
 
 Public repository for independent QA of the Gyobook Web editor. This stable review source includes the complete project-authorized template bank; it is not a native Windows or Electron package, user-account backend, or live public deployment.
+
+## R0.4.57.3 (2026-12-24 KST)
+
+- Editor-only zoom: Ctrl/Command +/−/0 (including number pad) and Ctrl/Command-wheel zoom the document rather than the browser or Electron chrome. The ribbon and sidebars keep their size; the pointer anchor and active text draft survive zoom. Modal text entry and IME composition are protected.
+- Writing mode: temporary editing guides appear on intentional block selection or hover; no persistent body-text edges or proofreading badges. Drag a supported paragraph or compound block by its grip, between supported frames, columns or pages. Free placement supports whole-group movement and eight directional resize handles for eligible objects, with image aspect ratio preservation. Protected or overlapping layouts remain guarded rather than silently rewritten.
+- Direct table-cell editing and full-cell hit testing (including padding and merged-cell anchors); Tab/Shift+Tab navigation, Ctrl+Enter commit, Escape cancel, live row-height preview, and retained table wizard. Enter/F2 enters the editing path of supported structured objects.
+- Keyboard editing: select/copy/cut/paste across a supported logical multi-page paragraph, with fixed non-body objects retained; ordinary and rich text edit history; literal slash within text; first character in an empty document handled without inserting an unwanted blank item.
+- Proofreading is on demand. No automatic text analysis request or native spelling underline while typing; use the separate spelling command or choose review, immediate export, or cancel just before PDF export. A review opens the existing checker and requires explicit continuation to the PDF options. Protected exam/workbook content is never submitted to the general document checker; its supported editing dialogs remain the appropriate review scope.
+- Original document and template assets are unchanged. PDF standard output, exam privacy, history and file roundtrip remain regression gates. Physical monitor, physical Korean IME, printing and macOS are not part of this software-only review. This release improves specific Windows-to-Web behavior gaps, not a claim of identical behavior for all native workflows.
 
 ## R0.4.57.2 (2026-12-24 KST)
 

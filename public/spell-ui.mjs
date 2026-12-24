@@ -29,13 +29,13 @@ export class SpellDialog {
   const tabs=el('div','gy-spell-tabs');this.spellTab=b('철자 · 맞춤법',()=>{this.mode='spell';this.scan()});this.spacingTab=b('띄어쓰기 검토',()=>{this.mode='spacing';this.scan()});tabs.append(this.spellTab,this.spacingTab);dialog.append(tabs);
   this.status=el('div','gy-spell-status','검사 준비');this.status.setAttribute('role','status');dialog.append(this.status);
   const grid=el('div','gy-spell-grid');this.list=el('section','gy-spell-list');this.list.setAttribute('aria-label','교정 후보');this.detail=el('section','gy-spell-detail');grid.append(this.list,this.detail);dialog.append(grid);
-  const footer=el('footer','gy-spell-foot');footer.append(el('small','','오프라인 검사 · 임상·상담 용어 사전'),b('다시 검사',()=>this.scan()));dialog.append(footer);dialog.addEventListener('cancel',()=>this.cancelScan());dialog.addEventListener('close',()=>{if(!dialog.open)this.cancelScan()});document.body.append(dialog);
+  const footer=el('footer','gy-spell-foot'),actions=el('div','gy-spell-footer-actions');this.continueButton=b('내보내기 계속',()=>{this.continuing=true;this.cancelScan();dialog.close()},'gy-spell-btn gy-spell-primary');this.continueButton.hidden=true;actions.append(b('다시 검사',()=>this.scan()),this.continueButton);footer.append(el('small','','오프라인 검사 · 임상·상담 용어 사전'),actions);dialog.append(footer);dialog.addEventListener('cancel',()=>this.cancelScan());dialog.addEventListener('close',()=>{if(dialog.open)return;this.cancelScan();const resume=this.continuing?this.continueExport:null;this.continuing=false;this.continueExport=null;this.continueButton.hidden=true;if(resume)queueMicrotask(resume)});document.body.append(dialog);
  }
  cancelScan(){this.serial++;}
  occurrenceKey(r){return JSON.stringify([r.fieldId,r.revision,r.start_utf16,r.end_utf16,r.token])}
  groupKey(r){return this.mode==='spacing'?this.occurrenceKey(r):JSON.stringify([r.token,r.suggestions??null])}
  select(index){this.selection=index;this.occurrence=0;this.render();this.fetchSuggestions()}
- show(){this.dialog.showModal();this.scan()}
+ show(continueExport=null){this.continueExport=typeof continueExport==='function'?continueExport:null;this.continuing=false;this.continueButton.hidden=!this.continueExport;this.dialog.showModal();this.scan()}
  async scan(){
   const ticket=++this.serial;this.manualEdits.clear();this.rows=[];this.selection=-1;this.occurrence=0;
   this.spellTab.classList.toggle('active',this.mode==='spell');this.spacingTab.classList.toggle('active',this.mode==='spacing');this.status.textContent=this.mode==='spacing'?'띄어쓰기 검사 중…':'맞춤법 검사 중…';this.render();

@@ -12,7 +12,7 @@ function sameRow(a,b){return Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>M
 function verticalEdge(root,pos,direction){let text=root.textContent,bs=boundaries(text,graphemes);if(!text.length)return {x:root.getBoundingClientRect().left,relativeX:0};let caret=glyphRect(root,pos),ref=direction<0?glyphRect(root,0,bs[1]):glyphRect(root,bs.at(-2),bs.at(-1));if(!caret.height){let k=pos===text.length?adjacentBoundary(text,pos,-1):pos;caret=glyphRect(root,k,adjacentBoundary(text,k,1))}return sameRow(caret,ref)?{x:caret.left,relativeX:caret.left-root.getBoundingClientRect().left}:null}
 export function closestInlineEdge(root,x,last=false){let text=root.textContent,bs=boundaries(text,graphemes);if(!text.length)return 0;let indices=last?Array.from({length:bs.length-1},(_,i)=>bs.length-2-i):Array.from({length:bs.length-1},(_,i)=>i),row=null,best=last?text.length:0,distance=Infinity;for(let i of indices){let r=glyphRect(root,bs[i],bs[i+1]);if(!r.height)continue;if(row&&!sameRow(r,row))break;row??=r;for(let [at,px]of [[bs[i],r.left],[bs[i+1],r.right]]){let d=Math.abs(px-x);if(d<distance){distance=d;best=at}}}return best}
 export function singleTextDiff(old,next){let a=0,z=0,lim=Math.min(old.length,next.length);while(a<lim&&old[a]===next[a])a++;while(a+z<lim&&old[old.length-1-z]===next[next.length-1-z])z++;let oldB=new Set(boundaries(old,graphemes)),newB=new Set(boundaries(next,graphemes));while(a>0&&(!oldB.has(a)||!newB.has(a)))a--;while(z>0&&(!oldB.has(old.length-z)||!newB.has(next.length-z)))z--;return{a,b:old.length-z,insert:next.slice(a,next.length-z)}}
-export function bindRichInline(root,{text,range=[0,0],onReplace,onStyle,onNavigate,onSelect,onBlur,onComposition,onUndo,onRedo,onEscape,isCurrent=()=>true}){
+export function bindRichInline(root,{text,range=[0,0],onReplace,onStyle,onNavigate,onSelect,onBlur,onComposition,onUndo,onRedo,onEscape,onCommit,onSlash,isCurrent=()=>true}){
  let last={start:range[0],end:range[1],direction:'forward'},composing=false,closed=false;const d=root.ownerDocument,ctrl=new AbortController(),signal=ctrl.signal;
  const listen=(name,fn)=>root.addEventListener(name,fn,{signal});
  const selection=()=>{const r=inlineRange(root);if(r)last=r;return last};
@@ -28,6 +28,7 @@ export function bindRichInline(root,{text,range=[0,0],onReplace,onStyle,onNaviga
   if(type.startsWith('delete')){ev.preventDefault();dispatch(r.start,r.end,'',type);return}
   if(type.startsWith('format')||type==='insertFromDrop'||type==='insertFromPaste')ev.preventDefault();
  });
+ for(let type of ['copy','cut'])listen(type,ev=>{let r=selection();if(r.start===r.end||!ev.clipboardData)return;ev.preventDefault();ev.stopPropagation();ev.clipboardData.setData('text/plain',text.slice(r.start,r.end));if(type==='cut')dispatch(r.start,r.end,'','deleteByCut')});
  listen('paste',ev=>{const s=ev.clipboardData?.getData('text/plain');if(s!==undefined&&s!==''){ev.preventDefault();ev.stopPropagation();let r=selection();dispatch(r.start,r.end,s,'insertFromPaste')}});
  listen('compositionstart',()=>{composing=true;onComposition?.(true)});
  const external=()=>{if(closed||!isCurrent()||composing)return;let value=root.textContent;if(value!==text){let q=singleTextDiff(text,value);dispatch(q.a,q.b,q.insert,'composition')}};
@@ -37,9 +38,11 @@ export function bindRichInline(root,{text,range=[0,0],onReplace,onStyle,onNaviga
   if(style){ev.preventDefault();ev.stopPropagation();onStyle?.(style,r);return}
   if(mod&&(k==='z'||k==='y')){ev.preventDefault();ev.stopPropagation();(k==='y'||ev.shiftKey?onRedo:onUndo)?.();return}
   if(k==='escape'){ev.preventDefault();ev.stopPropagation();onEscape?.();return}
+  if(mod&&!ev.shiftKey&&!ev.altKey&&k==='enter'&&onCommit){ev.preventDefault();ev.stopPropagation();onCommit();return}
+  if(!mod&&!ev.altKey&&k==='/'&&onSlash?.()){ev.preventDefault();ev.stopPropagation();return}
   if(!ev.shiftKey&&r.start===r.end&&(k==='backspace'&&r.start===0||k==='delete'&&r.end===text.length)){ev.preventDefault();ev.stopPropagation();dispatch(r.start,r.end,'',mod?(k==='backspace'?'deleteWordBackward':'deleteWordForward'):(k==='backspace'?'deleteContentBackward':'deleteContentForward'));return}
   if(!ev.shiftKey&&!ev.altKey&&!mod&&r.start===r.end&&(k==='arrowup'||k==='arrowdown')){let edge=verticalEdge(root,r.start,k==='arrowup'?-1:1);if(edge&&onNavigate?.(k,{...r,x:edge.x,relativeX:edge.relativeX},false)){ev.preventDefault();ev.stopPropagation();return}}
-  if(!ev.shiftKey&&!ev.altKey&&((mod&&(k==='home'||k==='end'))||(!mod&&r.start===r.end&&(k==='arrowleft'&&r.start===0||k==='arrowright'&&adjacentBoundary(text,r.end,1)===text.length)))){if(onNavigate?.(k,r,mod)){ev.preventDefault();ev.stopPropagation()}}
+  if(!ev.shiftKey&&!ev.altKey&&((mod&&(k==='home'||k==='end'))||(!mod&&r.start===r.end&&(k==='arrowleft'&&r.start===0||k==='arrowright'&&r.end===text.length)))){if(onNavigate?.(k,r,mod)){ev.preventDefault();ev.stopPropagation()}}
  });
  listen('blur',()=>{queueMicrotask(()=>{if(!closed&&isCurrent()&&!root.contains(d.activeElement)&&!composing)onBlur?.()})});
  root.focus({preventScroll:true});root.setSelectionRange(range[0],range[1]);return {dispose(){closed=true;ctrl.abort();root.removeAttribute('contenteditable')}};

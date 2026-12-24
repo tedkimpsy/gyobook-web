@@ -1,13 +1,6 @@
-import {SpellDialog,attachInlineSpell,spellFetch} from './spell-ui.mjs';
-const unicodeSpace=ch=>/\s/u.test(ch);
-function mapDisplay(source,display){
- if(source===display)return Array.from({length:source.length+1},(_,i)=>i);
- const map=new Array(source.length+1);let a=0,b=0;
- while(a<source.length){if(unicodeSpace(source[a])){map[a++]=b;continue}while(b<display.length&&unicodeSpace(display[b]))b++;if(source[a]!==display[b])return null;map[a++]=b++}
- map[source.length]=b;return map;
-}
+import {SpellDialog} from './spell-ui.mjs';
 export function makeProofHost(h){
- let active=true,seq=0,timer=null,inline=null,localDoc=null,modalProof=null,editorTip=null,highlightMap=new Map(),wizardID=0;const refs=new WeakMap();
+ let localDoc=null,modalProof=null,wizardID=0;const refs=new WeakMap();
  const storeKey='gyobook-spell-dictionary-v1';
  const load=()=>{try{const d=JSON.parse(localStorage.getItem(storeKey)||'{}');return {allow:Array.isArray(d.allow)?d.allow:[],terms:Array.isArray(d.terms)?d.terms:[],ignore:[]}}catch{return{allow:[],terms:[],ignore:[]}}};
  const save=d=>{localStorage.setItem(storeKey,JSON.stringify({allow:d.allow??[],terms:d.terms??[]}));rendered()};
@@ -35,8 +28,8 @@ export function makeProofHost(h){
  }
  function makeDialog(fields,replace,batchAllowed,replaceMany){const panel=new SpellDialog({getFields:fields,replace,batchAllowed,replaceMany,loadDictionary:load,saveDictionary:save});
   if(!h.spacingAvailable){panel.spacingTab.disabled=true;panel.spacingTab.title='\ub744\uc5b4\uc4f0\uae30 \ub7f0\ud0c0\uc784 \uc5c6\uc74c'}return panel}
- function openDoc(){h.finishEdit();if(h.classifyExport(h.getDoc()).restricted){h.toast('\uc2dc\ud5d8\uc9c0\ub294 \ubb38\ud56d \ud3b8\uc9d1\ucc3d\uc5d0\uc11c \ub9de\ucda4\ubc95 \uac80\uc0ac\ub97c \uc2e4\ud589\ud558\uc138\uc694.');return}
-  localDoc ||=makeDialog(getDocFields,replaceDocument,batchDocumentAllowed,replaceManyDocument);localDoc.dictionary={...load(),ignore:localDoc.dictionary.ignore??[]};localDoc.show()}
+ function openDoc(continueExport=null){h.finishEdit();if(h.classifyExport(h.getDoc()).restricted){h.toast('\uc2dc\ud5d8\uc9c0\ub294 \ubb38\ud56d \ud3b8\uc9d1\ucc3d\uc5d0\uc11c \ub9de\ucda4\ubc95 \uac80\uc0ac\ub97c \uc2e4\ud589\ud558\uc138\uc694.');return}
+  localDoc ||=makeDialog(getDocFields,replaceDocument,batchDocumentAllowed,replaceManyDocument);localDoc.dictionary={...load(),ignore:localDoc.dictionary.ignore??[]};localDoc.show(typeof continueExport==='function'?continueExport:null);return true}
  function wizardFields(){if(!h.modal.open)return[];return [...h.modal.querySelectorAll('#modal-body textarea,#modal-body input:not([type]),#modal-body input[type=text],#modal-body input[type=search]')].flatMap(n=>{
     if(n.disabled||n.readOnly||!n.value.trim()||!n.isConnected)return[];
     let r=refs.get(n);if(!r){r={id:'w'+(++wizardID),revision:1,text:n.value,node:n,composing:false};refs.set(n,r);n.spellcheck=false;n.addEventListener('compositionstart',()=>{r.composing=true;r.revision++});n.addEventListener('compositionend',()=>{r.composing=false;r.revision++});n.addEventListener('input',()=>{r.revision++;r.text=n.value})}
@@ -51,21 +44,10 @@ export function makeProofHost(h){
  const docButton=document.getElementById('spell-check'),wizardButton=document.getElementById('spell-wizard');docButton.hidden=false;docButton.onclick=openDoc;wizardButton.onclick=openWizard;
  const refreshWizardButton=()=>{if(h.modal.open){wizardButton.hidden=!!h.modal.querySelector('[data-no-spell]')||!wizardFields().length;for(const n of h.modal.querySelectorAll('textarea,input'))n.spellcheck=false}else wizardButton.hidden=true};const observe=new MutationObserver(refreshWizardButton);h.modal.addEventListener('input',refreshWizardButton);h.modal.addEventListener('compositionend',refreshWizardButton);
  observe.observe(h.modal,{attributes:true,attributeFilter:['open'],childList:true,subtree:true});
- function clearMarks(){highlightMap.clear();if(CSS.highlights)CSS.highlights.delete('gyo-spell')}
- function rendered(){seq++;clearTimeout(timer);clearMarks();if(!active||h.getEdit()||!CSS.highlights||typeof Highlight!=='function')return;const token=seq;
-  timer=setTimeout(async()=>{let fields=getDocFields(h.getPage());const dict=load(),ranges=[];
-    for(const field of fields){if(seq!==token||h.getEdit())return;try{const reply=await spellFetch('spell',{text:field.text,revision:field.revision,allow:dict.allow,ignore:dict.ignore});if(seq!==token||reply.revision!==h.getRevision())return;
-     const n=h.paper.querySelector('[data-index="'+field.id+'"]');if(!n||n.firstChild?.nodeType!==3)continue;const node=n.firstChild,map=mapDisplay(field.text,node.textContent);if(!map)continue;
-     for(const f of reply.findings){const a=map[f.start_utf16],b=map[f.end_utf16];if(a===undefined||b===undefined||a>=b||b>node.length)continue;const r=document.createRange();r.setStart(node,a);r.setEnd(node,b);ranges.push(r)}
-     if(reply.findings.length)highlightMap.set(field.id,reply.findings);
-   }catch{if(seq===token)clearMarks();return}}
-   if(seq===token)CSS.highlights.set('gyo-spell',new Highlight(...ranges));
-  },350)}
- h.paper.addEventListener('contextmenu',ev=>{let id=ev.target.closest('[data-index]')?.dataset.index;if(!id||!highlightMap.has(id)||h.getEdit())return;ev.preventDefault();openDoc()})
- function editing(t,i){clearMarks();clearTimeout(timer);seq++;t.spellcheck=false;t.setAttribute('autocorrect','off');t.setAttribute('autocomplete','off');let v=0;t.addEventListener('input',()=>v++);
-  editorTip=document.createElement('span');editorTip.className='gy-edit-proof';editorTip.setAttribute('aria-live','polite');t.parentElement.append(editorTip);
-  inline=attachInlineSpell(t,{getField:()=>({text:t.value,revision:v}),dictionary:load,onFindings:matches=>{if(editorTip)editorTip.textContent=matches.length?'\uad50\uc815 \ud6c4\ubcf4 '+matches.length:'';t.title=matches.map(x=>x.token).join(', ')}});inline.schedule()
- }
- function editingEnd(){inline?.dispose();inline=null;editorTip?.remove();editorTip=null}
- return {rendered,editing,editingEnd,openDoc,openWizard}
+ // Proofreading is on demand. Never submit document text or paint corrections while typing/rendering.
+ function rendered(){if(CSS.highlights)CSS.highlights.delete('gyo-spell')}
+ function editing(t){t.spellcheck=false;t.setAttribute('autocorrect','off');t.setAttribute('autocomplete','off')}
+ function editingEnd(){}
+ function canReview(){const d=h.getDoc();return !h.classifyExport(d).restricted&&d.items.some((_e,i)=>permitted(d,i,true))}
+ return {rendered,editing,editingEnd,openDoc,openWizard,canReview}
 }

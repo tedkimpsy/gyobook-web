@@ -53,6 +53,7 @@ if(adapt&&mode!=='keep'&&t.length>=15&&t.length<=8192&&/[\uac00-\ud7a3]/u.test(t
 // may accept the exact same canonical plain SVG projection that the portable exporter
 // actually paints, only when all source characters and physical ink fit are proven.
 // Never reinterpret a fallback, protected, explicit-font or unsupported object this way.
+export function measureFlowBlock(doc,i,width,mode='auto'){let e={...doc.items[i],w:width},m=metrics(doc,e,i,mode);try{return Math.max(e.pt*25.4/72*e.step+1,m.height(e.text,true)*25.4/96+.5)}finally{m.close()}}
 function portablePlainFlowFits(doc,e,i,mode){
  if(!storyId(e)||e.kind!==0||e.type||e.group||Math.abs(itemBlock(doc,i))!==0||itemFont(doc,i)!=='Pretendard'||itemMeta(doc,i,'GYO_FONT')||!plainGraphemeSafe(e.text)||e.text.split(/\r?\n/).some(t=>/^https?:\/\//i.test(t.trim())))return false;
  const ty=nativeTypo(doc,i,e),p=document.createElement('div');Object.assign(p.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',width:e.w*96/25.4+'px',height:e.h*96/25.4+'px',fontFamily:'Pretendard,"Pretendard Variable","Malgun Gothic","GyoColorEmoji","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',fontSize:e.pt*96/72+'px',fontWeight:ty.weight,letterSpacing:ty.tracking,lineHeight:String(e.step),textAlign:['left','center','right'][e.align]||'left',textRendering:'geometricPrecision',whiteSpace:'pre-wrap',tabSize:'48px',wordBreak:'keep-all',overflowWrap:'anywhere',lineBreak:'strict',padding:0,border:0,boxSizing:'border-box'});

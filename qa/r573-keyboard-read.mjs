@@ -1,0 +1,2 @@
+import fs from'node:fs';import{openGyo}from'../public/gyo.mjs';import{readRich}from'../public/rich-core.mjs';import{storyId}from'../public/flow-body.mjs';
+let d=openGyo(fs.readFileSync(process.argv[2]));console.log(JSON.stringify({pages:d.pages,items:d.items.map((e,i)=>({page:e.page,k:e.kind,data:e.data,text:e.text,x:e.x,y:e.y,w:e.w,h:e.h,story:storyId(e),rich:e.kind===0?readRich(d,i).runs:[]}))}))

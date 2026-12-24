@@ -18,7 +18,7 @@ try:
   elif os.name=='nt':opts['channel']='chrome'
   else:opts['args']=['--no-sandbox']
   b=w.chromium.launch(**opts);p=b.new_page(viewport={'width':1440,'height':900},accept_downloads=True);errs=[];p.on('pageerror',lambda e:errs.append(str(e)));p.goto(url);p.wait_for_function("!document.body.classList.contains('is-starting')")
-  p.locator('#file').set_input_files(r/'qa/geometry.gyo');p.wait_for_function("document.querySelectorAll('#pages button').length===2");p.locator('#pdf').click();p.get_by_text('인쇄용 고급 설정',exact=True).click()
+  p.locator('#file').set_input_files(r/'qa/geometry.gyo');p.wait_for_function("document.querySelectorAll('#pages button').length===2");p.locator('#pdf').click();p.get_by_role('button',name='바로 내보내기',exact=True).click();p.get_by_text('인쇄용 고급 설정',exact=True).click()
   p.get_by_label('텍스트 및 도형').select_option('raster');p.get_by_label('쪽 범위',exact=False).fill('2');p.get_by_label('재단선 표시',exact=True).check();p.get_by_label('원본 재단 여백 3 mm 유지',exact=True).check()
   p.get_by_text('선택한 출력 사전 점검',exact=True).click();p.wait_for_function("document.querySelector('#modal-body pre')?.textContent.includes('source_pdf_preflight')",timeout=180000);pre=json.loads(p.locator('#modal-body pre').inner_text());assert len(pre['pages'])==1 and len(pre['source_pdf_preflight']['pages'])==2 and pre['output_mode']=='raster'
   p.get_by_text('300 DPI 출력 미리보기',exact=True).click();p.wait_for_function("document.querySelector('.proof-viewport img')?.naturalWidth>0",timeout=120000);assert p.locator('.proof-toolbar strong').inner_text().replace(' ','')=='1/1'

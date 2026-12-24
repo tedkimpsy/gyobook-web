@@ -221,8 +221,8 @@ footer .page-view-controls{display:flex;align-items:center;gap:8px}footer .page-
 
 .page-transfer-ghost{position:fixed;z-index:110;pointer-events:none;border:1.5px dashed var(--accent);border-radius:2px;background:#35685a16;box-sizing:border-box}.page-transfer-ghost.invalid{border-color:#b34b3e;background:#b34b3e12}
 
-/* Writing uses a caret and short visual guide instead of a free-layout box. */
-.element.text.selected:not(.free):not(.table-range-selected){outline:none;box-shadow:-2px 0 0 #c4d1c8}
+/* Writing mode is paper-first: the caret and the contextual grip identify the active paragraph. Keep authored artwork, table ranges and free-layout selection borders intact. */
+.element.text.selected:not(.free):not(.table-range-selected){outline:none;box-shadow:none}
 .element.check-item.selected:not(.free){outline:none}
 .element.check-item:not(.free):focus-visible{outline:1px solid #79a18b;outline-offset:2px}
 #workspace:focus{outline:none}
@@ -344,3 +344,14 @@ body.flow-reflow-visible #status{color:#2e655a;font-weight:600}
 .exam-question-actions button{width:auto;min-width:44px;padding:8px 10px;font-size:12px;text-align:center}
 .exam-question-actions button:disabled{opacity:.36;cursor:default}
 @media(max-width:600px){.exam-question-row{flex-direction:column;gap:3px}.exam-question-actions{justify-content:flex-end}}
+
+/* Real block selection lives outside the text caret and document output. */
+.writing-hover-grip{position:fixed;z-index:75;display:grid;place-items:center;width:22px;height:23px;padding:0;color:#6b8178;background:#f4f7f5;border:1px solid #dbe5de;border-radius:6px;cursor:grab;touch-action:none;user-select:none}
+.writing-hover-grip:hover,.writing-hover-grip:focus-visible{background:#e1f0e8;color:#286754;border-color:#90b6a5}
+.writing-hover-grip:active{cursor:grabbing}.writing-hover-grip svg{pointer-events:none}
+.writing-unit-outline{position:absolute;pointer-events:none;outline:1.5px solid #548b79;outline-offset:2px;border-radius:3px;z-index:8}
+.writing-drop-marker{position:fixed;z-index:1001;pointer-events:none;border-radius:3px;background:#2b8469;box-shadow:0 0 0 1px rgba(255,255,255,.9)}
+
+.resize-direction{position:absolute;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);width:9px;height:9px;padding:0;min-width:0;border:1px solid #438471;background:#fff;border-radius:2px;pointer-events:auto;z-index:10;touch-action:none} .resize-nw,.resize-se{cursor:nwse-resize}.resize-ne,.resize-sw{cursor:nesw-resize}.resize-n,.resize-s{cursor:ns-resize}.resize-e,.resize-w{cursor:ew-resize}.writing-resize-ghost{position:fixed;pointer-events:none;z-index:1001;outline:1.5px dashed #438471;background:rgba(67,132,113,.075)}
+
+#modal:has(.export-proof-choice)>#modal-body{min-height:0;padding-block:24px}.export-proof-choice p{font-size:14px;line-height:1.65;margin:0;color:var(--ink,#27352f)}#modal:has(.export-proof-choice)>.dialog-foot{gap:8px;flex-wrap:wrap;align-items:center}#modal:has(.export-proof-choice)>.dialog-foot .bordered{margin:0}#modal:has(.export-proof-choice)>.dialog-foot .bordered:disabled{opacity:.46;cursor:default}
